@@ -1,1 +1,1 @@
-Welcome to the arktos wiki!
+Welcome to the Arktos wiki!
