@@ -18,4 +18,6 @@ Below are some important design documents that will help you understand some key
     -   [Feature Planning for Controller Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Controller-Scalability)
 
 -   Unified VM/Container
+    -   [Support for Multi Runtimes in Agent](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/node/Support-multiple-runtimes.md)
+    -   [Action APIs to support VM-specific lifecycle events](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/Action-API-design.md)
     -   [Common Abstract between VM and Container](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
