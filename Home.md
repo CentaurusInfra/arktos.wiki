@@ -1,9 +1,10 @@
-Welcome to the Arktos wiki!
+Welcome to the Arktos wiki! Below is a list of user documents and design documents that can help you quickly get familiar with Arktos. 
 
 -   Multi-tenancy
     -   [Access Control in Multi-Tenancy](https://github.com/futurewei-cloud/arktos/wiki/Access-Control-in-Multi-Tenancy-Arktos) 
 -   Scalability
     -   [Feature Planning for Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Scalability)
     -   [Feature Planning for Controller Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Controller-Scalability)
+
 -   Unified VM/Container
-    -   [Native VM Support](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Native-VM-Suppport) 
+    -   [Common Abstract between VM and Container](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
