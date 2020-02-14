@@ -1,4 +1,15 @@
-Welcome to the Arktos wiki! Below is a list of user documents and design documents that can help you quickly get familiar with Arktos. 
+Welcome to the Arktos wiki! 
+
+Below is a list of user documents and design documents that can help you quickly get familiar with Arktos. 
+
+# Build and Setup Arktos
+
+-   Onebox environment is easier to start with. See the "build Arktos" and "run Arktos" section in [Project Readme] (https://github.com/futurewei-cloud/arktos/blob/master/README.md) to setup your onebox environment.
+-   [How to setup a Arktos Cluster](https://github.com/futurewei-cloud/arktos/blob/master/docs/setup-guide/multi-node-dev-cluster.md)
+
+# Design Documents
+
+Below are some important design documents that will help you understand some key changes.
 
 -   Multi-tenancy
     -   [Access Control in Multi-Tenancy](https://github.com/futurewei-cloud/arktos/wiki/Access-Control-in-Multi-Tenancy-Arktos) 
