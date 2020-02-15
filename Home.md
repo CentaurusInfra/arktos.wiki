@@ -20,5 +20,6 @@ Below are some important design documents that will help you understand key feat
 
 -   Unified VM/Container
     -   [Support for Multi Runtimes in Agent](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/node/Support-multiple-runtimes.md)
+    -   [VPC support for VMs and Containers](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/network/NICAndVPCSupportInArktos.md) 
     -   [Action APIs to support VM-specific lifecycle events](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/Action-API-design.md)
     -   [Common Abstract between VM and Container](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
