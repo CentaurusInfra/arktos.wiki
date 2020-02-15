@@ -9,7 +9,7 @@ Below is a list of user documents and design documents that can help you quickly
 
 # Design Documents
 
-Below are some important design documents that will help you understand some key changes.
+Below are some important design documents that will help you understand key features in Arktos.
 
 -   Multi-tenancy
     -   [Multi-Tenancy Design Overview](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/multi-tenancy.md)
