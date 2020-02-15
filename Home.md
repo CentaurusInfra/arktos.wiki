@@ -13,7 +13,6 @@ Below are some important design documents that will help you understand key feat
 
 -   Multi-tenancy
     -   [Multi-Tenancy Design Overview](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/multi-tenancy.md)
-    -   [Access Control in Multi-Tenancy](https://github.com/futurewei-cloud/arktos/wiki/Access-Control-in-Multi-Tenancy-Arktos) 
 -   Scalability
     -   [Feature Planning for Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Scalability)
     -   [Feature Planning for Controller Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Controller-Scalability)
