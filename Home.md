@@ -12,7 +12,12 @@ Below is a list of user documents and design documents that can help you quickly
 Below are some important design documents that will help you understand key features in Arktos.
 
 -   Multi-tenancy
-    -   [Multi-Tenancy Design Overview](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/multi-tenancy.md)
+    -   [Multi-Tenancy Design Overview](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-overview.md)
+    -   [Multi-Tenancy API Resource Model](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-api-resource-model.md)
+    -   [Multi-Tenancy Access Control](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-access-control.md)
+    -   [Multi-Tenancy Scheduler and Controllers](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-schduler-agent-and-controllers.md)
+    -   [Multi-Tenancy Networking](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/network.md)
+
 -   Scalability
     -   [Feature Planning for Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Scalability)
     -   [Feature Planning for Controller Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Controller-Scalability)
