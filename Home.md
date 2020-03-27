@@ -7,9 +7,13 @@ Below is a list of user documents and design documents that can help you quickly
 -   Onebox environment is easier to start with. See the "build Arktos" and "run Arktos" section in [Project Readme](https://github.com/futurewei-cloud/arktos/blob/master/README.md) to setup your onebox environment.
 -   If you want setup a multi-node Arktos cluster, refer to [this setup guide](https://github.com/futurewei-cloud/arktos/blob/master/docs/setup-guide/multi-node-dev-cluster.md).
 
-# Design Documents
+# Documents
 
-Below are some important design documents that will help you understand key features in Arktos.
+Below are some overview, talks and design documents that will help you understand key features in Arktos.
+
+-   Overview & Talks
+    -   [Arktos Overview for Kubecon 2019 NA Booth Demo](https://drive.google.com/open?id=1AA0Gh38H1CdnhMcqV1g7_BOthyRCqAm4)
+    -   [Arktos Current Work and Next](https://drive.google.com/open?id=1dWpYmReZywhxMEw0QL_3RUqPZ9iW63Nx)
 
 -   Multi-tenancy
     -   [Multi-Tenancy Design Overview](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-overview.md)
