@@ -23,8 +23,8 @@ Below are some overview, talks and design documents that will help you understan
     -   [Multi-Tenancy Networking](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/network.md)
 
 -   Scalability
-    -   [Design Doc for Controller Framework Scale out] (https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/controller/scaleout-framework/ControllerFramework.md)
-    -   [Design Doc for API Server Data Partition] (https://github.com/futurewei-cloud/alkaid/wiki/Scalability-Design)
+    -   [Design Doc for Controller Framework Scale out](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/controller/scaleout-framework/ControllerFramework.md)
+    -   [Design Doc for API Server Data Partition](https://github.com/futurewei-cloud/alkaid/wiki/Scalability-Design)
     -   [Feature Planning for Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Scalability)
     -   [Feature Planning for Controller Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Controller-Scalability)
 
