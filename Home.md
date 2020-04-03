@@ -6,6 +6,7 @@ Below is a list of user documents and design documents that can help you quickly
 
 -   Onebox environment is easier to start with. See the "build Arktos" and "run Arktos" section in [Project Readme](https://github.com/futurewei-cloud/arktos/blob/master/README.md) to setup your onebox environment.
 -   If you want setup a multi-node Arktos cluster, refer to [this setup guide](https://github.com/futurewei-cloud/arktos/blob/master/docs/setup-guide/multi-node-dev-cluster.md).
+-   For data partitioned api server setup, refer to [this setup guide](https://github.com/futurewei-cloud/arktos/blob/master/docs/setup-guide/arktos-apiserver-partition.md)
 
 # Documents
 
