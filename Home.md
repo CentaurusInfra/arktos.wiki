@@ -21,7 +21,7 @@ Below are some overview, talks and design documents that will help you understan
     -   [Multi-Tenancy API Resource Model](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-api-resource-model.md)
     -   [Multi-Tenancy Access Control](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-access-control.md)
     -   [Multi-Tenancy Scheduler and Controllers](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-schduler-agent-and-controllers.md)
-    -   [Multi-Tenancy Networking](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/network.md)
+    -   [Multi-Tenancy Networking](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-network.md.md)
 
 -   Scalability
     -   [Design Doc for Controller Framework Scale out](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/controller/scaleout-framework/ControllerFramework.md)
