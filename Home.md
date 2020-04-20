@@ -32,3 +32,10 @@ Below are some overview, talks and design documents that will help you understan
     -   [VPC support for VMs and Containers](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/network/NICAndVPCSupportInArktos.md) 
     -   [Action APIs to support VM-specific lifecycle events](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/Action-API-design.md)
     -   [Common Abstract between VM and Container](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
+
+-   GPU Scheduling 
+    -   [Investigation and Feature Proposal](https://github.com/futurewei-cloud/arktos/blob/master/docs/slides/a_new_deep_learning%20_cluster_manager.pptx)
+
+
+
+
