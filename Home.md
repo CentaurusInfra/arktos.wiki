@@ -26,8 +26,6 @@ Below are some overview, talks and design documents that will help you understan
 -   Scalability
     -   [Design Doc for Controller Framework Scale out](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/controller/scaleout-framework/ControllerFramework.md)
     -   [Design Doc for API Server Data Partition](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/Data-Partition-Design.md)
-    -   [Feature Planning for Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Scalability)
-    -   [Feature Planning for Controller Scalability](https://github.com/futurewei-cloud/arktos/wiki/Feature-Planning-for-Controller-Scalability)
 
 -   Unified VM/Container
     -   [Support for Multi Runtimes in Agent](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/node/Support-multiple-runtimes.md)
