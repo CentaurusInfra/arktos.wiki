@@ -1,4 +1,6 @@
-# Overall Plan
+# Overall Roadmap
+
+This section lists a brief overview of the release theme of each milestone, and the key features delivered by the milestone. The details of each milestone and the execution status are listed in the next section.  
 
 * 130: initial features (tenant object; tenant field; tenant space; 
 * 330: core features (short path; access control; tenant controller
@@ -7,9 +9,9 @@
 * 630: 
 * Beyond June: 
 
-# Detailed Milestones and Execution Status
+# Milestone Details and Execution Status
 
-# API Server
+# 01/30/2020 Milestone
 
 * Add an additional layer in API resource url: "/tenants/{tenant}/resources"
 * Support short path for tenant space resources in endpoint handler.
