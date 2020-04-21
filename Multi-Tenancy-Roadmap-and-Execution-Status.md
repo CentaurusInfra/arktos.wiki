@@ -2,12 +2,14 @@
 
 This section lists a brief overview of the release theme of each milestone, and the key features delivered by the milestone. The details of each milestone and the execution status are listed in the next section.  
 
-* 130: initial features (tenant object; tenant field; tenant space; 
-* 330: core features (short path; access control; tenant controller
-* 430: network design; more controllers 
-* 530:
-* 630: 
-* Beyond June: 
+| Milestone   |      Release Theme      |  Key Features |
+|----------|-------------|------|
+| 130 | initial features |tenant object; tenant field; tenant space; 
+| 330 | core features |short path; access control; tenant controller
+| 430 | network design | more controllers 
+| 530 | |
+| 630 | |
+| Beyond June| | 
 
 # Milestone Details and Execution Status
 
