@@ -34,7 +34,7 @@ Below are some overview, talks and design documents that will help you understan
     -   [Common Abstract between VM and Container](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
 
 -   GPU Scheduling 
-    -   [Investigation and Feature Proposal](https://github.com/futurewei-cloud/arktos/blob/master/docs/slides/a_new_deep_learning%20_cluster_manager.pptx)
+    -   [Investigation and Feature Proposal](https://github.com/futurewei-cloud/arktos/blob/master/docs/slides/a_new_deep_learning_cluster_manager.pptx)
 
 
 
