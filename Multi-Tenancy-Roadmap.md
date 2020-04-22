@@ -42,7 +42,7 @@ The details of each milestone and the execution status are listed in the next se
 - [x] Tenancy-aware  token authenticator
 - [x] Tenancy-aware  RBAC authorizer
 - [x] Tenant context in kube-config
-- [x] tenancy-level API resource discovery
+- [x] Tenancy-level API resource discovery
 
 #### Controllers
 - [x] Add tenant controller
@@ -50,11 +50,11 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 04/30/2020
 
 #### Resource Management 
-- [x] Tenancy-aware CRD
+- [ ] Tenancy-aware CRD
 
 #### Controllers 
-- [x] tenancy-aware job controller
-- [ ] tenancy-aware statefulSet controller
+- [x] Tenancy-aware job controller
+- [ ] Tenancy-aware statefulSet controller
 
 #### Network 
 - [ ] New API object "network"
@@ -62,7 +62,7 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 05/30/2020
 
 #### Controllers 
-- [ ] remaining controllers for multi-tenancy
+- [ ] Remaining controllers for multi-tenancy
 
 #### Network
 
@@ -72,8 +72,8 @@ The details of each milestone and the execution status are listed in the next se
 
 ## Milestone 06/30/2020
 
-- [ ]  Tenant-level Resource quota
-- [ ]  Admission controller to block certain tenant resources: node, daemonSet
+- [ ] Tenant-level Resource quota
+- [ ] Admission controller to block certain tenant resources: node, daemonSet
 
 ## Post 06/30/2020
 
