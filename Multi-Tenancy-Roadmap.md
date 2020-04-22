@@ -4,14 +4,14 @@ This section lists a brief overview of the release theme of each milestone, and 
 
 The details of each milestone and the execution status are listed in the next section.  
 
-| Milestone   |      Release Theme      |  Key Features |
+| Milestone   |      Theme      |  Key Features |
 |----------|-------------|------|
 | 130 | bootstrap |tenant object; tenant field; tenant space; 
-| 330 | access control & API compatibility |short path; access control; tenant controller
-| 430 | CRD, network(1), controllers(1)|
+| 330 | access control & API compatibility (virtualization) |short path; access control; tenant controller
+| 430 | CRD, network(1), controllers(1)| job controller
 | 530 | controllers(2), network(2)|
 | 630 | network(3), stabilization |
-| Post 630| P2 Items | Performance Isolation, tenant fairness, etc
+| Post 630| P2 Features | Performance Isolation, cross-tenant access, etc
 
 # Details
 
@@ -62,13 +62,13 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 05/30/2020
 
 #### Controllers 
-- [ ] tenancy-aware XX controller
+- [ ] remaining controllers for multi-tenancy
 
 #### Network
 
-- [ ] Flat network controller.
-- [ ] Modify the current network controller to VPC network controller
-- [ ] Set pod DNS based on the network the pod is attached to 
+- [ ] Multi-tenancy services
+- [ ] Multi-tenancy pod DNS
+- [ ] Multi-tenancy network controller (Flat? Neutron?)
 
 ## Milestone 06/30/2020
 
@@ -79,4 +79,4 @@ The details of each milestone and the execution status are listed in the next se
 
 - [ ] Tenant-level rate limiting
 - [ ] Tenant-level usage metrics/statistics
-- [ ]  cross-tenant access
+- [ ] Cross-tenant access
