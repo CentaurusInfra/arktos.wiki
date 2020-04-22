@@ -10,8 +10,8 @@ The details of each milestone and the execution status are listed in the next se
 | 330 | access control & API compatibility (virtualization) |short path; access control; tenant controller
 | 430 | CRD, network(1), controllers(1)| job controller
 | 530 | controllers(2), network(2)|
-| 630 | network(3), stabilization |
-| Post 630| P2 Features | Performance Isolation, cross-tenant access, etc
+| 630 | network(3) |
+| Post 630| P2 Features | tenant-level rate limiting, cross-tenant access, etc
 
 # Details
 
@@ -50,7 +50,8 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 04/30/2020
 
 #### Resource Management 
-- [ ] Tenancy-aware CRD
+- [ ] CRD Isolation among tenants
+- [ ] Default tenant role binding
 
 #### Controllers 
 - [x] Tenancy-aware job controller
@@ -61,19 +62,20 @@ The details of each milestone and the execution status are listed in the next se
 
 ## Milestone 05/30/2020
 
+#### Resource Management
+
 #### Controllers 
-- [ ] Remaining controllers for multi-tenancy
+- [ ] Remaining controllers for multi-tenancy:
 
 #### Network
 
-- [ ] Multi-tenancy services
-- [ ] Multi-tenancy pod DNS
-- [ ] Multi-tenancy network controller (Flat? Neutron?)
-
 ## Milestone 06/30/2020
 
+#### Resource Management
 - [ ] Tenant-level Resource quota
 - [ ] Admission controller to block certain tenant resources: node, daemonSet
+
+#### Network
 
 ## Post 06/30/2020
 
