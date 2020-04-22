@@ -56,6 +56,7 @@ The details of each milestone and the execution status are listed in the next se
 #### Controllers 
 - [x] Tenancy-aware job controller
 - [ ] Tenancy-aware statefulSet controller
+- [ ] pv/pvc controller
 
 #### Network 
 - [ ] New API object "network"
