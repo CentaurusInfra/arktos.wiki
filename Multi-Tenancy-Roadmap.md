@@ -71,6 +71,7 @@ The details of each milestone and the execution status are listed in the next se
 #### Network
 
 ## Milestone 06/30/2020
+- [ ] Integration test for multi-tenancy (auth, storage & various controllers)
 
 #### Resource Management
 - [ ] Tenant-level Resource quota
