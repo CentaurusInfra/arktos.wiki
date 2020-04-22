@@ -30,6 +30,9 @@ The details of each milestone and the execution status are listed in the next se
 - [x] Tenancy-aware replicaSet controller
 - [x] Tenancy-aware deployment controller
 
+#### Runtime 
+- [ ] Support Kata to provide OS kernel isolation
+
 
 ## Milestone 03/30/2020
 
@@ -63,15 +66,14 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Network
 
-- [ ]  Flat network controller.
-- [ ] Modify the current network controller to VPC network controller.
-- [ ] Support Kata to provide container runtime isolation.
-- [ ] Set pod DNS based on the network the pod is attached to. 
+- [ ] Flat network controller.
+- [ ] Modify the current network controller to VPC network controller
+- [ ] Set pod DNS based on the network the pod is attached to 
 
 ## Milestone 06/30/2020
 
-- [ ]  Tenant-level Resource quota.
-- [ ]  Admission controller to block certain tenant resources: node, daemonSet.
+- [ ]  Tenant-level Resource quota
+- [ ]  Admission controller to block certain tenant resources: node, daemonSet
 
 ## Post 06/30/2020
 
