@@ -69,6 +69,10 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Remaining controllers for multi-tenancy:
 
 #### Network
+- [ ] Service/Endpoints design proposal 
+- [ ] Flat network type: tenant controller to bootstrap default network
+- [ ] Flat network type: network controller adaption
+- [ ] Flat network type: CNI adaption
 
 ## Milestone 06/30/2020
 - [ ] Integration test for multi-tenancy (auth, storage & various controllers)
@@ -78,6 +82,10 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Admission controller to block certain tenant resources: node, daemonSet
 
 #### Network
+- [ ] Flat network: kubernetes service
+- [ ] Flat network: DNS service & deployment
+- [ ] Flat network: service/endpoints controller
+- [ ] Flat network: kube-proxy adaption
 
 ## Post 06/30/2020
 
