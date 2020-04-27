@@ -82,7 +82,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Admission controller to block certain tenant resources: node, daemonSet
 
 #### Network
-- [ ] service/endpoints controller
+- [ ] Service/endpoints controller
 - [ ] Flat network: kubernetes service
 - [ ] Flat network: DNS service & deployment
 - [ ] Flat network: kube-proxy adaption
