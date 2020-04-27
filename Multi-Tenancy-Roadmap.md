@@ -83,8 +83,8 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Network
 - [ ] Service/endpoints controller
-- [ ] Flat network: kubernetes service
-- [ ] Flat network: DNS service & deployment
+- [ ] Kubernetes service & its endpoints
+- [ ] DNS service & deployment
 - [ ] Flat network: kube-proxy adaption
 
 ## Post 06/30/2020
