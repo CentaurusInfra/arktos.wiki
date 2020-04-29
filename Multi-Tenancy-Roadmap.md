@@ -8,7 +8,7 @@ The details of each milestone and the execution status are listed in the next se
 |----------|-------------|------|
 | 130 | bootstrap |tenant object; tenant field; tenant space; 
 | 330 | access control & API compatibility (virtualization) |short path; access control; tenant controller
-| 430 | CRD, network(1), controllers(1)| CRD isolation, job/volume/statefulSet controller
+| 430 | CRD, network(1), controllers(1)| CRD isolation, job/volume controller
 | 530 | controllers(2), network(2)| services
 | 630 | network(3) | network controllers
 | Post 630| P2 Features | tenant-level rate limiting, cross-tenant access, etc
@@ -31,7 +31,7 @@ The details of each milestone and the execution status are listed in the next se
 - [x] Tenancy-aware deployment controller
 
 #### Runtime 
-- [ ] Support Kata to provide OS kernel isolation
+- [x] Support Kata to provide OS kernel isolation
 
 
 ## Milestone 03/30/2020
