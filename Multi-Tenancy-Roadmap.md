@@ -10,7 +10,7 @@ The details of each milestone and the execution status are listed in the next se
 | 330 | access control & API compatibility (virtualization) |short path; access control; tenant controller
 | 430 | CRD, network(1), controllers(1)| CRD isolation, job/volume/statefulSet controller
 | 530 | controllers(2), network(2)| services
-| 630 | network(3) | network controlers
+| 630 | network(3) | network controllers
 | Post 630| P2 Features | tenant-level rate limiting, cross-tenant access, etc
 
 # Details
