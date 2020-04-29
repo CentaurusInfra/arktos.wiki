@@ -55,8 +55,8 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Controllers 
 - [x] Tenancy-aware job controller
-- [ ] Tenancy-aware statefulSet controller
-- [ ] pv/pvc controller
+- [ ] Tenancy-aware volume (pv/pvc) controller
+- [ ] Tenancy-aware scheduler & kubelet for volume control
 
 #### Network 
 - [ ] New API object "network"
@@ -66,7 +66,7 @@ The details of each milestone and the execution status are listed in the next se
 #### Resource Management
 
 #### Controllers 
-- [ ] Remaining controllers for multi-tenancy:
+- [ ] Remaining controllers for multi-tenancy: statefulset, daemonset, resource quota, service, gc, replication
 
 #### Network
 - [ ] Service/Endpoints design proposal 
