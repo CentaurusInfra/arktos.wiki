@@ -6,7 +6,7 @@ The details of each milestone and the execution status are listed in the next se
 
 | Milestone   |      Theme & Key Features |
 |----------|-------------------|
-| 130 | Initial features (tenant object; tenant space; client-go support) 
+| 130 | Initial features (tenant object & tenant space) 
 | 330 | Cluster Virtualization & Access Control
 | 430 | Multi-tenancy controllers and CRD isolation
 | 530 | Multi-tenancy networking & Multi-tenancy controllers
