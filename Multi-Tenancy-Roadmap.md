@@ -65,6 +65,7 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Resource Management
 - [ ] Multi-tenancy CRD resource discovery
+- [ ] CRD integration tests
 
 #### Controllers 
 - [ ] Remaining controllers for multi-tenancy: statefulset, daemonset, resource quota, service, gc, replication
