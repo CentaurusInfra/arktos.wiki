@@ -4,14 +4,14 @@ This section lists a brief overview of the release theme of each milestone, and 
 
 The details of each milestone and the execution status are listed in the next section.  
 
-| Milestone   |      Theme      |  Key Features |
-|----------|-------------|------|
-| 130 | bootstrap |tenant object; tenant field; tenant space; 
-| 330 | access control & API compatibility (virtualization) |short path; access control; tenant controller
-| 430 | CRD, network(1), controllers(1)| CRD isolation, job/volume controller
-| 530 | controllers(2), network(2)| services
-| 630 | network(3) | network controllers
-| Post 630| P2 Features | tenant-level rate limiting, cross-tenant access, etc
+| Milestone   |      Theme & Key Features |
+|----------|-------------------|
+| 130 | Initial features (tenant object; tenant space; client-go support) 
+| 330 | Cluster Virtualization & Access Control
+| 430 | Multi-tenancy controllers and CRD isolation
+| 530 | Multi-tenancy networking & Multi-tenancy controllers
+| 630 | Multi-tenancy networking
+| Post 630| P2 Features (tenant-level rate limiting, cross-tenant access, etc)
 
 # Details
 
