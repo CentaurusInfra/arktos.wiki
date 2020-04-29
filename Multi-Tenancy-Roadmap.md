@@ -64,6 +64,7 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 05/30/2020
 
 #### Resource Management
+- [ ] Multi-tenancy CRD resource discovery
 
 #### Controllers 
 - [ ] Remaining controllers for multi-tenancy: statefulset, daemonset, resource quota, service, gc, replication
