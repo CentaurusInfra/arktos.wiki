@@ -8,9 +8,9 @@ The details of each milestone and the execution status are listed in the next se
 |----------|-------------|------|
 | 130 | bootstrap |tenant object; tenant field; tenant space; 
 | 330 | access control & API compatibility (virtualization) |short path; access control; tenant controller
-| 430 | CRD, network(1), controllers(1)| job controller
-| 530 | controllers(2), network(2)|
-| 630 | network(3) |
+| 430 | CRD, network(1), controllers(1)| CRD isolation, job/volume/statefulSet controller
+| 530 | controllers(2), network(2)| services
+| 630 | network(3) | network controlers
 | Post 630| P2 Features | tenant-level rate limiting, cross-tenant access, etc
 
 # Details
