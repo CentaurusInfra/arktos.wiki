@@ -7,12 +7,12 @@ The details of each milestone and the execution status are listed in the next se
 | Milestone   |      Theme & Key Features |
 |----------|-------------------|
 | 430 | Initial scope support for Kubeedge
-      |  Unified Runtime roadmap and planning
+|     |  Unified Runtime roadmap and planning
 | 530 | Arktos runtime quality milestone
-      |  Edge MEC requirement analysis
+|     |  Edge MEC requirement analysis
 | 630 | Resource management for unified VM and Container platform
 | Post 630| Bare metal support
-          | Light weight virtualization technologies and ARM cluster
+|         | Light weight virtualization technologies and ARM cluster
 
 # Details
   TBD
