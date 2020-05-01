@@ -11,6 +11,7 @@ The details of each milestone and the execution status are listed in the next se
 | 530 | Arktos runtime quality milestone
 |     |  Edge MEC requirement analysis
 | 630 | Resource management for unified VM and Container platform
+|.    | Bare metal support design
 | Post 630| Bare metal support
 |         | Light weight virtualization technologies and ARM cluster
 
