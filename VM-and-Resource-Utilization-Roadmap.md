@@ -13,6 +13,9 @@ The details of each milestone and the execution status are listed in the next se
 | 630 | Resource management for unified VM and Container platform
 |.    | Bare metal support design
 | Post 630| Bare metal support
+|.        | Refined Arktos VM type to Libvirt VM domain conversion
+|.        | Arktos to adopt storage service from other storage providers
+|.        | Runtime registry and runtime service live update support
 |         | Light weight virtualization technologies and ARM cluster
 
 # Details
