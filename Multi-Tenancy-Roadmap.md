@@ -59,7 +59,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Tenancy-aware scheduler & kubelet for volume control
 
 #### Network 
-- [ ] New API object "network"
+- [x] New API object "network"
 
 ## Milestone 05/30/2020
 
