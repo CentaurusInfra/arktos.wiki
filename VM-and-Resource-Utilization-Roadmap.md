@@ -30,7 +30,7 @@ The details of each milestone and the execution status are listed in the next se
 * Refined VM and container resource control and sharing
 
 ## Feature improvement milestone, Milestone 09/30/2020
-* Bare metal provision in Arktos
+* Initial bare metal provision in Arktos
 
 ## Research milestone, Milestone 09/30/2020
 Cloud platform on ARM
