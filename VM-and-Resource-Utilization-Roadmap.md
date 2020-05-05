@@ -26,8 +26,9 @@ The details of each milestone and the execution status are listed in the next se
 * Edge MEC VM runtime requirement analysis doc
 
 ## Feature improvement milestone, Milestone 06/30/2020
-* Add GPU end to end support for VM type
-* Refined VM and container resource control and sharing
+* Add GPU end to end support for VM type. – Arktos issue 264
+* Refined VM and container resource control and sharing. – Arktos issue 266
+* complete the Arktos VM snapshot feature support – Arktos issue 269
 
 ## Feature improvement milestone, Milestone 09/30/2020
 * Initial bare metal provision in Arktos
