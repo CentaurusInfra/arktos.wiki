@@ -19,4 +19,23 @@ The details of each milestone and the execution status are listed in the next se
 |         | Light weight virtualization technologies and ARM cluster
 
 # Details
-  TBD
+## Arktos runtime quality milestone, Milestone 05/30/2020
+* Remove dependency of github.com in Arktos-up.sh -- Arktos issue 166
+* Unification of container and VM types under same cgroup parent -- Arktos issue 133
+* Code refactor in Arktos code base for VM runtime interfaces -- Arktos issue 84
+* Edge MEC VM runtime requirement analysis doc
+
+## Feature improvement milestone, Milestone 06/30/2020
+* Add GPU end to end support for VM type
+* Refined VM and container resource control and sharing
+
+## Feature improvement milestone, Milestone 09/30/2020
+* Bare metal provision in Arktos
+
+## Research milestone, Milestone 09/30/2020
+Cloud platform on ARM
+
+## Post 930 milestone:
+In Progress refine the features
+
+
