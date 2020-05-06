@@ -7,13 +7,20 @@ The details of each milestone and the execution status are listed in the next se
 | Milestone   |      Theme & Key Features |
 |----------|-------------------|
 | 430 | Initial scope support for Kubeedge
+| 430 | Initial implementation of community approved Pod Vertical Scaling in Arktos
 | 530 | Arktos runtime quality, Edge MEC requirement analysis
+| 530 | Complete ResourceQuota, LimitRange support, and multiple container update ordering for Vertical Scaling
+| 530 | Design doc of VM support of Vertical Scaling in Arktos
+| 530 | Upstream implementation of Pod Vertical Scaling ready for community review for v1.19. 
 | 630 | GPU and refined VM resource management, Bare metal support design
-| Post 630| Bare metal support, research & collaboration
+| 630 | Initial implementation of VM support for Vertical Scaling
+| Post 630 | Bare metal support, research & collaboration
+| Post 630 | VPA integration of Pod Vertical Scaling
 
 # Details
 ## Milestone 04/30/2020
 - [x] Run Arktos VM runtime in Kubeedge
+- [ ] Implementation of community-approved Pod Vertical Scaling Design in Arktos
 
 ## Milestone 05/30/2020
 - [ ] Remove dependency of github.com in Arktos-up.sh [Issue 166](https://github.com/futurewei-cloud/arktos/issues/166)
