@@ -74,6 +74,8 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] tenant controller to bootstrap default network
 - [ ] Flat network type: network controller adaption
 - [ ] Flat network type: CNI adaption
+- [ ] Neutron network type: network controller adaption
+- [ ] Neutron network type: CNI adaption
 
 ## Milestone 06/30/2020
 - [ ] Stabilization Improvement
