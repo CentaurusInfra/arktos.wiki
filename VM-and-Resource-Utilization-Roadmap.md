@@ -23,10 +23,8 @@ The details of each milestone and the execution status are listed in the next se
 * complete the Arktos VM snapshot feature support – Arktos [Issue 269](https://github.com/futurewei-cloud/arktos/issues/269)
 
 ## Milestone 09/30/2020
-* Initial bare metal provision in Arktos
-
-## Milestone 09/30/2020
-* Cloud platform on ARM
+* Bare metal provision in Arktos
+* ARM Sanctuary PoC
 
 
 
