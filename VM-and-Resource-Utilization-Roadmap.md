@@ -7,16 +7,9 @@ The details of each milestone and the execution status are listed in the next se
 | Milestone   |      Theme & Key Features |
 |----------|-------------------|
 | 430 | Initial scope support for Kubeedge
-|     |  Unified Runtime roadmap and planning
-| 530 | Arktos runtime quality milestone
-|     |  Edge MEC requirement analysis
-| 630 | Resource management for unified VM and Container platform
-|.    | Bare metal support design
-| Post 630| Bare metal support
-|.        | Refined Arktos VM type to Libvirt VM domain conversion
-|.        | Arktos to adopt storage service from other storage providers
-|.        | Runtime registry and runtime service live update support
-|         | Light weight virtualization technologies and ARM cluster
+| 530 | Arktos runtime quality, Edge MEC requirement analysis
+| 630 | GPU and refined VM resource management, Bare metal support design
+| Post 630| Bare metal support, research & collaboration
 
 # Details
 ## Milestone 05/30/2020
