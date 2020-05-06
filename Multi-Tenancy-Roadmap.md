@@ -50,13 +50,12 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 04/30/2020
 
 #### Resource Management 
-- [ ] CRD Isolation among tenants
-- [ ] Default tenant role binding
+- [x] CRD Isolation among tenants
 
 #### Controllers 
 - [x] Tenancy-aware job controller
-- [ ] Tenancy-aware volume (pv/pvc) controller
-- [ ] Tenancy-aware scheduler & kubelet for volume control
+- [x] Tenancy-aware volume (pv/pvc) controller
+- [x] Tenancy-aware scheduler & kubelet for volume control
 
 #### Network 
 - [x] New API object "network"
@@ -65,7 +64,7 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Resource Management
 - [ ] Multi-tenancy CRD resource discovery
-- [ ] CRD integration tests
+- [ ] Default tenant role binding
 
 #### Controllers 
 - [ ] Remaining controllers for multi-tenancy: statefulset, daemonset, resource quota, service, gc, replication
@@ -77,7 +76,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Flat network type: CNI adaption
 
 ## Milestone 06/30/2020
-- [ ] Integration test for multi-tenancy (auth, storage & various controllers)
+- [ ] Stabilization Improvement
 
 #### Resource Management
 - [ ] Tenant-level Resource quota
