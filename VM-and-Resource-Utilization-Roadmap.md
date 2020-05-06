@@ -20,22 +20,29 @@ The details of each milestone and the execution status are listed in the next se
 # Details
 ## Milestone 04/30/2020
 - [x] Run Arktos VM runtime in Kubeedge
-- [ ] Implementation of community-approved Pod Vertical Scaling Design in Arktos
+- [ ] Initial implementation of community-approved Pod Vertical Scaling design in Arktos
 
 ## Milestone 05/30/2020
 - [ ] Remove dependency of github.com in Arktos-up.sh [Issue 166](https://github.com/futurewei-cloud/arktos/issues/166)
 - [ ] Unification of container and VM types under same cgroup parent [Issue 133](https://github.com/futurewei-cloud/arktos/issues/133)
 - [ ] Code refactor in Arktos code base for VM runtime interfaces [Issue 84](https://github.com/futurewei-cloud/arktos/issues/84)
 - [ ] Edge MEC VM runtime requirement analysis doc
+- [ ] Add resize policy support for Pod Vertical Scaling.
+- [ ] Add support for ResourceQuota, LimitRanger, and account for Pod-Overhead in Pod Vertical Scaling.
+- [ ] Pod Vertical Scaling fault-tolerance against apiserver, scheduler, kubelet restarts.
+- [ ] Concurrent requests (handle new requests when one is in progress)
+- [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
 
 ## Milestone 06/30/2020
 - [ ] Add GPU end to end support for VM type  [Issue 264](https://github.com/futurewei-cloud/arktos/issues/264)
 - [ ] Refined VM and container resource control and sharing  [Issue 266](https://github.com/futurewei-cloud/arktos/issues/266)
 - [ ] Complete the VM snapshot feature support [Issue 269](https://github.com/futurewei-cloud/arktos/issues/269)
+- [ ] Initial VM Pod Vertical Scaling implementation
 
 ## Post 06/30/2020
 - [ ] Bare metal provision
 - [ ] ARM Sanctuary PoC
+- [ ] VPA integration for Pod Vertical Scaling feature
 
 
 
