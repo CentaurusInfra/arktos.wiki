@@ -12,6 +12,9 @@ The details of each milestone and the execution status are listed in the next se
 | Post 630| Bare metal support, research & collaboration
 
 # Details
+## Milestone 04/30/2020
+- [x] Run Arktos VM runtime in Kubeedge
+
 ## Milestone 05/30/2020
 - [ ] Remove dependency of github.com in Arktos-up.sh [Issue 166](https://github.com/futurewei-cloud/arktos/issues/166)
 - [ ] Unification of container and VM types under same cgroup parent [Issue 133](https://github.com/futurewei-cloud/arktos/issues/133)
