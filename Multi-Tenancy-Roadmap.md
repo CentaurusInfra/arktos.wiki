@@ -67,10 +67,11 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Default tenant role binding
 
 #### Controllers 
-- [ ] Remaining controllers for multi-tenancy: statefulset, daemonset, resource quota, service, gc, replication
+- [x] Tenancy-aware statefulSet controller
+- [ ] Remaining controllers for multi-tenancy: daemonset, resource quota, service, gc, replication
 
 #### Network
-- [ ] Service/Endpoints design proposal 
+- [x] Service/Endpoints design proposal 
 - [ ] tenant controller to bootstrap default network
 - [ ] Flat network type: network controller adaption
 - [ ] Flat network type: CNI adaption
