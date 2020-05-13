@@ -36,7 +36,6 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 06/30/2020
 - [ ] Add GPU end to end support for VM type  [Issue 264](https://github.com/futurewei-cloud/arktos/issues/264)
 - [ ] Refined VM and container resource control and sharing  [Issue 266](https://github.com/futurewei-cloud/arktos/issues/266)
-- [ ] Complete the VM snapshot feature support [Issue 269](https://github.com/futurewei-cloud/arktos/issues/269)
 - [ ] Initial VM Pod Vertical Scaling implementation
 
 ## Post 06/30/2020
