@@ -71,7 +71,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Remaining controllers for multi-tenancy: daemonset, resource quota, service, gc, replication
 
 #### Network
-- [x] Service/Endpoints design proposal 
+- [ ] Endpoints design proposal 
 - [ ] Tenant controller to bootstrap default network
 - [ ] Flat network type: network controller adaption
 - [ ] Flat network type: CNI adaption
