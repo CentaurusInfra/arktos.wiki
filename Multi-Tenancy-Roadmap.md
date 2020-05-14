@@ -72,7 +72,7 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Network
 - [ ] Endpoints design proposal 
-- [ ] Tenant controller to bootstrap default network
+- [x] Tenant controller to bootstrap default network
 - [ ] Flat network type: network controller adaption
 - [ ] Flat network type: CNI adaption
 - [ ] Neutron network type: network controller adaption
