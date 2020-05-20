@@ -20,12 +20,12 @@ The details of each milestone and the execution status are listed in the next se
 # Details
 ## Milestone 04/30/2020
 - [x] Run Arktos VM runtime in Kubeedge
-- [ ] Initial implementation of community-approved Pod Vertical Scaling design in Arktos
+- [x] Initial implementation of community-approved Pod Vertical Scaling design in Arktos
 
 ## Milestone 05/30/2020
-- [ ] Remove dependency of github.com in Arktos-up.sh [Issue 166](https://github.com/futurewei-cloud/arktos/issues/166)
-- [ ] Unification of container and VM types under same cgroup parent [Issue 133](https://github.com/futurewei-cloud/arktos/issues/133)
-- [ ] Code refactor in Arktos code base for VM runtime interfaces [Issue 84](https://github.com/futurewei-cloud/arktos/issues/84)
+- [x] Remove dependency of github.com in Arktos-up.sh [Issue 166](https://github.com/futurewei-cloud/arktos/issues/166)
+- [x] Unification of container and VM types under same cgroup parent [Issue 133](https://github.com/futurewei-cloud/arktos/issues/133)
+- [ ] Code refactor in node agent for VM runtime interfaces [Issue 84](https://github.com/futurewei-cloud/arktos/issues/84)
 - [ ] Edge MEC VM runtime requirement analysis doc
 - [ ] Add resize policy support for Pod Vertical Scaling.
 - [ ] Add support for ResourceQuota, LimitRanger, and account for Pod-Overhead in Pod Vertical Scaling.
