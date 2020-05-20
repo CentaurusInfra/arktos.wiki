@@ -64,17 +64,17 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Resource Management
 - [ ] Multi-tenancy CRD resource discovery
-- [ ] Default tenant role binding
+- [x] Default tenant role binding
+- [ ] Support tenant.All
 
 #### Controllers 
 - [x] Tenancy-aware statefulSet controller
-- [ ] Remaining controllers for multi-tenancy: daemonset, resource quota, service, gc, replication
+- [ ] Remaining controllers for multi-tenancy: daemonset, service, resource quota
 
 #### Network
 - [ ] Endpoints design proposal 
 - [x] Tenant controller to bootstrap default network
-- [ ] Flat network type: network controller adaption
-- [ ] Flat network type: CNI adaption
+- [ ] Flat network controller(per-network service/DNS)
 - [ ] Neutron network type: network controller adaption
 - [ ] Neutron network type: CNI adaption
 
