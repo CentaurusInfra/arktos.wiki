@@ -14,6 +14,7 @@ The details of each milestone and the execution status are listed in the next se
 | 530 | Upstream implementation of Pod Vertical Scaling ready for community review for v1.19. 
 | 630 | GPU and refined VM resource management, Bare metal support design
 | 630 | Initial implementation of VM support for Vertical Scaling
+| 630 | Vertical Scaling with multi-tenancy
 | Post 630 | Bare metal support, research & collaboration
 | Post 630 | VPA integration of Pod Vertical Scaling
 
