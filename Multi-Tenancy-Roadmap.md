@@ -65,18 +65,19 @@ The details of each milestone and the execution status are listed in the next se
 #### Resource Management
 - [ ] Multi-tenancy CRD resource discovery
 - [x] Default tenant role binding
-- [ ] Support tenant.All
+- [x] Support tenant.All
 
 #### Controllers 
 - [x] Tenancy-aware statefulSet controller
-- [ ] Remaining controllers for multi-tenancy: daemonset, service, resource quota
+- [x] Tenancy-aware daemonset controller
+- [ ] Remaining controllers for multi-tenancy: service, resource quota
 
 #### Network
 - [ ] Endpoints design proposal 
 - [x] Tenant controller to bootstrap default network
 - [ ] Flat network controller(per-network service/DNS)
-- [ ] Neutron network type: network controller adaption
-- [ ] Neutron network type: CNI adaption
+- [ ] Flat network: policy-based network isolation
+- [ ] Flat network operator deployment
 
 ## Milestone 06/30/2020
 - [ ] Stabilization Improvement
