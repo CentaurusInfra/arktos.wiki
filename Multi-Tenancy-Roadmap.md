@@ -63,7 +63,7 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 05/30/2020
 
 #### Resource Management
-- [ ] Multi-tenancy CRD resource discovery
+- [x] Multi-tenancy CRD resource discovery
 - [x] Default tenant role binding
 - [x] Support tenant.All
 
