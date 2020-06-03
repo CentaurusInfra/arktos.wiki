@@ -27,10 +27,9 @@ The details of each milestone and the execution status are listed in the next se
 - [x] Remove dependency of github.com in Arktos-up.sh [Issue 166](https://github.com/futurewei-cloud/arktos/issues/166)
 - [x] Unification of container and VM types under same cgroup parent [Issue 133](https://github.com/futurewei-cloud/arktos/issues/133)
 - [ ] Code refactor in node agent for VM runtime interfaces [Issue 84](https://github.com/futurewei-cloud/arktos/issues/84)
-- [ ] Edge MEC VM runtime requirement analysis doc
-- [ ] Add resize policy support for Pod Vertical Scaling.
+- [x] Add resize policy support for Pod Vertical Scaling.
 - [ ] Add support for ResourceQuota, LimitRanger, and account for Pod-Overhead in Pod Vertical Scaling.
-- [ ] Pod Vertical Scaling fault-tolerance against apiserver, scheduler, kubelet restarts.
+- [x] Pod Vertical Scaling fault-tolerance against apiserver, scheduler, kubelet restarts.
 - [ ] Concurrent requests (handle new requests when one is in progress)
 - [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
 
