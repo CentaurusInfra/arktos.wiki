@@ -72,30 +72,31 @@ The details of each milestone and the execution status are listed in the next se
 - [x] Tenancy-aware daemonset controller
 - [x] Tenancy-aware service controller
 - [x] Tenancy-aware cronjob controller
-- [ ] Remaining controllers for multi-tenancy: resource quota
 
 #### Network
 - [x] Endpoints design proposal 
 - [x] Tenant controller to bootstrap default network
+
+## Milestone 06/30/2020
+
+- [ ] Stabilization Improvement
+- [ ] Tenancy-aware resource quota controller
+- [ ] Tenant controller: tenant deletion
+- [ ] Set objectMeta.tenant for all objects
+
+#### Network
 - [ ] Flat network controller(per-network service/DNS)
 - [ ] Flat network: policy-based network isolation
 - [ ] Flat network operator deployment
-
-## Milestone 06/30/2020
-- [ ] Stabilization Improvement
-
-#### Resource Management
-- [ ] Tenant-level Resource quota
-- [ ] Admission controller to block certain tenant resources: node, daemonSet
-
-#### Network
 - [ ] Service/endpoints controller
 - [ ] Kubernetes service & its endpoints
 - [ ] DNS service & deployment
 - [ ] Flat network: kube-proxy adaption
 
 ## Post 06/30/2020
-
+- [ ] Tenant-level Resource quota
+- [ ] Admission controller to block certain tenant resources: node, daemonSet
+- [ ] Remaining controllers for multi-tenancy
 - [ ] Tenant-level rate limiting
 - [ ] Tenant-level usage metrics/statistics
 - [ ] Cross-tenant access
