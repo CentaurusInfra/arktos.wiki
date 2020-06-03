@@ -80,9 +80,12 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 06/30/2020
 
 - [ ] Stabilization Improvement
+
+#### Resource Management
 - [ ] Tenancy-aware resource quota controller
-- [ ] Tenant controller: tenant deletion
 - [ ] Set objectMeta.tenant for all objects
+- [ ] Check tenant existence during request processing 
+- [ ] Tenant controller: tenant deletion
 
 #### Network
 - [ ] Flat network controller(per-network service/DNS)
