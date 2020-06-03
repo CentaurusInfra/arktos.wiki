@@ -70,10 +70,12 @@ The details of each milestone and the execution status are listed in the next se
 #### Controllers 
 - [x] Tenancy-aware statefulSet controller
 - [x] Tenancy-aware daemonset controller
-- [ ] Remaining controllers for multi-tenancy: service, resource quota
+- [x] Tenancy-aware service controller
+- [x] Tenancy-aware cronjob controller
+- [ ] Remaining controllers for multi-tenancy: resource quota
 
 #### Network
-- [ ] Endpoints design proposal 
+- [x] Endpoints design proposal 
 - [x] Tenant controller to bootstrap default network
 - [ ] Flat network controller(per-network service/DNS)
 - [ ] Flat network: policy-based network isolation
