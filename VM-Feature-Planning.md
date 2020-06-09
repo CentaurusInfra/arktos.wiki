@@ -61,7 +61,7 @@ Integration:
 - [ ] **VM StatefulSet -- requires dynamic port creation.**
 - [ ] **VM Deployment -- rolling update, etc**
 - [ ] **In-place vertical scaling**
-- [ ] **Fractional CPU**
+- [ ] **Extra small VMs**
 - [ ] **VM/Container mixed optimized scheduling**
 - [ ] **Verify if VM-based CRD works**
 
