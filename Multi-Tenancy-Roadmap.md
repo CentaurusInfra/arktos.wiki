@@ -85,6 +85,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Check tenant existence during request processing 
 - [ ] Tenant controller: tenant deletion
 - [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
+- [ ] Tenancy-aware resource quota controller
 
 #### Network
 - [ ] Flat network controller(per-network service/DNS)
@@ -96,7 +97,6 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Flat network: kube-proxy adaption
 
 ## Post 06/30/2020
-- [ ] Tenancy-aware resource quota controller
 - [ ] Tenant-level Resource quota
 - [ ] Admission controller to block certain tenant resources: node, daemonSet
 - [ ] Remaining controllers for multi-tenancy
