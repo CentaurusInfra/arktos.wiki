@@ -34,11 +34,13 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
 
 ## Milestone 06/30/2020
-- [ ] Add GPU end to end support for VM type  [Issue 264](https://github.com/futurewei-cloud/arktos/issues/264)
-- [ ] Refined VM and container resource control and sharing  [Issue 266](https://github.com/futurewei-cloud/arktos/issues/266)
+
+- [ ] VM under PodContainer CGroup  [Issue 266](https://github.com/futurewei-cloud/arktos/issues/266)
 - [ ] Initial VM Pod Vertical Scaling implementation
+- [ ] VM status report
 
 ## Post 06/30/2020
+- [ ] Add GPU end to end support for VM type  [Issue 264](https://github.com/futurewei-cloud/arktos/issues/264)
 - [ ] Bare metal provision
 - [ ] ARM Sanctuary PoC
 - [ ] VPA integration for Pod Vertical Scaling feature
