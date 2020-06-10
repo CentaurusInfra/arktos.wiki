@@ -84,8 +84,9 @@ The details of each milestone and the execution status are listed in the next se
 #### Resource Management
 - [ ] Check tenant existence during request processing 
 - [ ] Tenant controller: tenant deletion
-- [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
 - [ ] Tenancy-aware resource quota controller
+- [ ] "--tenant" command-line option in Kubectl
+- [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
 
 #### Network
 - [ ] Flat network controller(per-network service/DNS)
