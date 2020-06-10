@@ -89,13 +89,12 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
 
 #### Network
-- [ ] Flat network controller(per-network service/DNS)
-- [ ] Flat network: policy-based network isolation
 - [ ] Flat network operator deployment
-- [ ] Service/endpoints controller
-- [ ] Kubernetes service & its endpoints
-- [ ] DNS service & deployment
-- [ ] Flat network: kube-proxy adaption
+- [ ] Mizar network provider can be deployed
+- [ ] service IP will be managed by Arktos or network provider
+- [ ] Per-network service for "Kubernetes" and "KubeDNS"
+- [ ] Flat network: multi-tenancy kube-proxy
+- [ ] Per-network DNS pod auto deployment
 
 ## Post 06/30/2020
 - [ ] Tenant-level Resource quota
@@ -104,3 +103,4 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Tenant-level rate limiting
 - [ ] Tenant-level usage metrics/statistics
 - [ ] Cross-tenant access
+- [ ] Flat network: policy-based network isolation
