@@ -82,7 +82,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Stabilization Improvement
 
 #### Resource Management
-- [ ] Check tenant existence during request processing 
+- [x] Check tenant existence during request processing 
 - [ ] Tenant controller: tenant deletion
 - [ ] Tenancy-aware resource quota controller
 - [ ] "--tenant" command-line option in Kubectl
@@ -96,11 +96,11 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Flat network: multi-tenancy kube-proxy
 - [ ] Per-network DNS pod auto deployment
 
-## Post 06/30/2020
+## 07/30/2020
+- [ ] Define the expected behavior: node (virtual node?), daemonSet, Local PV/PV provionsioner for tenant users, system CRDs(like rook) in tenant spaces
 - [ ] Tenant-level Resource quota
-- [ ] Admission controller to block certain tenant resources: node, daemonSet
+- [ ] Cross-tenant access
 - [ ] Remaining controllers for multi-tenancy
 - [ ] Tenant-level rate limiting
 - [ ] Tenant-level usage metrics/statistics
-- [ ] Cross-tenant access
 - [ ] Flat network: policy-based network isolation
