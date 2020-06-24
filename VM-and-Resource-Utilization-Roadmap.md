@@ -28,7 +28,7 @@ The details of each milestone and the execution status are listed in the next se
 - [x] Unification of container and VM types under same cgroup parent [Issue 133](https://github.com/futurewei-cloud/arktos/issues/133)
 - [ ] Code refactor in node agent for VM runtime interfaces [Issue 84](https://github.com/futurewei-cloud/arktos/issues/84)
 - [x] Add resize policy support for Pod Vertical Scaling.
-- [ ] Add support for ResourceQuota, LimitRanger, and account for Pod-Overhead in Pod Vertical Scaling.
+- [x] Add support for ResourceQuota, LimitRanger, and account for Pod-Overhead in Pod Vertical Scaling.
 - [x] Pod Vertical Scaling fault-tolerance against apiserver, scheduler, kubelet restarts.
 - [x] Concurrent requests (handle new requests when one is in progress)
 - [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
