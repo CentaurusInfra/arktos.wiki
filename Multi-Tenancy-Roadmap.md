@@ -79,28 +79,37 @@ The details of each milestone and the execution status are listed in the next se
 
 ## Milestone 06/30/2020
 
-- [ ] Bug Bash
+- [x] Bug Bash
 - [ ] Stabilization Improvement
 
 #### Resource Management
 - [x] Check tenant existence during request processing 
-- [ ] Tenant controller: tenant deletion
-- [ ] Tenancy-aware resource quota controller
-- [ ] "--tenant" command-line option for remaining verbs in Kubectl
-- [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
+- [x] Tenant controller: tenant deletion
+- [x] Tenancy-aware resource quota controller
+- [x] "--tenant" command-line option for remaining verbs in Kubectl
 
 #### Network
-- [ ] Flat network operator deployment
+- [x] containerd changes to pass tenant & extra CNI arguments
+- [x] virtlet changes to pass tenant & extra CNI arguments
 - [ ] Mizar network provider can be deployed
-- [ ] service IP will be managed by Arktos or network provider
-- [ ] Per-network service for "Kubernetes" and "KubeDNS"
-- [ ] Flat network: multi-tenancy kube-proxy
-- [ ] Per-network DNS pod auto deployment
 
-## Post 06/30/2020
+## 7/30/2020
+
 - [ ] Define the expected behavior: node (virtual node?), daemonSet, Local PV/PV provionsioner for tenant users, system CRDs(like rook) in tenant spaces
+- [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
 - [ ] Tenant-level Resource quota
 - [ ] Cross-tenant access
+
+#### Network
+
+- [ ] service IP will be managed by Arktos or network provider
+- [ ] Per-network service for "Kubernetes" and "Kube-DNS"
+- [ ] Flat network: multi-tenancy kube-proxy
+- [ ] Per-network DNS pod auto deployment
+- [ ] Flat network operator deployment
+
+## Post 07/30/2020
+
 - [ ] Remaining controllers for multi-tenancy
 - [ ] Tenant-level rate limiting
 - [ ] Tenant-level usage metrics/statistics
