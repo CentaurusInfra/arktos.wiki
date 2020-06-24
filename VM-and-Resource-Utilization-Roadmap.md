@@ -42,6 +42,8 @@ The details of each milestone and the execution status are listed in the next se
   - [ ] Update scheduler code to work for VMs and containers
   - [ ] Fix kubelet code to work for VMs and containers on the updateContainerResources path
   - [ ] Fix kubelet runtime-status query code and apiserver status generation code to report VM status and resources config.
+  - [ ] Arktos runtime CG update per VM resource changes
+  - [ ] Arktos runtime VM config update per VM resource changes
 - [ ] VM status report
 
 ## Post 06/30/2020
