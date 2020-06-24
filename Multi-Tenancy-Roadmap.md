@@ -97,7 +97,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Flat network: multi-tenancy kube-proxy
 - [ ] Per-network DNS pod auto deployment
 
-## 07/30/2020
+## Milestone 07/30/2020 and after
 - [ ] Define the expected behavior: node (virtual node?), daemonSet, Local PV/PV provionsioner for tenant users, system CRDs(like rook) in tenant spaces
 - [ ] Tenant-level Resource quota
 - [ ] Cross-tenant access
