@@ -37,6 +37,11 @@ The details of each milestone and the execution status are listed in the next se
 
 - [ ] VM under PodContainer CGroup  [Issue 266](https://github.com/futurewei-cloud/arktos/issues/266)
 - [ ] Initial VM Pod Vertical Scaling implementation
+  - [ ] Update PodResourceAllocation and NodeRestriction admission plugins to work for VMs and containers.
+  - [ ] Update apiserver validation code to work for VMs, verify no container regression.
+  - [ ] Update scheduler code to work for VMs and containers
+  - [ ] Fix kubelet code to work for VMs and containers on the updateContainerResources path
+  - [ ] Fix kubelet runtime-status query code and apiserver status generation code to report VM status and resources config.
 - [ ] VM status report
 
 ## Post 06/30/2020
