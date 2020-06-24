@@ -79,6 +79,7 @@ The details of each milestone and the execution status are listed in the next se
 
 ## Milestone 06/30/2020
 
+- [ ] Bug Bash
 - [ ] Stabilization Improvement
 
 #### Resource Management
