@@ -85,7 +85,7 @@ The details of each milestone and the execution status are listed in the next se
 - [x] Check tenant existence during request processing 
 - [ ] Tenant controller: tenant deletion
 - [ ] Tenancy-aware resource quota controller
-- [ ] "--tenant" command-line option in Kubectl
+- [ ] "--tenant" command-line option for remaining verbs in Kubectl
 - [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
 
 #### Network
