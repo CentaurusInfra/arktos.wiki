@@ -13,8 +13,8 @@ Below is a list of user documents and design documents that can help you quickly
 Below are some overview, talks and design documents that will help you understand key features in Arktos.
 
 -   Overview & Talks
-    -   [Arktos Overview for Kubecon 2019 NA Booth Demo](https://drive.google.com/open?id=1AA0Gh38H1CdnhMcqV1g7_BOthyRCqAm4)
-    -   [Arktos Current Work and Next](https://drive.google.com/open?id=1dWpYmReZywhxMEw0QL_3RUqPZ9iW63Nx)
+    -   [Arktos Overview](https://docs.google.com/presentation/d/1PG1m27MYRh4kuq654W9HvdoZ5QDX9tWxoCMCfeOZUrE/edit?usp=sharing)
+    -   [Slides for Kubecon 2019 NA Booth Demo](https://drive.google.com/open?id=1AA0Gh38H1CdnhMcqV1g7_BOthyRCqAm4)
 
 -   Multi-tenancy
     -   [Multi-Tenancy Design Overview](https://github.com/futurewei-cloud/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-overview.md)
