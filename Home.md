@@ -14,6 +14,7 @@ Below are some overview, talks and design documents that will help you understan
 
 -   Overview & Talks
     -   [Arktos Overview](https://docs.google.com/presentation/d/1PG1m27MYRh4kuq654W9HvdoZ5QDX9tWxoCMCfeOZUrE/edit?usp=sharing)
+    -   [Arktos current and next](https://github.com/futurewei-cloud/arktos/blob/master/docs/slides/arktos_current_work_and_next.pdf)
     -   [Slides for Kubecon 2019 NA Booth Demo](https://drive.google.com/open?id=1AA0Gh38H1CdnhMcqV1g7_BOthyRCqAm4)
 
 -   Multi-tenancy
