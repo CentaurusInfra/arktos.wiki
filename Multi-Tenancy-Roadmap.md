@@ -92,6 +92,10 @@ The details of each milestone and the execution status are listed in the next se
 - [x] containerd changes to pass tenant & extra CNI arguments
 - [x] virtlet changes to pass tenant & extra CNI arguments
 - [ ] Mizar network provider can be deployed
+  - [x] runtime changes for CNI integration
+  - [x] Kubelet changes to wait on readiness
+  - [ ] API Server changes for service IP
+  - [ ] DNS changes
 
 ## 7/30/2020
 
