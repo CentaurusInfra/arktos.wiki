@@ -80,13 +80,13 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 06/30/2020
 
 - [x] Bug Bash
-- [ ] Stabilization Improvement
+- [x] Stabilization Improvement
 
 #### Resource Management
 - [x] Check tenant existence during request processing 
 - [x] Tenant controller: tenant deletion
 - [x] Tenancy-aware resource quota controller
-- [x] "--tenant" command-line option for remaining verbs in Kubectl
+- [x] "--tenant" command-line option for patch and other verbs in Kubectl
 
 #### Network
 - [x] containerd changes to pass tenant & extra CNI arguments
@@ -95,7 +95,8 @@ The details of each milestone and the execution status are listed in the next se
 
 ## 7/30/2020
 
-- [ ] Define the expected behavior: node (virtual node?), daemonSet, Local PV/PV provionsioner for tenant users, system CRDs(like rook) in tenant spaces
+- [ ] Support more verbs in Kubectl 
+- [ ] Define the expected behavior: node (virtual node?), daemonSet, Local PV/PV provisioner for tenant users, system CRDs(like rook) in tenant spaces
 - [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
 - [ ] Tenant-level Resource quota
 - [ ] Cross-tenant access
