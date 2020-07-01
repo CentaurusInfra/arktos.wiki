@@ -31,22 +31,30 @@ The details of each milestone and the execution status are listed in the next se
 - [x] Add support for ResourceQuota, LimitRanger, and account for Pod-Overhead in Pod Vertical Scaling.
 - [x] Pod Vertical Scaling fault-tolerance against apiserver, scheduler, kubelet restarts.
 - [x] Concurrent requests (handle new requests when one is in progress)
-- [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
 
 ## Milestone 06/30/2020
 
-- [ ] VM under PodContainer CGroup  [Issue 266](https://github.com/futurewei-cloud/arktos/issues/266)
-- [ ] Initial VM Pod Vertical Scaling implementation
-  - [ ] Update PodResourceAllocation and NodeRestriction admission plugins to work for VMs and containers.
-  - [ ] Update apiserver validation code to work for VMs, verify no container regression.
-  - [ ] Update scheduler code to work for VMs and containers
-  - [ ] Fix kubelet code to work for VMs and containers on the updateContainerResources path
-  - [ ] Fix kubelet runtime-status query code and apiserver status generation code to report VM status and resources config.
-  - [ ] Arktos runtime CG update per VM resource changes
-  - [ ] Arktos runtime VM config update per VM resource changes
-- [ ] VM status report
+- [x] VM under PodContainer CGroup  [Issue 266](https://github.com/futurewei-cloud/arktos/issues/266)
+- [x] Initial VM Pod Vertical Scaling implementation
+  - [x] Update PodResourceAllocation and NodeRestriction admission plugins to work for VMs and containers.
+  - [x] Update apiserver validation code to work for VMs, verify no container regression.
+  - [x] Update scheduler code to work for VMs and containers
+  - [x] Fix kubelet code to work for VMs and containers on the updateContainerResources path
+  - [x] Fix kubelet runtime-status query code and apiserver status generation code to report VM status and resources config.
+  - [x] Arktos runtime CG update per VM resource changes
+  - [x] Arktos runtime VM config update per VM resource changes
+- [x] VM status report
 
-## Post 06/30/2020
+## Mile 07/30/2020
+
+- [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
+- [ ] Enable CI/CD for VM-runtime repo
+- [ ] Support latest Libvirt version for some required new APIs
+- [ ] Test the scenarios of VM CPU decrease and memory increase/decrease after libvirt update 
+- [ ] Extra-small VM instances
+
+## Post 07/30/2020
+- [ ] Arktos-Edge support
 - [ ] Add GPU end to end support for VM type  [Issue 264](https://github.com/futurewei-cloud/arktos/issues/264)
 - [ ] Bare metal provision
 - [ ] ARM Sanctuary PoC
