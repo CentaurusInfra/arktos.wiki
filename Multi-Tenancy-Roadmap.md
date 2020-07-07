@@ -107,9 +107,9 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Network
 
-- [ ] service IP will be managed by Arktos or network provider
-- [ ] Per-network service for "Kubernetes" and "Kube-DNS"
-- [ ] Flat network: multi-tenancy kube-proxy
+- [ ] service IPAM per network by kube-apiserver
+- [ ] kubernetes endpoint sharing
+- [ ] DNS alias of per-network service for "Kubernetes" and "Kube-DNS"
 - [ ] Per-network DNS pod auto deployment
 - [ ] Flat network operator deployment
 
@@ -118,4 +118,5 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Remaining controllers for multi-tenancy
 - [ ] Tenant-level rate limiting
 - [ ] Tenant-level usage metrics/statistics
+- [ ] Flat network: multi-tenancy kube-proxy
 - [ ] Flat network: policy-based network isolation
