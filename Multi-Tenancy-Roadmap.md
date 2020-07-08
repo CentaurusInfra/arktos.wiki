@@ -107,7 +107,8 @@ The details of each milestone and the execution status are listed in the next se
 
 #### Network
 
-- [ ] service IPAM per network by kube-apiserver
+- [x] service IPAM: external provider
+- [ ] service IPAM: default provider (Arktos API Server)
 - [ ] Endpoint of "kubernetes" read-only sharing across all tenant
 - [ ] DNS alias of per-network service for "Kubernetes" and "Kube-DNS"
 - [ ] Per-network DNS pod auto deployment
