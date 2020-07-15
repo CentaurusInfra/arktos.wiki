@@ -100,10 +100,9 @@ The details of each milestone and the execution status are listed in the next se
 ## 7/30/2020
 
 - [ ] Support more verbs in Kubectl 
+- [ ] E2E test for kubectl
 - [ ] Define the expected behavior: node (virtual node?), daemonSet, Local PV/PV provisioner for tenant users, system CRDs(like rook) in tenant spaces
-- [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
-- [ ] Tenant-level Resource quota
-- [ ] Cross-tenant access
+
 
 #### Network
 
@@ -116,6 +115,9 @@ The details of each milestone and the execution status are listed in the next se
 
 ## Post 07/30/2020
 
+- [ ] Refactoring: Set objectMeta.tenant for all objects (not urgent)
+- [ ] Tenant-level Resource quota
+- [ ] Cross-tenant access
 - [ ] Remaining controllers for multi-tenancy
 - [ ] Tenant-level rate limiting
 - [ ] Tenant-level usage metrics/statistics
