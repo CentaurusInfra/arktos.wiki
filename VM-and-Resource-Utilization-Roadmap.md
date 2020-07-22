@@ -48,7 +48,7 @@ The details of each milestone and the execution status are listed in the next se
 ## Milestone 07/30/2020
 
 - [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
-- [ ] Enable CI/CD for VM-runtime repo
+- [X] Enable CI/CD for VM-runtime repo
 - [ ] Support latest Libvirt version for some required new APIs
 - [ ] Verify the scenarios of VM CPU decrease and memory increase/decrease after libvirt update 
 - [ ] Extra-small VM instances
