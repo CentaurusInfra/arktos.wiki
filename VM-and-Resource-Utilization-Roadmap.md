@@ -50,7 +50,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
 - [X] Enable CI/CD for VM-runtime repo
 - [X] Support latest Libvirt version for some required new APIs
-- [ ] Verify the scenarios of VM CPU decrease and memory increase/decrease after libvirt update 
+- [ ] The initial E2E implementation of VM vCPU/memory increase and decrease
 
 ## Post 07/30/2020
 - [ ] Arktos-Edge support
