@@ -49,12 +49,12 @@ The details of each milestone and the execution status are listed in the next se
 
 - [ ] Design for VM support of Pod Vertical Scaling (CRI/VRI changes, investigate ballooning)
 - [X] Enable CI/CD for VM-runtime repo
-- [ ] Support latest Libvirt version for some required new APIs
+- [X] Support latest Libvirt version for some required new APIs
 - [ ] Verify the scenarios of VM CPU decrease and memory increase/decrease after libvirt update 
-- [ ] Extra-small VM instances
 
 ## Post 07/30/2020
 - [ ] Arktos-Edge support
+- [ ] Extra-small VM instances
 - [ ] Add GPU end to end support for VM type  [Issue 264](https://github.com/futurewei-cloud/arktos/issues/264)
 - [ ] Bare metal provision
 - [ ] ARM Sanctuary PoC
