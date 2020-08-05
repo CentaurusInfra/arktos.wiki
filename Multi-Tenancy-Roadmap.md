@@ -107,11 +107,11 @@ The details of each milestone and the execution status are listed in the next se
 #### Network
 
 - [x] service IPAM: external provider
-- [ ] service IPAM: default provider (Arktos API Server)
+- [x] service IPAM: default provider (Arktos API Server)
 - [x] Endpoint of "kubernetes" read-only sharing across all tenant
 - [ ] DNS alias of per-network service for "Kubernetes" and "Kube-DNS"
 - [ ] Per-network DNS pod auto deployment
-- [ ] Flat network operator deployment
+- [ ] Integration with Mizar network provider
 
 ## Post 07/30/2020
 
@@ -121,5 +121,7 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Remaining controllers for multi-tenancy
 - [ ] Tenant-level rate limiting
 - [ ] Tenant-level usage metrics/statistics
+- [ ] flat network: kube-proxy to support multi-tenancy
 - [ ] Flat network: multi-tenancy kube-proxy
 - [ ] Flat network: policy-based network isolation
+- [ ] Arktos network operator deployment
