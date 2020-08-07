@@ -59,6 +59,9 @@ The details of each milestone and the execution status are listed in the next se
 - [ ] Bare metal provision
 - [ ] ARM Sanctuary PoC
 - [ ] VPA integration for Pod Vertical Scaling feature
+- [ ] Skip kubelet request for updating resource while an existing resource updating is in progress
+- [ ] Dynamically support various of size of memory devices in hotplug/hotunplug
+- [ ] End to end test implementation for vertical scaling feature
 
 
 
