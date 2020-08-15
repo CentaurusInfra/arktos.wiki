@@ -40,4 +40,5 @@ All the tests should be done on
 - [ ] per-tenant CRD
 - [ ] system forced CRD
 
+### Protection on fixed bugs
 
