@@ -9,9 +9,21 @@ All the tests should be done on
 - a regular tenant scope with "--tenant" option by a system tenant user
 - [X] get
 - [X] create
+- [X] run
+- [X] delete
+- [X] cp
+- [X] exec
+- [X] apply
+- [X] scale
+- [X] patch
+- [X] create
+- [X] label
+- [X] autoscale
+- [X] diff
+- [X] cluster-info
 
 ### tenant controller
-- [X] resources created automatically at tenant initialization
+- [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
 
 ### controlles
 - [X] deployment controller
