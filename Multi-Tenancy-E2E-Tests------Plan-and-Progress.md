@@ -16,11 +16,12 @@ All the tests should be done on
 - [X] apply
 - [X] scale
 - [X] patch
-- [X] create
+- [X] create job
 - [X] label
 - [X] autoscale
 - [X] diff
 - [X] cluster-info
+- [X] expose
 
 ### tenant controller
 - [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
@@ -33,7 +34,7 @@ All the tests should be done on
 - [X] tenant deleter
 
 ### access control
-- [X] regular tenants can not visit resources like nodes
+- [ ] regular tenants can not visit resources like nodes
 
 ### CRD
 - [ ] per-tenant CRD
