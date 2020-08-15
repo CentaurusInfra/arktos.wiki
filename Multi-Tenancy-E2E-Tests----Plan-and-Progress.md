@@ -4,6 +4,16 @@ All the tests should be done on
 - a regular tenant scope with "--tenant" option by a system tenant user
 
 
-#### Kubectl commands 
-- [] get
-- [] create
+### Kubectl commands 
+- [X] get
+- [X] create
+
+### tenant controller
+- [X] resources created automatically 
+
+### access control
+- [X] regular tenants can not visit resources like nodes
+
+### CRD
+
+
