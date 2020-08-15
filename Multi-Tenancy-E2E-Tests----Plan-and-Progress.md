@@ -5,4 +5,5 @@ All the tests should be done on
 
 
 #### Kubectl commands 
-- 
+- [] get
+- [] create
