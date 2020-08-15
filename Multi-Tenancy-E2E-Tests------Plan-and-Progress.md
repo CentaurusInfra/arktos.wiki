@@ -26,7 +26,7 @@ All the tests should be done on
 ### tenant controller
 - [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
 
-### controlles
+### controllers
 - [X] deployment controller
 
 ### deleters
