@@ -2,7 +2,7 @@
 ### cluster basic functioning tests
 - [X] kube-dns and virtlet are running
 - [] kubectl commands
- - [X] create, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
+ **Done**: create, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
 
 ### tenant initialization & deleter tests 
 - [X] system tenant is created automatically. System tenant cannot be deleted.
