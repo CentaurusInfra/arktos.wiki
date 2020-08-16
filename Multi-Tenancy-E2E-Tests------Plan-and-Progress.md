@@ -12,12 +12,11 @@
 - [X] tenant deleter
 
 ### multi-tenancy Kubectl commands 
-All the tests should be done on
-- System tenant
+All the tests should be done by
 - a regular tenant with the tenant admin context specified
-- a regular tenant scope with "--tenant" option by a system tenant user
+- by a system tenant user with "--tenant" option 
 
-
+Tests for some verbs are done:
      **Done**: create, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
 
 
