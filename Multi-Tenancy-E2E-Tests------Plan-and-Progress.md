@@ -1,9 +1,9 @@
 
 ### cluster basic functioning tests
 - [X] kube-dns and virtlet are running
-system tenant is created automatically. System tenant cannot be deleted.
 
-### tenant initialization & delrter tests 
+
+### tenant initialization & deleter tests 
 - [X] system tenant is created automatically. System tenant cannot be deleted.
 - [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
 - [X] multi-tenancy namespace deleter
