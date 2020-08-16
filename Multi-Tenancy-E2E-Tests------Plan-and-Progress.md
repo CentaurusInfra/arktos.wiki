@@ -9,7 +9,7 @@
 - [X] multi-tenancy namespace deleter
 - [X] tenant deleter
 
-### multi—tenancy Kubectl commands 
+### multi-tenancy Kubectl commands 
 All the tests should be done on
 - System tenant
 - a regular tenant with the tenant admin context specified
