@@ -16,21 +16,10 @@ All the tests should be done on
 - System tenant
 - a regular tenant with the tenant admin context specified
 - a regular tenant scope with "--tenant" option by a system tenant user
-- [X] get
-- [X] create
-- [X] run
-- [X] delete
-- [X] cp
-- [X] exec
-- [X] apply
-- [X] scale
-- [X] patch
-- [X] create job
-- [X] label
-- [X] autoscale
-- [X] diff
-- [X] cluster-info
-- [X] expose
+
+
+     **Done**: create, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
+
 
 
 
