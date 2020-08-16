@@ -2,7 +2,7 @@
 ### cluster initialization
 - [X] system tenant is created automatically. System tenant cannot be deleted.
 
-### Kubectl commands 
+### multi—tenancy Kubectl commands 
 All the tests should be done on
 - System tenant
 - a regular tenant with the tenant admin context specified
@@ -23,15 +23,13 @@ All the tests should be done on
 - [X] cluster-info
 - [X] expose
 
-### tenant controller
+### tenant initialization & delrter tests 
 - [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
+- [X] multi-tenancy namespace deleter
+- [X] tenant deleter
 
 ### controllers
 - [X] deployment controller
-
-### deleters
-- [X] namespace deleter
-- [X] tenant deleter
 
 ### access control
 - [ ] regular tenants can not visit resources like nodes
