@@ -1,3 +1,7 @@
+## Goal as of 8/30/2020 ##
+
+Cover the multi-tenancy features checked in as of 7/30/2020 with e2e tests.
+
 
 ### System Tenant basic functioning tests
 - [X] kube-dns and virtlet are running
@@ -32,7 +36,6 @@ Tests for for the following verbs are done: create, get, describe, run, delete, 
 - [ ] statefulset controller
 - [ ] persistentvolume controller
 - [ ] NodeLifeCycle controller
-
 
 ### access control
 - [ ] regular tenants can not visit resources like nodes
