@@ -24,6 +24,14 @@ Tests for for the following verbs are done: create, get, describe, run, delete, 
 - [X] serviceaccount controller
 - [X] token controller
 - [X] endpoints controller
+- [ ] job controller
+- [ ] cronjob controller
+- [ ] daemonset controller
+- [ ] per-tenant resource quota controller
+- [ ] service controller
+- [ ] statefulset controller
+- [ ] persistentvolume controller
+
 
 ### access control
 - [ ] regular tenants can not visit resources like nodes
