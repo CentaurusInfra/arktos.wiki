@@ -1,5 +1,5 @@
 
-### cluster basic functioning tests
+### System Tenant basic functioning tests
 - [X] kube-dns and virtlet are running
 - [ ] kubectl commands
 
@@ -31,6 +31,7 @@ Tests for for the following verbs are done: create, get, describe, run, delete, 
 - [ ] service controller
 - [ ] statefulset controller
 - [ ] persistentvolume controller
+- [ ] NodeLifeCycle controller
 
 
 ### access control
