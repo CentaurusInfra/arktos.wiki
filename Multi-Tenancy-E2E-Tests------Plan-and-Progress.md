@@ -18,7 +18,7 @@ Cover the multi-tenancy features checked in as of 7/30/2020 with e2e tests.
 ### multi-tenancy Kubectl commands 
 All the tests should be done by
 - a regular tenant with the tenant admin context specified
-- by a system tenant user with "--tenant" option 
+- a system tenant user with "--tenant" option 
 
 Tests for verbs:
 - [x] create
