@@ -20,7 +20,24 @@ All the tests should be done by
 - a regular tenant with the tenant admin context specified
 - by a system tenant user with "--tenant" option 
 
-Tests for for the following verbs are done: create, get, describe, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
+Tests for verbs:
+- [x] create
+- [x] get
+- [x] describe
+- [x] run
+- [x] delete
+- [x] cp
+- [x] exec
+- [x] apply
+- [x] scale
+- [x] patch
+- [x] create job
+- [x] label
+- [x] autoscale
+- [x] diff
+- [x] cluster-info
+- [x] expose
+
 
 ### controllers
 - [X] deployment controller
