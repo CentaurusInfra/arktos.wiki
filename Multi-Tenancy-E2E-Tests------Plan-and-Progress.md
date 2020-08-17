@@ -23,6 +23,7 @@ All the tests should be done by
 Tests for verbs:
 - [x] create
 - [x] get
+- [x] config (together verification of setup_client.sh)
 - [x] describe
 - [x] run
 - [x] delete
