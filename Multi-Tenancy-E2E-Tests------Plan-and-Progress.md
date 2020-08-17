@@ -24,6 +24,10 @@ Tests for some verbs are done:
 
 ### controllers
 - [X] deployment controller
+- [X] replicaset controller
+- [X] serviceaccount controller
+- [X] token controller
+- [X] endpoints controller
 
 ### access control
 - [ ] regular tenants can not visit resources like nodes
