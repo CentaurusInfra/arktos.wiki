@@ -20,7 +20,6 @@ Tests for some verbs are done
 
      **Done**: create, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
 
-
 ### controllers
 - [X] deployment controller
 - [X] replicaset controller
