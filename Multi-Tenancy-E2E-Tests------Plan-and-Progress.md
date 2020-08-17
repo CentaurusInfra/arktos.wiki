@@ -3,7 +3,7 @@
 - [X] kube-dns and virtlet are running
 - [ ] kubectl commands
 
-     **Done**: create, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
+     **Done**: create, get, describe, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
 
 ### tenant initialization & deleter tests 
 - [X] system tenant is created automatically. System tenant cannot be deleted.
@@ -16,7 +16,7 @@ All the tests should be done by
 - a regular tenant with the tenant admin context specified
 - by a system tenant user with "--tenant" option 
 
-Tests for for the following verbs are done: create, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
+Tests for for the following verbs are done: create, get, describe, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
 
 ### controllers
 - [X] deployment controller
