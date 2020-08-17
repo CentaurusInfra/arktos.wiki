@@ -37,6 +37,19 @@ Tests for verbs:
 - [x] diff
 - [x] cluster-info
 - [x] expose
+- [ ] annotate
+- [ ] port-forward
+- [ ] set
+- [ ] edit
+- [ ] rollout
+- [ ] history
+- [ ] taint
+- [ ] logs
+- [ ] attach
+- [ ] replace
+- [ ] wait
+- [ ] api-resources
+- [ ] api-versions
 
 
 ### controllers
