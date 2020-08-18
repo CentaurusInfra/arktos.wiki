@@ -9,6 +9,11 @@ Cover the multi-tenancy features checked in as of 7/30/2020 with e2e tests.
 
      **Done**: create, get, describe, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
 
+### Multi-Tenancy Resource Models
+- [ ] the field of metadata.tenant exists in object definition
+- [ ] the value of metadata.tenant and metadata.namespace are set properly for objects of different scopes (namespace-scope, tenant-scope and cluster scope)
+- [ ] multi-tenancy self-link
+
 ### Tenant Initialization & Deleter tests 
 - [X] system tenant is created automatically. System tenant cannot be deleted.
 - [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
@@ -16,8 +21,10 @@ Cover the multi-tenancy features checked in as of 7/30/2020 with e2e tests.
 - [X] tenant deleter
 
 ### Multi-tenancy Kubectl Commands 
+This test suite verifies the kubectl can operate on the multi-tenancy objects. 
+
 All the tests should be done by
-- a regular tenant with the tenant admin context specified
+- a regular tenant with the tenant-admin-context specified
 - a system tenant user with "--tenant" option 
 
 Tests for verbs:
@@ -71,8 +78,8 @@ Tests for verbs:
 ### Access Control
 - [ ] regular tenants can not visit resources like nodes
 
-### CRD
-- [ ] per-tenant CRD
+### Multi-Tenancy CRD
+#### per-tenant CRD
 - [ ] system forced CRD
 
 ### Protection on fixed bugs
