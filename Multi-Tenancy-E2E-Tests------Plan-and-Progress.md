@@ -2,7 +2,6 @@
 
 Cover the multi-tenancy features checked in as of 7/30/2020 with e2e tests.
 
-
 ### System Tenant Basic Functioning Tests
 - [X] kube-dns and virtlet are running
 - [ ] kubectl commands
@@ -91,7 +90,7 @@ Tests for verbs:
 - [ ] System Tenant can list the custom resources of all the tenants, while a regular tenant can only list his own 
 - [ ] regular-tenant deleter 
 
-### Miscellaneous  ( Protection on fixed bugs if not covered in the above suites)
+### Miscellaneous  ( including protection on fixed bugs if not covered in the above suites)
 - [ ] Creatging Node-Affinity pod ( https://github.com/futurewei-cloud/arktos/issues/505 )
 - [ ] TenantExists Admission Controller
 
