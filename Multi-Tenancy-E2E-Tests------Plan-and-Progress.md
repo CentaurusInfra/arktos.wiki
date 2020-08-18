@@ -14,7 +14,7 @@ Cover the multi-tenancy features checked in as of 7/30/2020 with e2e tests.
 - [ ] the value of metadata.tenant and metadata.namespace are set properly for objects of different scopes (namespace-scope, tenant-scope and cluster scope)
 - [ ] multi-tenancy self-link
 
-### Tenant Initialization & Deleter tests 
+### Tenant Initialization & Deleter Tests 
 - [X] system tenant is created automatically. System tenant cannot be deleted.
 - [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
 - [X] multi-tenancy namespace deleter
@@ -76,11 +76,19 @@ Tests for verbs:
 - [ ] NodeLifeCycle controller
 
 ### Access Control
-- [ ] regular tenants can not visit resources like nodes
+- [ ] regular tenants can not visit system-tenant-only resources, like nodes, tenants, etc.
+- [ ] regular tenant can not visit resources under a different tenant (including system)
 
 ### Multi-Tenancy CRD
 #### per-tenant CRD
-- [ ] system forced CRD
+- [ ] CRD resource discovery
+- [ ] CRD isolation
+- [ ] CRD deleter deletes all the custom resources
+#### system forced CRD
+- [ ] CRD visible to all the tenants
+- [ ] Regular tenants cannot overwrite/update/delete such CRDs
+- [ ] System Tenant can list the custom resources of all the tenants, while a regular tenant can only list his own 
+- [ ] regular-tenant deleter 
 
-### Protection on fixed bugs
+### Protection on fixed bugs ( if not covered in the above suites)
 
