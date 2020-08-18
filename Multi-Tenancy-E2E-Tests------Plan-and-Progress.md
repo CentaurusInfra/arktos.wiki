@@ -3,19 +3,19 @@
 Cover the multi-tenancy features checked in as of 7/30/2020 with e2e tests.
 
 
-### System Tenant basic functioning tests
+### System Tenant Basic Functioning Tests
 - [X] kube-dns and virtlet are running
 - [ ] kubectl commands
 
      **Done**: create, get, describe, run, delete, cp, exec, apply, scale, patch, create job, label, autoscale, diff, cluster-info, expose
 
-### tenant initialization & deleter tests 
+### Tenant Initialization & Deleter tests 
 - [X] system tenant is created automatically. System tenant cannot be deleted.
 - [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
 - [X] multi-tenancy namespace deleter
 - [X] tenant deleter
 
-### multi-tenancy Kubectl commands 
+### Multi-tenancy Kubectl Commands 
 All the tests should be done by
 - a regular tenant with the tenant admin context specified
 - a system tenant user with "--tenant" option 
@@ -53,7 +53,7 @@ Tests for verbs:
 - [ ] api-versions
 
 
-### controllers
+### Multi-Tenancy Controllers
 - [X] deployment controller
 - [X] replicaset controller
 - [X] serviceaccount controller
@@ -68,7 +68,7 @@ Tests for verbs:
 - [ ] persistentvolume controller
 - [ ] NodeLifeCycle controller
 
-### access control
+### Access Control
 - [ ] regular tenants can not visit resources like nodes
 
 ### CRD
