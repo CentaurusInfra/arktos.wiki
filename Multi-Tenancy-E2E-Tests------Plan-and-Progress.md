@@ -18,7 +18,8 @@ Cover the multi-tenancy features checked in as of 7/30/2020 with e2e tests.
 - [X] system tenant is created automatically. System tenant cannot be deleted.
 - [X] resources (namespaces, service accounts, clusterroles, clsuterrolebindings) created automatically at tenant initialization  
 - [X] multi-tenancy namespace deleter
-- [X] tenant deleter
+- [X] tenant deleter deletes all the resources under the tenant
+- [X] the tenant context is no longer working when a tenant is deleted
 
 ### Multi-tenancy Kubectl Commands 
 This test suite verifies the kubectl can operate on the multi-tenancy objects. 
@@ -90,5 +91,8 @@ Tests for verbs:
 - [ ] System Tenant can list the custom resources of all the tenants, while a regular tenant can only list his own 
 - [ ] regular-tenant deleter 
 
-### Protection on fixed bugs ( if not covered in the above suites)
+### Miscellaneous  ( Protection on fixed bugs if not covered in the above suites)
+- [ ] Creatging Node-Affinity pod ( https://github.com/futurewei-cloud/arktos/issues/505 )
+- [ ] TenantExists Admission Controller
+
 
