@@ -49,4 +49,4 @@ This release contains the following improvements:
 * Improved build and test infrastructure.
 * large-scale scalability and perf test:
   * Verified support of 300K pods with 10k nodes within performance constraint.
-  * Improve pods and controller objects throughput via multiple controller managers. 
+  * Verified throughput improvement of pods and controller objects. 
