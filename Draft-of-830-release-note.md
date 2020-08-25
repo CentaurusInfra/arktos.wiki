@@ -9,16 +9,16 @@ This release contains the following improvements:
 
 **Unified VM/Container:** 
 
-* Add features of in-place container vertical scaling.
-* Add the initial implementation of in-place VM vertical scaling, based on vcpu and memory hotplug.
+* Add features of **in-place container vertical scaling**.
+* Add the initial implementation of **in-place VM vertical scaling**, based on vcpu and memory hotplug.
 * Use same cgroup hierarchy for container pods and VM pods.
 * Refactor and simplify the runtime manager code in kubelet.
 * Bump to new libvirt version in Arktos VM runtime.
 
 **Multi Tenancy:**
 
-* Add the new feature of per-tenant CRD. Each tenant can install their own CRDs without impacting each other.
-* Add the new feature of  system-shared CRD. Tenants can share a CRD installed in system space.
+* Add the new feature of **per-tenant CRD**. Each tenant can install their own CRDs without impacting each other.
+* Add the new feature of **tenant-shared CRD**. Tenants can share a CRD installed in system space.
 * Add support of tenant.All in client-go.
 * Add support of patch and more other commands for "--tenant" option in kubelet.
 * Update job controller to make it tenancy-aware.
@@ -28,7 +28,7 @@ This release contains the following improvements:
 * Update resource quota controller to make it tenancy-aware.
 * Update daemonset controller to make it tenancy-aware.
 * Update cronjob controller to make it tenancy-aware.
-* Update Tenant controller to:
+* Update **Tenant controller** to:
     * Initialize default tenant role and role binding during tenant creation.
     * Initialize default network object during tenant creation. 
     * Support tenant deletion.
@@ -36,17 +36,17 @@ This release contains the following improvements:
 
 **Multi-Tenancy Networking:**
 
-* Add the new CRD object "Network".
-* Support per-network service IP allocation.
+* Add the new **CRD object "Network"**.
+* Support **per-network service IP** allocation.
 * Add pod network annotations and check readiness in kubelet.
 * Initial implementation of flat network controller.
 
 **Scalability:**
 
-* Support multiple etcd clusters to shard cluster data.
+* Support **multiple etcd clusters** to shard cluster data.
 * Stabilization and lots of bug fixes in API Server partitioning and controller partitioning.
 * Add test infrastructure support for AWS.
 * Improved build and test infrastructure.
 * large-scale scalability and perf test:
-  * Verified support of 300K pods with 10k nodes within performance constraint.
+  * Verified support of **300K pods with 10k nodes** within performance constraint.
   * Verified throughput improvement of pods and controller objects. 
