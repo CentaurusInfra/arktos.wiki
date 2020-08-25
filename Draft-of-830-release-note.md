@@ -37,9 +37,9 @@ This release contains the following improvements:
 **Multi-Tenancy Networking:**
 
 * Add the new **CRD object "Network"**.
-* Support **per-network service IP** allocation.
+* Initial support of **per-network service IP** allocation.
 * Add pod network annotations and check readiness in kubelet.
-* Initial implementation of flat network controller.
+* Initial implementation of flat network controller, with flannel network provider.
 
 **Scalability:**
 
