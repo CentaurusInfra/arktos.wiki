@@ -1,7 +1,7 @@
 This release contains the following improvements: 
 
  * Tons of new features in areas of unified VM/container, multi-tenancy and scalability. 
- * Improved project test infrastructure and tool scripts.
+ * Improved build/test infrastructure and automation scripts.
  * Large scalability test and load test.
  * Stabilization, bug fixes and more test coverage.
 
