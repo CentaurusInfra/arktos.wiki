@@ -44,9 +44,10 @@ This release contains the following improvements:
 **Scalability:**
 
 * Support **multiple etcd clusters** to shard cluster data.
-* Stabilization and lots of bug fixes in API Server partitioning and controller partitioning.
+* Stabilization and enhancement of multiple API Server partitioning.
+* Stabilization and enhancement of multiple controller partitioning.
 * Add test infrastructure support for AWS.
 * Improved build and test infrastructure.
 * large-scale scalability and perf test:
   * Verified support of **300K pods with 10k nodes** within performance constraint.
-  * Verified throughput improvement of pods and controller objects. 
+  * Verified **5x** pod scheduling throughput improvement with 10 controller manager instances.
