@@ -1,8 +1,8 @@
 This release contains the following enhancements: 
 
  * Tons of new features such as in-place vertical scaling, multi-tenancy CRD, multi-tenancy controllers, Multi-cluster ETCD, multi-tenancy networking, etc.  
- * Large scalability test and load test.
- * Stabilization, bug fixes, improved test infrastructure and more test coverage.
+ * 10K nodes large-scale scalability test and load test.
+ * Stabilization, improved build&test infrastructure and more test coverage.
 
 ## Key Features and Improvements 
 
