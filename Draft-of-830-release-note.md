@@ -1,9 +1,8 @@
-This release contains the following improvements: 
+This release contains the following enhancements: 
 
- * Tons of new features in areas of unified VM/container, multi-tenancy and scalability. 
- * Improved build/test infrastructure and automation scripts.
+ * Tons of new features such as in-place vertical scaling, multi-tenancy CRD, multi-tenancy controllers, Multi-cluster ETCD, multi-tenancy networking, etc.  
  * Large scalability test and load test.
- * Stabilization, bug fixes and more test coverage.
+ * Stabilization, bug fixes, improved test infrastructure and more test coverage.
 
 ## Key Features and Improvements 
 
@@ -11,9 +10,10 @@ This release contains the following improvements:
 
 * Add features of **in-place container vertical scaling**.
 * Add the initial implementation of **in-place VM vertical scaling**, based on vcpu and memory hotplug.
+* Bump to new libvirt version in Arktos VM runtime.
+* Enable standalone deployment of Arktos VM runtime for edge scenarios.
 * Use same cgroup hierarchy for container pods and VM pods.
 * Refactor and simplify the runtime manager code in kubelet.
-* Bump to new libvirt version in Arktos VM runtime.
 
 **Multi Tenancy:**
 
