@@ -25,13 +25,14 @@ The detailed enhancements are listed below.
 * Add the new feature of **tenant-shared CRD**. Tenants can share a CRD installed in system space.
 * Add support of tenant.All in client-go.
 * Add support of patch and more other commands for "--tenant" option in kubelet.
-* Update job controller to make it tenancy-aware.
-* Update volume controller to make it tenancy-aware, and also corresponding changes in scheduler and kubelet.
-* Update statefulSet controller to make it tenancy-aware.
-* Update service controller to make it tenancy-aware.
-* Update resource quota controller to make it tenancy-aware.
-* Update daemonset controller to make it tenancy-aware.
-* Update cronjob controller to make it tenancy-aware.
+* Update most commonly-used controllers to **tenancy-aware controllers**:
+    * Job controller
+    * Volume controller, include corresponding changes in scheduler and kubelet
+    * StatefulSet controller 
+    * Service controller
+    * Resource quota controller
+    * Daemonset controller
+    * Cronjob controller
 * Update **Tenant controller** to:
     * Initialize default tenant role and role binding during tenant creation.
     * Initialize default network object during tenant creation. 
