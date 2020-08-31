@@ -2,7 +2,7 @@ This release contains some new core features, scalability improvement and lots o
 
 Some highlights include:   
 
- * New core features such as **in-place vertical scaling of both container and VM**, **etcd partitioning**, **multi-tenancy controllers & CRD**, **multi networking**, etc.  
+ * New core features such as **etcd partitioning**, **multi-tenancy controllers & CRD**, **in-place vertical scaling of both container and VM**, **multi networking**, etc.  
  * Verified scalability improvement of **300K pods and 10K nodes**.
  * Stabilization, improved build&test infrastructure and more test coverage.
 
@@ -48,11 +48,10 @@ The detailed enhancements are listed below.
 
 **Scalability:**
 
+* Verified support of **300K pods with 10k nodes** within performance constraint.
 * Support **multiple etcd clusters** to shard cluster data.
+* Bump to latest etcd version and customized it for multi-etcd partitioning.
 * Stabilization and enhancement of multiple API Server partitioning.
 * Stabilization and enhancement of multiple controller partitioning.
 * Add test infrastructure support for AWS.
 * Improved build and test infrastructure.
-* large-scale scalability and perf test:
-  * Verified support of **300K pods with 10k nodes** within performance constraint.
-  * Verified **5x** pod scheduling throughput improvement with 10 controller manager instances.
