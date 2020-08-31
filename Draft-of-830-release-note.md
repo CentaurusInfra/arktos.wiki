@@ -1,8 +1,12 @@
-This release contains the following enhancements: 
+This release contains some new core features, scalability improvement and lots of stabilization improvements.
 
- * Tons of new features such as in-place vertical scaling, multi-tenancy CRD, multi-tenancy controllers, Multi-cluster ETCD, multi-tenancy networking, etc.  
- * 10K nodes large-scale scalability test and load test.
+Some highlights include:   
+
+ * New core features such as **in-place vertical scaling of both container and VM**, **etcd partitioning**, **multi-tenancy controllers & CRD**, **multi networking**, etc.  
+ * Verified scalability improvement of **300K pods and 10K nodes**.
  * Stabilization, improved build&test infrastructure and more test coverage.
+
+The detailed enhancements are listed below.
 
 ## Key Features and Improvements 
 
