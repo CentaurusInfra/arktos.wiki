@@ -30,7 +30,7 @@ For all cases, also verify:
  * Pod IP is assigned from the specified subnet.
  * Pod "readiness" and other annotations are correctly updated.
 
-# Case #3: Service 
+# Case #3: Service Connectivity
 
 | Steps   |      Expected Result    | 
 |----------|:-------------|
