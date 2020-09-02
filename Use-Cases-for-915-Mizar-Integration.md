@@ -9,7 +9,8 @@
 | Steps   |      Expected Result    | 
 |----------|:-------------|
 | kubectl create tenant T1 |  A "default" network is created and ready for use| 
-| kubectl create -f demoNetwork.yaml --tenant T1 |  a "demo" network is created and ready for use | 
+| kubectl create -f demoNetwork.yaml --tenant T1 |  A "demo" network is created and ready for use | 
+| kubectl delete network demo |  The "demo" network is deleted | 
 
 How to check a network is ready:
 
