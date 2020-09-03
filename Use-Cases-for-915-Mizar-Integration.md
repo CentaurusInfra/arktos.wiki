@@ -23,8 +23,8 @@ How to check a network is ready:
 | Steps   |      Expected Result    | 
 |----------|:-------------|
 | kubectl create -f pod1.yaml |  pod1 is running, IP assigned | 
-| kubectl create -f pod2.yaml **with a same node selector to pod1** |  pod3 is running, IP assigned, and able to communicate with pod1 |
-| kubectl create -f pod3.yaml **with a different node selector to pod1** |  pod3 is running, IP assigned, and able to communicate with pod1 |
+| kubectl create -f pod2.yaml **with a same node selector to pod1** |  pod2 is running, IP assigned, and able to communicate with pod1 |
+| kubectl create -f pod3.yaml **with a different node selector to pod1** |  pod3 is running, IP assigned, and able to communicate with pod1 and pod2 |
 
 For all cases, also verify:
  * Pod IP is assigned from the specified subnet.
@@ -35,7 +35,7 @@ For all cases, also verify:
 | Steps   |      Expected Result    | 
 |----------|:-------------|
 | kubectl create -f deployment1, service1.yaml |  service1 is assigned an IP from the clusterIP range in network object | 
-| Access the cluster IP from a node|  the cluster IP is accessible |
+| Access the cluster IP from a node or from a pod|  the cluster IP is accessible |
 | Kubectl scale deployment1|  verify the pod IP list is correctly updated for the cluster IP |
 | Kubectl delete deployment1, service1 | Deletion succeed, and all endpoints are deleted on Mizar side as well|
 
