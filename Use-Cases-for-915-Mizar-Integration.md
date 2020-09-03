@@ -10,13 +10,13 @@
 |----------|:-------------|
 | kubectl create tenant T1 |  A "default" network is created and ready for use| 
 | kubectl create -f demoNetwork.yaml --tenant T1 |  A "demo" network is created and ready for use | 
-| kubectl delete network demo |  The "demo" network is deleted | 
+| kubectl delete network demo |  The "demo" network is deleted (? Pending decision)  | 
 
 How to check a network is ready:
 
 1. Its "status" is "ready"
 2. Per-network "kube-DNS" service is created.
-3. Per-network DNS deployment is created. ((Hongwei: is this available?)
+3. Per-network DNS deployment is created.
 
 # Case #2: Pod Connectivity 
 
