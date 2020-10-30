@@ -26,6 +26,8 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [x] kubelet: node and lease update using a new client
 - [ ] node controller: pod and statefulset informer using a new client
 
+## Milestone 2 (More tenant partitions?)
+
 # Future Milestones
 
 - [ ] Improve Kubemark to simulate more than 20K nodes.
