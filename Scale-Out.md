@@ -28,6 +28,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 # Future Milestones
 
+- [ ] Improve Kubemark to simulate more than 20K nodes
 - [ ] Reduce the number of watch connections on a tenant partition
 - [ ] One scheduler instance can't cache unlimited nodes. need optimizations like node preferences, sampling, etc.
 - [ ] Some controllers in tenant partitions also cache all nodes. Needs change as well.
