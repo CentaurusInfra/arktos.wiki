@@ -28,13 +28,13 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 # Future Milestones
 
-- [ ] Improve Kubemark to simulate more than 20K nodes
-- [ ] Change Proxy (API Gateway) to use dynamic map lookup instead of static configuration
-- [ ] Reduce the number of watch connections on a tenant partition
-- [ ] One scheduler instance can't cache unlimited nodes. need optimizations like node preferences
-- [ ] Scheduler sampling to improve scheduling throughput
+- [ ] Improve Kubemark to simulate more than 20K nodes.
+- [ ] Change Proxy (API Gateway) to use dynamic map lookup instead of static configuration.
+- [ ] Reduce the number of watch connections on a tenant partition.
+- [ ] One scheduler instance can't cache unlimited nodes. need optimizations like node preferences.
+- [ ] Scheduler sampling to improve scheduling throughput.
 - [ ] Some controllers in tenant partitions also cache all nodes. Needs change as well.
 - [ ] Current node controller caches all pods and statefulsets. 
 - [ ] Try to avoid aggregated watch on API gateway
   -- does "node.podList" help?
-- [ ] Do we still need to coordinate etcd revisions among partitions? Probably not. But need more detailed analysis. 
+- [ ] Do we still need to coordinate etcd revisions among partitions? Probably not. But need more detailed analysis and some changes.
