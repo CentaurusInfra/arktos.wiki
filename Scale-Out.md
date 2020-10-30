@@ -35,4 +35,4 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [ ] Current node controller caches all pods and statefulsets. 
 - [ ] Try to avoid aggregations on API gateway
   -- does "node.podList" help?
-- [ ] Do we still need to coordinate etcd revisions among partitions? Probably not. But need more detailed discussions. 
+- [ ] Do we still need to coordinate etcd revisions among partitions? Probably not. But need more detailed analysis. 
