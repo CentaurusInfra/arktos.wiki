@@ -37,6 +37,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [ ] Reduce the number of watch connections on a tenant partition.
 - [ ] One scheduler instance can't cache unlimited nodes. need optimizations like node preferences.
 - [ ] Scheduler sampling to improve scheduling throughput.
+- [ ] Reduce scheduling conflicts (still node preference?)
 - [ ] Some controllers in tenant partitions also cache all nodes. Needs change as well.
 - [ ] Current node controller caches all pods and statefulsets. 
 - [ ] Try to avoid aggregated watch on API gateway
