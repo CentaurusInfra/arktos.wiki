@@ -1,4 +1,4 @@
-This document tracks the milestones, tasks and ideas related to scale-out architecture.
+This document tracks the milestones, tasks and ideas related to scale out Arktos.
 
 # Milestones
 
