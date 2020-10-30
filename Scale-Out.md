@@ -28,7 +28,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 ## Milestone 2 (More tenant partitions?)
 
-# Future Milestones
+## Future Milestones
 
 - [ ] Improve Kubemark to simulate more than 20K nodes.
 - [ ] Change Proxy (API Gateway) to use dynamic map lookup instead of static configuration.
