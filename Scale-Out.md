@@ -16,8 +16,8 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 **Build&Test Scripts:**
 - [ ] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
-  * For tenant partition, disable node controller and workload controller manager, add deployment and replicaSet controllers into controller manager
-  * for resource partition, disable scheduler, workload controller manager and other controllers except node lifecycle controller (https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/)
+  * For tenant partition, disable node controller and workload controller manager, add deployment and replicaSet controllers into controller manager (https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/)
+  * for resource partition, disable scheduler, workload controller manager and other controllers except node lifecycle controller 
 - [ ] Do we need nodeIPAM controller?  
 - [ ] Update Kubemark and perf test to work with the scale-out design.
 - [ ] The service token issue in NodeLifecycle controller?
