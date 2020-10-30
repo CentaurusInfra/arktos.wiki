@@ -14,7 +14,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 - [x] Setup a proxy to statically route requests: 1) for "nodes" and "nodeLeases", redirect to resource partition. 2) for everything else, redirect to tenant partition
 
-**Build&Test Scrips:**
+**Build&Test Scripts:**
 - [ ] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
   * For tenant partition, disable node controller
   * for resource partition, disable scheduler and other controllers except node lifecycle controller
