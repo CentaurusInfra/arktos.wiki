@@ -21,7 +21,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   * The service token issue in NodeLifecycle controller?
 - [ ] Update Kubemark and perf test to work with the scale-out design.
 
-Investigation on required code changes if not proxy:
+**Investigation on required code changes if not proxy:**
 - [x] scheduler: node informer using a new client 
 - [x] kubelet: node and lease update using a new client
 - [ ] node controller: pod and statefulset informer using a new client
