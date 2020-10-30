@@ -11,22 +11,27 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 ## Milestone 1
 
 **API gateway:**
-- [ ] Setup a proxy to statically route requests: 1) for "nodes" and "nodeLeases", redirect to resource partition. 2) for everything else, redirect to tenant partition
 
-**Resource partition:**
-- [ ] Update script to launch a resource partition with simplified controller manager, no scheduler
-- [ ] Disable all other controllers in control manager except NodeLifecycle controller
-- [ ] The service token issue in NodeLifecycle controller?
-
-**Tenant partition:**
+- [x] Setup a proxy to statically route requests: 1) for "nodes" and "nodeLeases", redirect to resource partition. 2) for everything else, redirect to tenant partition
 
 **Build&Test Scrips:**
 - [ ] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
+  * For tenant partition, disable node controller
+  * for resource partition, disable scheduler and other controllers except node lifecycle controller
+  * The service token issue in NodeLifecycle controller?
 - [ ] Update Kubemark and perf test to work with the scale-out design.
+
+Investigation on required code changes if not proxy:
+- [x] scheduler: node informer using a new client 
+- [x] kubelet: node and lease update using a new client
+- [ ] node controller: pod and statefulset informer using a new client
 
 # Future Milestones
 
 - [ ] Reduce the number of watch connections on a tenant partition
+- [ ] One scheduler instance can't cache unlimited nodes. need optimizations like node preferences, sampling, etc.
+- [ ] Some controllers in tenant partitions also cache all nodes. Needs change as well.
+- [ ] Current node controller caches all pods and statefulsets. 
 - [ ] Try to avoid aggregations on API gateway
   -- does "node.podList" help?
 - [ ] Do we still need to coordinate etcd revisions among partitions? Probably not. But need more detailed discussions. 
