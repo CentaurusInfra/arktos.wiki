@@ -16,9 +16,10 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 **Build&Test Scripts:**
 - [ ] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
-  * For tenant partition, disable node controller
-  * for resource partition, disable scheduler and other controllers except node lifecycle controller
+  * For tenant partition, disable node controller and workload controller manager.
+  * for resource partition, disable scheduler, workload controller manager and other controllers except node lifecycle controller
   * The service token issue in NodeLifecycle controller?
+  * Do we need nodeIPAM controller?
 - [ ] Update Kubemark and perf test to work with the scale-out design.
 
 **Investigation on required code changes if not proxy:**
