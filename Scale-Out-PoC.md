@@ -15,13 +15,13 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [x] Setup a proxy to statically route requests: 1) for "nodes" and "nodeLeases", redirect to resource partition. 2) for everything else, redirect to tenant partition
 
 **Build&Test Scripts:**
-- [ ] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
+- [x] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
   * For tenant partition, disable node controller and workload controller manager, add deployment and replicaSet controllers into controller manager (https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/)
   * for resource partition, disable scheduler, workload controller manager and other controllers except node lifecycle controller 
-- [ ] Do we need nodeIPAM controller?  
+- [x] Do we need nodeIPAM controller?  
 - [ ] Update Kubemark and perf test to work with the scale-out design.
-- [ ] The service token issue in NodeLifecycle controller?
-- [ ] A new branch for scale-out PoC
+- [x] The service token issue in NodeLifecycle controller?
+- [x] A new branch for scale-out PoC
 
 **Investigation on required code changes if not proxy:**
 - [x] scheduler: node informer using a new client 
