@@ -33,7 +33,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 ## Future Milestones
 
-- [ ] Update node controller to use a separate client for pods related objects
+- [ ] Update node controller to use a separate client for objects in tenant partition
 - [ ] Improve Kubemark to simulate more than 20K nodes.
 - [ ] Change Proxy (API Gateway) to use dynamic map lookup instead of static configuration.
 - [ ] Reduce the number of watch connections on a tenant partition.
