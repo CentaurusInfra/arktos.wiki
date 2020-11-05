@@ -13,6 +13,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 **API gateway:**
 
 - [x] Setup a proxy to statically route requests: 1) for "nodes" and "nodeLeases", redirect to resource partition. 2) for everything else, redirect to tenant partition
+- [ ] Workaround: redirect some requests (for common system-level URLs) based on client IP 
 
 **Build&Test Scripts:**
 - [x] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
@@ -23,15 +24,16 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [x] The service token issue in NodeLifecycle controller?
 - [x] A new branch for scale-out PoC
 
-**Investigation on required code changes if not proxy:**
+**Investigation:**
+- [ ] Why is there a huge latency delay
 - [x] scheduler: node informer using a new client 
 - [x] kubelet: node and lease update using a new client
-- [ ] node controller: pod and statefulset informer using a new client
 
 ## Milestone 2 (More tenant partitions?)
 
 ## Future Milestones
 
+- [ ] Update node controller to use a separate client for pods related objects
 - [ ] Improve Kubemark to simulate more than 20K nodes.
 - [ ] Change Proxy (API Gateway) to use dynamic map lookup instead of static configuration.
 - [ ] Reduce the number of watch connections on a tenant partition.
