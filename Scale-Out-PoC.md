@@ -1,14 +1,8 @@
 This document tracks the milestones, tasks and ideas related to scale out Arktos.
 
-# Milestones
-
-1. Prototype: 1 tenant partition, 1 resource partition, API Gateway
-2. Future milestones
-
 # Tasks
 
-
-## Milestone 1
+## Milestone 1 (One tenant partition, One resource partition, API Gateway)
 
 **API gateway:**
 
