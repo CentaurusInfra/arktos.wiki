@@ -19,13 +19,16 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [x] A new branch for scale-out PoC
 
 **Investigation:**
-- [ ] Why is there a huge latency delay
+- [x] Why is there a huge latency delay -- (Added HTTP 1.1)
+- [ ] Intermittent timeout for watch requests on proxy
+- [ ] Manual e2e tests for key flows
 - [x] scheduler: node informer using a new client 
 - [x] kubelet: node and lease update using a new client
 
 ## Milestone 2 (More partitions)
 
-- [ ] Support multiple tenant partitons
+- [ ] Setup multiple tenant partitions, and proxy configuration changes 
+- [ ] Kubelet changes to watch all tenant partitions
 
 ## Future Milestones
 
