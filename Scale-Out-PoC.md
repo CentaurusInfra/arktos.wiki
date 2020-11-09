@@ -7,7 +7,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 **API gateway:**
 
 - [x] Setup a proxy to statically route requests: 1) for "nodes" and "nodeLeases", redirect to resource partition. 2) for everything else, redirect to tenant partition
-- [ ] Workaround: redirect some requests (for common system-level URLs) based on client IP 
+- [x] Workaround: redirect some requests (for common system-level URLs) based on client IP 
 
 **Build&Test Scripts:**
 - [x] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
@@ -21,6 +21,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 **Investigation:**
 - [x] Why is there a huge latency delay -- (Added HTTP 1.1)
 - [ ] Intermittent timeout for watch requests on proxy
+- [ ] Node sometimes get not ready
 - [ ] Manual e2e tests for key flows
 - [x] scheduler: node informer using a new client 
 - [x] kubelet: node and lease update using a new client
