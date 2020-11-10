@@ -30,10 +30,10 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 - [ ] Proxy configuration changes to support multiple tenant partitions 
 - [ ] Kubelet changes 
-  - [ ] Use multiple clients to watch all tenant partitions
-  - [ ] Use the right client to update pod status 
+  - [ ] Use multiple kube clients to watch all tenant partitions
+  - [ ] Use the right kube client to update pod status 
 - [ ] Node controller changes
-  - [ ] Use multiple clients to watch pods/daemonSets
+  - [ ] Use multiple kube clients to watch pods/daemonSets
 
 ## Future Milestones
 - [ ] TP API Server needs to get node objects for commands like "kubectl attach/log/.." 
