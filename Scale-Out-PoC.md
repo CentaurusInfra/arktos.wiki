@@ -20,7 +20,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 **Investigation:**
 - [x] Why is there a huge latency delay -- (Added HTTP 1.1)
-- [ ] Intermittent timeout for watch requests on proxy
+- [x] Intermittent timeout for watch requests on proxy
 - [ ] Node sometimes get not ready
 - [ ] Manual e2e tests for key flows
 - [x] scheduler: node informer using a new client 
@@ -28,8 +28,10 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 ## Milestone 2 (More partitions)
 
-- [ ] Setup multiple tenant partitions, and proxy configuration changes 
-- [ ] Kubelet changes to watch all tenant partitions
+- [ ] Proxy configuration changes to support multiple tenant partitions 
+- [ ] Kubelet changes 
+  - [ ] Use multiple clients to watch all tenant partitions
+  - [ ] Use the right client to update pod status 
 
 ## Future Milestones
 - [ ] TP API Server needs to get node objects for commands like "kubectl attach/log/.." 
