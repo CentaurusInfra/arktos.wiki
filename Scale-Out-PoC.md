@@ -22,7 +22,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [x] Why is there a huge latency delay -- (Added HTTP 1.1)
 - [x] Intermittent timeout for watch requests on proxy
 - [ ] Node sometimes get not ready
-- [ ] Manual e2e tests for key flows
+- [x] Manual e2e tests for key flows
 - [x] scheduler: node informer using a new client 
 - [x] kubelet: node and lease update using a new client
 
@@ -34,6 +34,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [ ] Use the right kube client to update pod status 
 - [ ] Node controller changes
   - [ ] Use multiple kube clients to watch pods/daemonSets
+- [ ] Support multi-tenants in perf tests (can be hard-coded tenant names) 
 
 ## Future Milestones
 - [ ] TP API Server needs to get node objects for commands like "kubectl attach/log/.." 
