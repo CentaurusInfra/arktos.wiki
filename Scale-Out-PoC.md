@@ -17,6 +17,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [ ] Update Kubemark and perf test to work with the scale-out design.
 - [x] The service token issue in NodeLifecycle controller?
 - [x] A new branch for scale-out PoC
+- [ ] Prometheus settings for multi API Servers
 
 **Investigation:**
 - [x] Why is there a huge latency delay -- (Added HTTP 1.1)
