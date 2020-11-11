@@ -22,7 +22,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 **Investigation:**
 - [x] Why is there a huge latency delay -- (Added HTTP 1.1)
 - [x] Intermittent timeout for watch requests on proxy
-- [ ] Node sometimes get not ready
+- [ ] Node sometimes get not ready (hold on until it repros and proves significant)
 - [x] Manual e2e tests for key flows
 - [x] scheduler: node informer using a new client 
 - [x] kubelet: node and lease update using a new client
