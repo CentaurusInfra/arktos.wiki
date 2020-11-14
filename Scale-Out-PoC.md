@@ -29,9 +29,9 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 ## Milestone 2 (More partitions)
 
-- [ ] Proxy configuration changes to support multiple tenant partitions 
+- [x] Proxy configuration changes to support multiple tenant partitions 
 - [ ] Kubelet changes 
-  - [ ] Use multiple kube clients to watch all tenant partitions
+  - [x] Use multiple kube clients to watch all tenant partitions
   - [ ] Pods keep crashing and restarting
   - [ ] Use the right kube client to update pod status 
 - [ ] Node controller changes
