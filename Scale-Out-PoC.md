@@ -27,7 +27,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [x] scheduler: node informer using a new client 
 - [x] kubelet: node and lease update using a new client
 
-## Milestone 2 (More partitions)
+## Milestone 2 (Multiple tenant partitions, one resource partition)
 
 - [x] Proxy configuration changes to support multiple tenant partitions 
 - [ ] Kubelet changes 
