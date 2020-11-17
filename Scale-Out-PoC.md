@@ -22,7 +22,6 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 **Investigation:**
 - [x] Why is there a huge latency delay -- (Added HTTP 1.1)
 - [x] Intermittent timeout for watch requests on proxy
-- [ ] Node sometimes get not ready (hold on until it repros and proves significant)
 - [x] Manual e2e tests for key flows
 - [x] scheduler: node informer using a new client 
 - [x] kubelet: node and lease update using a new client
@@ -32,13 +31,19 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [x] Proxy configuration changes to support multiple tenant partitions 
 - [ ] Kubelet changes 
   - [x] Use multiple kube clients to watch all tenant partitions
-  - [ ] Pods keep crashing and restarting
-  - [ ] Use the right kube client to update pod status 
+  - [x] Pods keep crashing and restarting
+  - [x] Use the right kube client to update pod status 
+  - [ ] Use the right kube client for all resources 
 - [ ] Node controller changes
-  - [ ] Use multiple kube clients to watch pods/daemonSets
-- [ ] Support multi-tenants in perf tests (can be hard-coded tenant names) 
+  - [x] Use multiple kube clients to watch pods/daemonSets
+- [ ] Support multi-tenants in perf tests (can be hard-coded tenant names)
+- [ ] Kubemark component changes to support multiple clients
+- [ ] Test setup & script changes
+- [ ] Investigation
+  - [ ] "endpoint not found" error in resource partition
 
 ## Future Milestones
+- [ ] Kubectl: use the right client to send events to different tenant partitions and resource partitions
 - [ ] TP API Server needs to get node objects for commands like "kubectl attach/log/.." 
 - [ ] Update node controller to use a separate client for objects in tenant partition
 - [ ] Improve Kubemark to simulate more than 20K nodes.
