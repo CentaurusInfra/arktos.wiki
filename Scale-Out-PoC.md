@@ -29,6 +29,8 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 ## Milestone 2 (Multiple tenant partitions, one resource partition)
 
 - [x] Proxy configuration changes to support multiple tenant partitions 
+- [ ] HA-Proxy related changes to support 1T1R
+- [ ] Cherry-pick kubemark & setup changes from m1 branch
 - [ ] Kubelet changes 
   - [x] Use multiple kube clients to watch all tenant partitions
   - [x] Pods keep crashing and restarting
