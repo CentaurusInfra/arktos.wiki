@@ -36,6 +36,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Pods keep crashing and restarting
   - [x] Use the right kube client to update pod status 
   - [ ] Use the right kube client for all resources 
+  - [ ] How to handle resources in system space which can come from any tenant partition
 - [ ] Node controller changes
   - [x] Use multiple kube clients to watch pods/daemonSets
 - [ ] Support multi-tenants in perf tests (can be hard-coded tenant names)
