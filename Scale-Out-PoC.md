@@ -8,6 +8,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 
 - [x] Setup a proxy to statically route requests: 1) for "nodes" and "nodeLeases", redirect to resource partition. 2) for everything else, redirect to tenant partition
 - [x] Workaround: redirect some requests (for common system-level URLs) based on client IP 
+- [ ] Switch to HAProxy if the watch issue of Nginx blocks or fails the scalability test
 
 **Build&Test Scripts:**
 - [x] Have simple scripts to launch a tenant partition, a resource partition and an API gateway.
@@ -35,8 +36,11 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Use multiple kube clients to watch all tenant partitions
   - [x] Pods keep crashing and restarting
   - [x] Use the right kube client to update pod status 
-  - [ ] Use the right kube client for all resources 
+  - [x] Use the right kube client to pod deletion
+  - [ ] Use the right kube client for PVs
+  - [ ] Fixing the multi-tenancy bugs in statefulSet controller 
   - [ ] How to handle resources in system space which can come from any tenant partition
+- [ ] HAProxy configuration 
 - [ ] Node controller changes
   - [x] Use multiple kube clients to watch pods/daemonSets
 - [ ] Support multi-tenants in perf tests (can be hard-coded tenant names)
