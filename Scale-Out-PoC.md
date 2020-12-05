@@ -45,7 +45,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Use multiple kube clients to watch pods/daemonSets
 - [ ] Support multi-tenants in perf tests (can be hard-coded tenant names)
 - [x] Kubemark component changes to support multiple clients
-- [x] Test setup & script changes
+- [ ] Test setup & script changes 
 - [ ] Investigation
   - [ ] "endpoint not found" error in resource partition
 
