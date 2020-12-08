@@ -30,8 +30,8 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 ## Milestone 2 (Multiple tenant partitions, one resource partition)
 
 - [x] Proxy configuration changes to support multiple tenant partitions 
-- [ ] HA-Proxy related changes to support 1T1R
-- [ ] Cherry-pick kubemark & setup changes from m1 branch
+- [x] HAProxy configuration
+- [x] Cherry-pick kubemark & setup changes from m1 branch
 - [ ] Kubelet changes 
   - [x] Use multiple kube clients to watch all tenant partitions
   - [x] Pods keep crashing and restarting
@@ -39,13 +39,14 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Use the right kube client to pod deletion
   - [ ] Use the right kube client for PVs
   - [ ] Fixing the multi-tenancy bugs in statefulSet controller 
-  - [ ] How to handle resources in system space which can come from any tenant partition
-- [ ] HAProxy configuration 
+  - [ ] How to handle resources in system space which can come from any tenant partition 
 - [ ] Node controller changes
   - [x] Use multiple kube clients to watch pods/daemonSets
 - [ ] Support multi-tenants in perf tests (can be hard-coded tenant names)
 - [x] Kubemark component changes to support multiple clients
 - [ ] Test setup & script changes 
+  - [ ] Dynamically configure proxy with TP/RP IPs
+  - [ ] 
 - [ ] Investigation
   - [ ] "endpoint not found" error in resource partition
 
