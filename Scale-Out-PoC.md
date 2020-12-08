@@ -38,15 +38,14 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Use the right kube client to update pod status 
   - [x] Use the right kube client to pod deletion
   - [ ] Use the right kube client for PVs
-  - [ ] Fixing the multi-tenancy bugs in statefulSet controller 
+  - [x] Fixing the multi-tenancy bugs in statefulSet controller 
   - [ ] How to handle resources in system space which can come from any tenant partition 
 - [ ] Node controller changes
   - [x] Use multiple kube clients to watch pods/daemonSets
-- [ ] Support multi-tenants in perf tests (can be hard-coded tenant names)
 - [x] Kubemark component changes to support multiple clients
 - [ ] Test setup & script changes 
   - [ ] Dynamically configure proxy with TP/RP IPs
-  - [ ] 
+  - [ ] Test changes to support two TPs, including multiple tenants
 - [ ] Investigation
   - [ ] "endpoint not found" error in resource partition
 
