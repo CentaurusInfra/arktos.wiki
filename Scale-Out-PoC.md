@@ -45,7 +45,10 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [x] Kubemark component changes to support multiple clients
 - [ ] Test setup & script changes 
   - [ ] Dynamically configure proxy with TP/RP IPs
-  - [ ] Test changes to support two TPs, including multiple tenants
+  - [ ] Hollow nodes talk to multiple TPs
+  - [ ] Create two tenants on TP1 and TP2 in the test deployment script
+  - [ ] Change test config to distribute workloads to the two tenants 50:50
+  - [ ] Do aggregated query in tests on a tenant level
 - [ ] Investigation
   - [ ] "endpoint not found" error in resource partition
 
