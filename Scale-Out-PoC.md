@@ -37,18 +37,19 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Pods keep crashing and restarting
   - [x] Use the right kube client to update pod status 
   - [x] Use the right kube client to pod deletion
-  - [ ] Use the right kube client for PVs
+  - [x] Use the right kube client for PVs
   - [x] Fixing the multi-tenancy bugs in statefulSet controller 
   - [ ] How to handle resources in system space which can come from any tenant partition 
 - [ ] Node controller changes
   - [x] Use multiple kube clients to watch pods/daemonSets
 - [x] Kubemark component changes to support multiple clients
 - [ ] Test setup & script changes 
-  - [ ] Dynamically configure proxy with TP/RP IPs
-  - [ ] Hollow nodes talk to multiple TPs
-  - [ ] Create two tenants on TP1 and TP2 in the test deployment script
-  - [ ] Change test config to distribute workloads to the two tenants 50:50
-  - [ ] Do aggregated query in tests on a tenant level
+  - [x] Dynamically configure proxy with TP/RP IPs
+  - [x] Hollow nodes talk to multiple TPs
+  - [x] Create two tenants on TP1 and TP2 in the test deployment script
+  - [ ] Change test config to distribute workloads to the multiple tenants
+  - [ ] Change metrics collection part to support multi tenants
+  - [ ] Do aggregated query result in tests on a tenant level
 - [ ] Investigation
   - [ ] "endpoint not found" error in resource partition
 
