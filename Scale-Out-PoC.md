@@ -15,11 +15,14 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   * For tenant partition, disable node controller and workload controller manager, add deployment and replicaSet controllers into controller manager (https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/)
   * for resource partition, disable scheduler, workload controller manager and other controllers except node lifecycle controller 
 - [x] Do we need nodeIPAM controller?  
-- [ ] Update Kubemark and perf test to work with the scale-out design.
+- [x] Update Kubemark and perf test to work with the scale-out design.
 - [x] The service token issue in NodeLifecycle controller?
 - [x] A new branch for scale-out PoC
 - [ ] Prometheus settings for multi API Servers
-
+- [ ] Fix issues emerged during test runs
+  - [ ] time out errors during pod deletion 
+  - [ ] pod creation errors starting from 5K (maybe due to proxy?)
+ 
 **Investigation:**
 - [x] Why is there a huge latency delay -- (Added HTTP 1.1)
 - [x] Intermittent timeout for watch requests on proxy
