@@ -50,6 +50,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [ ] Change test config to distribute workloads to the multiple tenants
   - [ ] Change metrics collection part to support multi tenants
   - [ ] Do aggregated query result in tests on a tenant level
+  - [ ] Pods stuck in "terminating" status during test cleanup
 - [ ] Investigation
   - [ ] "endpoint not found" error in resource partition
 
