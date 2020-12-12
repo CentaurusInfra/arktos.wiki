@@ -43,6 +43,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Use the right kube client for PVs
   - [x] Fixing the multi-tenancy bugs in statefulSet controller 
   - [ ] Bug fix: always uses the RP client to do all node status & lease update
+  - [ ] Bug fix: concurrent map access error. Verify it's the same issue on master branch, cherry-pick all recent improvements if it is.
   - [ ] How to handle resources in system space which can come from any tenant partition 
 - [ ] Node controller changes
   - [x] Use multiple kube clients to watch pods/daemonSets
