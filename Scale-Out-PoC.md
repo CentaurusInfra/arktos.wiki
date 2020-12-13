@@ -74,3 +74,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
 - [ ] Try to avoid aggregated watch on API gateway
   -- does "node.podList" help?
 - [ ] Do we still need to coordinate etcd revisions among partitions? Probably not. But need more detailed analysis and some changes.
+
+## M2 Architecture
+
+[M2 Architecture Diagram](https://drive.google.com/file/d/1BoNIjPOdVZ3SShgBu5tDysXOYDoYJwRr/view)
