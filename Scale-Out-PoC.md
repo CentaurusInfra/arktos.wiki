@@ -43,7 +43,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Use the right kube client for PVs
   - [x] Fixing the multi-tenancy bugs in statefulSet controller 
   - [x] Bug fix: always uses the RP client to do all node status & lease update
-  - [ ] Bug fix: concurrent map access error. Verify it's the same issue on master branch, cherry-pick all recent improvements if it is.
+  - [x] Bug fix: concurrent map access error. Verify it's the same issue on master branch, cherry-pick all recent improvements if it is.
   - [ ] How to handle resources in system space which can come from any tenant partition 
 - [ ] Node controller changes
   - [x] Use multiple kube clients to watch pods/daemonSets
@@ -53,7 +53,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Hollow nodes talk to multiple TPs
   - [x] Create two tenants on TP1 and TP2 in the test deployment script
   - [x] Change test to create workloads under a non-system tenant for density test
-  - [ ] Pods stuck in "terminating" status during test when test tries to delete pods
+  - [x] Pods stuck in "terminating" status during test when test tries to delete pods
   - [ ] Change test to create workloads under a non-system tenant for load test
   
 - [ ] Investigation
