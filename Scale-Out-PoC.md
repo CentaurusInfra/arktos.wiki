@@ -55,6 +55,8 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Change test to create workloads under a non-system tenant for density test
   - [x] Pods stuck in "terminating" status during test when test tries to delete pods
   - [ ] Change test to create workloads under a non-system tenant for load test
+  - [ ] Two parallel perf-tests for different tenants
+  - [ ] Update wiki for scale-out test setup
   
 - [ ] Investigation
   - [ ] "endpoint not found" error in resource partition
