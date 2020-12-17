@@ -78,6 +78,8 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   -- does "node.podList" help?
 - [ ] Do we still need to coordinate etcd revisions among partitions? Probably not. But need more detailed analysis and some changes.
 
-## M2 Architecture
+## Links
 
 [M2 Architecture Diagram](https://drive.google.com/file/d/1BoNIjPOdVZ3SShgBu5tDysXOYDoYJwRr/view)
+
+[How to setup scale-out test](https://github.com/chenqianfzh/arktos/wiki/FYI:-Steps-to-Run-Non-System-Tenant-Perf-Test)
