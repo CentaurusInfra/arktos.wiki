@@ -56,6 +56,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [x] Pods stuck in "terminating" status during test when test tries to delete pods
   - [ ] Change test to create workloads under a non-system tenant for load test
   - [ ] Two parallel perf-tests for different tenants, supporting system space requests
+  - [ ] Verify if tests require system resource access
   - [ ] Update wiki for scale-out test setup
   
 - [ ] Investigation
