@@ -63,6 +63,7 @@ This document tracks the milestones, tasks and ideas related to scale out Arktos
   - [ ] "endpoint not found" error in resource partition
 
 ## Future Milestones
+- [ ] Kubectl: design support on static pod
 - [ ] Kubectl: use the right client to send events to different tenant partitions and resource partitions
 - [ ] TP API Server needs to get node objects for commands like "kubectl attach/log/.." 
 - [ ] Update node controller to use a separate client for objects in tenant partition
