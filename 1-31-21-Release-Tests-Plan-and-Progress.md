@@ -29,12 +29,17 @@ Official | SchedulingThroughput | 99th percentile per cluster-day1 >= 20 |
 WIP | Latency of mutating API calls for single objects | 99th percentile per cluster-day1 <= 1s |
 WIP | Latency of non-streaming read-only API calls | 99th percentile per cluster-day1 (a) <= 1s if scope=resource (b) <= 5s if scope=namespace (c) <= 30s if scope=cluster |
 ## Test Scenarios/Plan
-### Scale-out
+### Scale-out: 1TP + 1RP
 Node Num | Test Setup | Test Scope | ETA | 
-----------| ------ | ---- |
+----------| ------ | ---- | ---- |
 500 | Kubemark Hollow-node | Density&Load | 1/31/2021
+10K | Kubemark Hollow-node | Density&Load | 2/5/2021
 
-### Scale-up
+### Scale-up: 1apiserver
+Node Num | Test Setup | Test Scope | ETA | 
+----------| ------ | ---- | ---- |
+500 | Kubemark Hollow-node | Density&Load | 1/31/2021
+10K | Kubemark Hollow-node | Density&Load | 2/5/2021
 
-
+## Test Results
  
