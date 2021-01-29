@@ -44,5 +44,6 @@ Node Num | Test Setup | Test Scope | ETA |
 
 ## Test Results
 ### Scale-up
+https://github.com/CentaurusInfra/arktos/wiki/020521-Release-Tests-Result---Scale-up
 ### Scale-out
  
