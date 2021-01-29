@@ -74,4 +74,4 @@ Load testing finished with these two known issues
 > 1. daemonset-priorityclass-0 creation error
 > 2. objects time out
 
-- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/release012921-500-scaleup/logs/densitysucces.
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/release012921-500-scaleup/logs.
