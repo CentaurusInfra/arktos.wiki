@@ -27,7 +27,7 @@ e6ac3030201 Master 822 missing cherry pick apiserver (#949)
 9f7ff16c1b9 fix QPS issue in insecure mode (#953)
 …
 ```
-- Test Result:
+- Test Result-density
  
 500 nodes density run for scale-up just finished with success.
 
@@ -68,4 +68,10 @@ SchedulingThroughput:
   "max": 23.8
 }
 ```
+- Test Result-load
+
+Load testing finished with these two known issues
+> 1. daemonset-priorityclass-0 creation error
+> 2. objects time out
+
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/release012921-500-scaleup/logs/densitysucces.
