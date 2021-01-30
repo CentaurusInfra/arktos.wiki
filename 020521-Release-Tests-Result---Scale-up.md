@@ -92,3 +92,45 @@ e6ac3030201 Master 822 missing cherry pick apiserver (#949)
 …
 ```
 - Test Result-density
+8K nodes density run for scale-up finished with success.
+
+PodStartupLatency:
+```
+{
+      {
+      "data": {
+        "Perc50": 1850.111279,
+        "Perc90": 2734.58063,
+        "Perc99": 3967.77707
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      {
+      "data": {
+        "Perc50": 1865.469134,
+        "Perc90": 2626.634792,
+        "Perc99": 3442.975861
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.2,
+  "perc90": 20.8,
+  "perc99": 24.8,
+  "max": 40.6
+}
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-10000/arktos/release012921-8k-scaleup/logs.
