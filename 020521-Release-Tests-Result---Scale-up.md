@@ -74,4 +74,21 @@ Load testing finished with these two known issues
 > 1. daemonset-priorityclass-0 creation error
 > 2. objects time out
 
-- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/release012921-500-scaleup/logs.
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/release012921-500-scaleup/logs.
+
+
+## 01/29/2021 8000 Nodes
+- Build and commit information:
+```
+23d3fb99278 (HEAD -> master, upstream/master) Make perf scripts ready for insecure scale-out tests (#964)
+1d87f8e17e1 (origin/master) refactor (#961)
+797fee74aad 1.18 improvement kubelet (#931)
+fdbbd9aabe1 Enable prometheus/pprof debug (#952)
+0c0ae6f8283 Use insecure port in configs only for scaleout architecture (#957)
+82b53c6fec0 switch to rp client for node (#958)
+6482fa9974e Merge perftest back to master (#954)
+e6ac3030201 Master 822 missing cherry pick apiserver (#949)
+9f7ff16c1b9 fix QPS issue in insecure mode (#953)
+…
+```
+- Test Result-density
