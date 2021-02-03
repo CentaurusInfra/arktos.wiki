@@ -33,7 +33,6 @@ WIP | Latency of non-streaming read-only API calls | 99th percentile per cluster
 Node Num | Test Setup | Test Scope | Test Setup |  ETA |
 ----------| ------ | ---- | ---- | ---- |
 500 | Kubemark Hollow-node | Density&Load | 1TP + 1RP | 1/31/2021
-10K | Kubemark Hollow-node | Density&Load | 2TP + 1RP  | 2/5/2021
 10K | Kubemark Hollow-node | Density&Load | 1TP + 1RP  | 2/5/2021
 20K | Kubemark Hollow-node | Density | 2TP + 1RP  | 2/5/2021
 
