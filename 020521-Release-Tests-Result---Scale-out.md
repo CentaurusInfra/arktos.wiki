@@ -1,0 +1,55 @@
+## Common Test Setup (specify specific test change below )
+- build branch: master - https://github.com/CentaurusInfra/arktos
+- 1 proxy
+- 1 RP master
+- multi TP masters
+- WCM disabled
+- Perf-test tool: https://github.com/CentaurusInfra/arktos/tree/master/perf-tests/clusterloader2
+- Leader-election disabled
+- Insecure-port enabled
+- apiserver pprof debug enabled
+- Prometheus debug enabled
+- Env: export RUN_PREFIX=release020321-10kx1
+export KUBEMARK_NUM_NODES=10000 NUM_NODES=110
+export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB KUBE_GCE_ZONE=us-west2-b MASTER_SIZE=n1-highmem-96 NODE_SIZE=n1-highmem-16 NODE_DISK_SIZE=1000GB GOPATH=$HOME/go KUBE_GCE_ENABLE_IP_ALIASES=true KUBE_GCE_PRIVATE_CLUSTER=true CREATE_CUSTOM_NETWORK=true KUBE_GCE_INSTANCE_PREFIX=${RUN_PREFIX} KUBE_GCE_NETWORK=${RUN_PREFIX} ENABLE_KCM_LEADER_ELECT=false ENABLE_SCHEDULER_LEADER_ELECT=false ETCD_QUOTA_BACKEND_BYTES=8589934592 SHARE_PARTITIONSERVER=false LOGROTATE_FILES_MAX_COUNT=50 LOGROTATE_MAX_SIZE=200M KUBE_ENABLE_APISERVER_INSECURE_PORT=true KUBE_ENABLE_PROMETHEUS_DEBUG=true KUBE_ENABLE_PPROF_DEBUG=true TEST_CLUSTER_LOG_LEVEL=--v=2 HOLLOW_KUBELET_TEST_LOG_LEVEL=--v=2 SCALEOUT_CLUSTER=true SCALEOUT_TP_COUNT=1
+
+- Cmd: 
+GOPATH=$HOME/go nohup ./perf-tests/clusterloader2/run-e2e.sh --nodes=10000 --provider=kubemark --kubeconfig=/home/sonyali/go/src/k8s.io/arktos/test/kubemark/resources/kubeconfig.kubemark-tp --report-dir=/home/sonyali/logs/perf-test/gce-10000/arktos/release020321-10kx1 --testconfig=testing/density/config.yaml --testoverrides=./testing/experiments/use_simple_latency_query.yaml
+
+
+## 02/03/2021 10000 Nodes * 1TP
+- Build and commit information:
+```
+de146706bfe (HEAD -> master, upstream/master) fix issue that causes wrong service tier in scale-out (#969)
+23d3fb99278 Make perf scripts ready for insecure scale-out tests (#964)
+1d87f8e17e1 (origin/master) refactor (#961)
+797fee74aad 1.18 improvement kubelet (#931)
+fdbbd9aabe1 Enable prometheus/pprof debug (#952)
+0c0ae6f8283 Use insecure port in configs only for scaleout architecture (#957)
+82b53c6fec0 switch to rp client for node (#958)
+6482fa9974e Merge perftest back to master (#954)
+e6ac3030201 Master 822 missing cherry pick apiserver (#949)
+9f7ff16c1b9 fix QPS issue in insecure mode (#953)
+…
+```
+- Test Result-load
+10K*1 scale-out load has finished with two known issues. Cluster is still in good status and no crash.
+> object daemonset-priorityclass-0 creation error: the server could not find the requested resource
+> objects timed out.
+
+
+PodStartupLatency:
+```
+{
+      {
+      "data": {
+        "Perc50": 182050.658537,
+        "Perc90": 327643.315262,
+        "Perc99": 388220.950367
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
