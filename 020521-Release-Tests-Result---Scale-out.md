@@ -111,3 +111,68 @@ SchedulingThroughput:
 }
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-100/arktos/release020421-1x10k/arktos.
+
+## 02/01/2021 10000 Nodes * 2TP-Density
+
+Created two non-systen tenant, named arktos and zeta. Ran perf-tests under each tenants with a workload of 10000 nodes in parallel.
+
+- Build and commit information:
+```
+de146706bfe (HEAD -> master, upstream/master) fix issue that causes wrong service tier in scale-out (#969)
+23d3fb99278 Make perf scripts ready for insecure scale-out tests (#964)
+1d87f8e17e1 (origin/master) refactor (#961)
+797fee74aad 1.18 improvement kubelet (#931)
+fdbbd9aabe1 Enable prometheus/pprof debug (#952)
+0c0ae6f8283 Use insecure port in configs only for scaleout architecture (#957)
+82b53c6fec0 switch to rp client for node (#958)
+6482fa9974e Merge perftest back to master (#954)
+e6ac3030201 Master 822 missing cherry pick apiserver (#949)
+9f7ff16c1b9 fix QPS issue in insecure mode (#953)
+…
+```
+- Test Result-density
+10K*2 scale-out density run has finished with success
+
+PodStartupLatency:
+```
+ Tenant arktos:
+   saturation pods: perc50: 1.906325976s, perc90: 2.809626139s, perc99: 6.196764806s;
+   latency pods: perc50: 1.949630944s, perc90: 2.78924387s, perc99: 4.48704955s;
+ Tenant zeta:
+   saturation pods: perc50: 1.874686309s, perc90: 2.603350283s, perc99: 3.217477739s;
+   latency pods: perc50: 1.917054101s, perc90: 2.722818779s, perc99: 3.477489516s;
+```
+SchedulingThroughput:
+```
+Tenant arktos:  perc50: 20.2,  perc90: 21.2,  perc99: 29,  max: 36.8
+Tenant zeta:  perc50: 20.2,  perc90: 20.8,  perc99: 24.2,  max: 32
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/cloudshare/scale-out-run-logs/two-TP/feb-01-2x10k.
+
+## 02/04/2021 10000 Nodes * 2TP-Density
+
+Created two non-systen tenant, named arktos and zeta. Ran perf-tests under each tenants with a workload of 10000 nodes in parallel.
+
+- Build and commit information:
+
+Applying code change in https://github.com/CentaurusInfra/arktos/pull/966 one top of the master branch used in the previous 02/01 10k*2 run.
+
+- Test Result-density
+10K*2 scale-out density run has finished with success
+
+PodStartupLatency:
+```
+ Tenant arktos:
+   saturation pods: perc50: 1.902683788s, perc90: 2.661301165s, perc99: 3.373255865s;
+   latency pods: perc50: 1.911967424s, perc90: 2.69025107s, perc99: 3.659101604s;
+ Tenant zeta:
+   saturation pods: perc50: 1.914173024s, perc90: 2.652082103s, perc99: 3.321362183s;
+   latency pods: perc50: 1.922078707s, perc90: 2.705659562s, perc99: 3.511833046s;
+
+```
+SchedulingThroughput:
+```
+Tenant arktos:  perc50: 20.4,  perc90: 21.2,  perc99: 24.8,  max: 38
+Tenant zeta:  perc50: 20.4,  perc90: 21,  perc99: 24.6,  max: 33.2
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/cloudshare/scale-out-run-logs/two-TP/feb-04-2x10k-2.
