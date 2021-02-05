@@ -120,7 +120,7 @@ SchedulingThroughput:
 
 ## 02/01/2021 10000 Nodes * 2TP-Density
 
-Created two non-systen tenant, named arktos and zeta. Ran perf-tests under each tenants with a workload of 10000 nodes in parallel.
+Created two non-systen tenant, named arktos and zeta. Ran perf-tests under each tenant with a workload of 10000 nodes in parallel.
 
 - Build and commit information:
 ```
@@ -141,7 +141,7 @@ e6ac3030201 Master 822 missing cherry pick apiserver (#949)
 
 PodStartupLatency:
 ```
- Tenant arktos:
+ Tenant arktos:t
    saturation pods: perc50: 1.906325976s, perc90: 2.809626139s, perc99: 6.196764806s;
    latency pods: perc50: 1.949630944s, perc90: 2.78924387s, perc99: 4.48704955s;
  Tenant zeta:
@@ -157,11 +157,11 @@ Tenant zeta:  perc50: 20.2,  perc90: 20.8,  perc99: 24.2,  max: 32
 
 ## 02/04/2021 10000 Nodes * 2TP-Density
 
-Created two non-systen tenant, named arktos and zeta. Ran perf-tests under each tenants with a workload of 10000 nodes in parallel.
+Created two non-systen tenant, named arktos and zeta. Ran perf-tests under each tenans with a workload of 10000 nodes in parallel.
 
 - Build and commit information:
 
-Applying code change in https://github.com/CentaurusInfra/arktos/pull/966 one top of the master branch used in the previous 02/01 10k*2 run.
+Applying code change in https://github.com/CentaurusInfra/arktos/pull/966 on top of the commits used in the previous 02/01 10k*2 run.
 
 - Test Result-density
 10K*2 scale-out density run has finished with success
