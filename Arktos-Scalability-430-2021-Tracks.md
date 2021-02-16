@@ -1,0 +1,88 @@
+# Goals
+1. Multiple resource partitions for pod scheduling (2+ for 430) - primary goal
+    - A tenant can have pods physically located in 2 different RPs - upon scheduling
+    - The scheduler in a tenant partition should be able to listen to multiple api servers belong to each RP
+    - Performance test for 50K hollow nodes. (2 TP, 2~3 RP)
+    - QPS optimization
+1. Daemon set handling in RP - non primary goal
+    - Remove from TP
+    - Support daemon set in RP
+    - Load test
+1. Dynamic add/delete TP/RP design - TBD
+    - For design purpose only, not for implementation - consider as trying to avoid hardcode in a lot of places
+    - Quality bar only
+    - Dynamically discover new tenant partitions based on CRD objects in its resource manager
+
+# Non Goals
+1. API gateway
+
+# Current status (release 0.7 - 2021.2.6)
+## Performance test status
+1. 10Kx2 cluster: 1 resource partition, support 20K hosts; 2 tenant partitions, each support 300K pods
+    - Density test passed
+1. 10Kx1 cluster: 1 resource partition, support 10K hosts; 1 tenant partition, each support 300K pods
+    - Density test passed
+    - Load test completed (with known failures)
+1. Single cluster
+    - 8K cluster passed density test, load test completed (with known failures)
+    - 10K cluster density test completed with etcd too many request error, load test completed (with know failures)
+
+## Design & Development status
+1. Code change for 2TPx1RP mostly completed and merged into master (v0.7.0)
+1. Enable SSL in performance test - WIP (Yunwen)
+1. Kubelet
+    - [x] Use a dedicated kube-client to talk to the resource manager.
+    - [x] Use multiple kube-clients to connect to multiple tenant partitions.
+    - [x] Track the mapping between tenant ID and kube-clients.
+    - [ ] Use the right kube-client to do CRUD for all objects (To verify)
+1. Controllers
+    - Node controllers (in resource partition)
+        - [x] Use a dedicated kube-client to talk to the resource manager.
+        - [x] Use multiple kube-clients to talk to multiple tenant partitions.
+    - Other controllers (in tenant partition)
+        - [ ] If the controller list/watches node objects, it needs to use multiple kube-clients to access multiple resource managers.
+    - DaemonSet controller
+        - [ ] Disable in TP, enable in RP
+    - Identify resources belong to RP only
+    - Further perf and scalability improvements (TBD, currently non goal)
+        - [ ] Partition or not cache all node objects in a single process.
+1. Scheduler
+    - [x] Use a dedicated kube-client to talk to its tenant partition.
+    - [ ] Use multiple kube-clients to connect to multiple resource managers, list/watching nodes from all resource managers.
+    - [ ] Use the right kube-client to update nodes objects.
+    - Further perf and scalability improvements (TBD)
+        - [ ] Improve scheduling algorithm to reduce the possibility of scheduling conflicts.
+        - [ ] Improve scheduler sampling algorithm to reduce scheduling time.
+1. API server - TBD
+    - Current haven't identified areas that need to be changed
+1. Proxy
+    - Working on a design that will evaluate proxy vs. code change in each components (Vinay, 2/10)
+1. Performance test tools
+    - Cluster loader
+        - [ ] How to talk to node in perf test
+    - Kubemark
+        - [x] Support 2 TP scale out cluster set up, insecure (0.7)
+        - [ ] Support 2 TP scale out cluster set up, secure mode
+        - [ ] Support 2 TP, 2 RP scale out cluster set up, secure mode
+    - Kube-up
+        - [ ] Support for scale out (current only kubemark support scale out)
+1. Performance test
+    - [ ] Single RP capacity test (>= 25K, preparing for 25Kx2 goal)
+    - [ ] QPS optimization (x2, x3, x4, etc. in density test)
+    - Regular density test for 10K single cluster, 10Kx2. Each will be done after 500 node test
+        - [ ] 2TP (10K), 1RP (20K), 20K density test, secure mode
+1. Dev tools
+    - [ ] One box setup script for 2 TP, 1 RP (Peng)
+    - [ ] One box setup script for 2 TP, 2 RP
+1. 1.18 Changes
+    - Complete golang 1.13.9 migration (Sonya)
+        - [ ] https://github.com/CentaurusInfra/arktos/issues/923
+    - Metrics platform migration (YingH)
+        - [x] Migrated from metrics server to Prometheus
+        - [ ] Get correct API responsiveness data
+
+## Current Work in Progress:
+1. Enable SSL in performance test (Yunwen)
+1. Multiple resource partition design (Vinay, Yunwen, YingH)
+1. Complete golang 1.13.9 migration (Sonya)
+1. Metrics platform migration (YingH)
