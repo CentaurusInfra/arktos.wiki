@@ -56,7 +56,7 @@
 1. API server - TBD
     - Current haven't identified areas that need to be changed
 1. Proxy
-    - Working on a design that will evaluate proxy vs. code change in each components (Vinay, 2/10)
+    - Working on a design that will evaluate proxy vs. code change in each components (TBD)
 1. Performance test tools
     - Cluster loader
         - [ ] How to talk to node in perf test
@@ -81,8 +81,14 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress:
+## Current Work in Progress (2/17):
 1. Enable SSL in performance test (Yunwen)
-1. Multiple resource partition design (Vinay, Yunwen, YingH)
+1. Support multiple RPs in kube-up (Vinay)
+1. Setup local cluster for multiple TPs, scheduler & controller code changes for multiple RPs (YingH)
 1. Complete golang 1.13.9 migration (Sonya)
+
+## Completed Tasks
+1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
+
+## Previous Task on hold
 1. Metrics platform migration (YingH)
