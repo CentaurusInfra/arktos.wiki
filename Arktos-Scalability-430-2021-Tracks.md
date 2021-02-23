@@ -3,6 +3,7 @@
     - A tenant can have pods physically located in 2 different RPs - upon scheduling
     - The scheduler in a tenant partition should be able to listen to multiple api servers belong to each RP
     - Performance test for 50K hollow nodes. (2 TP, 2~3 RP)
+    - Performance test runs with SSL enabled
     - QPS optimization
 1. Daemon set handling in RP - non primary goal
     - Remove from TP
@@ -81,7 +82,7 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (2/17):
+## Current Work in Progress (2/22):
 1. Enable SSL in performance test (Yunwen)
 1. Support multiple RPs in kube-up (Vinay)
 1. Setup local cluster for multiple TPs, scheduler & controller code changes for multiple RPs (YingH)
@@ -89,6 +90,7 @@
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
+1. Script/manual for 2TP&1RP cluster set up with 3 hosts (2/19)
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
