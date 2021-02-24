@@ -82,15 +82,17 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (2/22):
+## Current Work in Progress (2/24):
 1. Enable SSL in performance test (Yunwen)
 1. Support multiple RPs in kube-up (Vinay)
+1. Perf test changes needs for multiple RPs (Vinay)
 1. Setup local cluster for multiple TPs, scheduler & controller code changes for multiple RPs (YingH)
 1. Complete golang 1.13.9 migration (Sonya)
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
 1. Script/manual for 2TP&1RP cluster set up with 3 hosts (2/19)
+1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24)
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
