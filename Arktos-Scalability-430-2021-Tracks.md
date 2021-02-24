@@ -91,8 +91,9 @@
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
-1. Script/manual for 2TP&1RP cluster set up with 3 hosts (2/19)
-1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24)
+1. Setup local cluster for multiple TPs, RPs
+    1. Script/manual for 2TP&1RP cluster set up with 3 hosts - insecure mode (2/19)
+    1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24)
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
