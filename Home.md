@@ -34,5 +34,5 @@ Below are some overview, talks and design documents that will help you understan
     -   [Multi-Tenancy Scheduler and Controllers](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-schduler-agent-and-controllers.md)
     -   [Multi-Tenancy Networking](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-network.md)
 
--   GPU Scheduling 
+-   For ML Workloads 
     -   [Features List](https://github.com/CentaurusInfra/arktos/blob/master/docs/misc/a_new_deep_learning_cluster_manager.pptx)
