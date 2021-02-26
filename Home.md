@@ -22,10 +22,10 @@ Below are some overview, talks and design documents that will help you understan
     -   [API Server Data Partition](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/Data-Partition-Design.md)
 
 -   Unified VM/Container
+    -   [Common Abstract between VM and Container](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
+    -   [Action APIs to support VM-specific lifecycle events](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/Action-API-design.md)
     -   [Support for Multi Runtimes in Agent](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/node/Support-multiple-runtimes.md)
     -   [VPC support for VMs and Containers](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/network/NICAndVPCSupportInArktos.md) 
-    -   [Action APIs to support VM-specific lifecycle events](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/Action-API-design.md)
-    -   [Common Abstract between VM and Container](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
 
 -   Multi-tenancy
     -   [Multi-Tenancy Design Overview](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-overview.md)
@@ -35,8 +35,4 @@ Below are some overview, talks and design documents that will help you understan
     -   [Multi-Tenancy Networking](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-network.md)
 
 -   GPU Scheduling 
-    -   [Features](https://github.com/CentaurusInfra/arktos/blob/master/docs/misc/a_new_deep_learning_cluster_manager.pptx)
-
-
-
-
+    -   [Features List](https://github.com/CentaurusInfra/arktos/blob/master/docs/misc/a_new_deep_learning_cluster_manager.pptx)
