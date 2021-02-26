@@ -14,8 +14,7 @@ Below are some overview, talks and design documents that will help you understan
 
 -   Overview
     -   [Arktos Overview](https://docs.google.com/presentation/d/1PG1m27MYRh4kuq654W9HvdoZ5QDX9tWxoCMCfeOZUrE/edit?usp=sharing)
-    -   [Arktos current and next](https://github.com/centaurusinfra/arktos/blob/master/docs/slides/arktos_current_work_and_next.pdf)
-    -   [Slides for Kubecon 2019 NA Booth Demo](https://drive.google.com/open?id=1AA0Gh38H1CdnhMcqV1g7_BOthyRCqAm4)
+    -   [Arktos and Mizar](https://docs.google.com/presentation/d/10GLnNpi-tucwrq3DE022NwImHBhBxtDa1Nw6nA1dZ7I/edit?usp=sharing)
 
 -   Multi-tenancy
     -   [Multi-Tenancy Design Overview](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-overview.md)
@@ -25,8 +24,9 @@ Below are some overview, talks and design documents that will help you understan
     -   [Multi-Tenancy Networking](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-network.md)
 
 -   Scalability
-    -   [Design Doc for Controller Framework Scale out](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/controller/scaleout-framework/ControllerFramework.md)
-    -   [Design Doc for API Server Data Partition](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/Data-Partition-Design.md)
+    -   [Overall Scale out Architecture](https://github.com/CentaurusInfra/arktos/blob/master/docs/design-proposals/arch/arktos_scale_out.md)
+    -   [Controller Framework Scale out](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/controller/scaleout-framework/ControllerFramework.md)
+    -   [API Server Data Partition](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/Data-Partition-Design.md)
 
 -   Unified VM/Container
     -   [Support for Multi Runtimes in Agent](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/node/Support-multiple-runtimes.md)
@@ -35,7 +35,7 @@ Below are some overview, talks and design documents that will help you understan
     -   [Common Abstract between VM and Container](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
 
 -   GPU Scheduling 
-    -   [Investigation and Feature Proposal](https://github.com/centaurusinfra/arktos/blob/master/docs/slides/a_new_deep_learning_cluster_manager.pptx)
+    -   [Features](https://github.com/CentaurusInfra/arktos/blob/master/docs/misc/a_new_deep_learning_cluster_manager.pptx)
 
 
 
