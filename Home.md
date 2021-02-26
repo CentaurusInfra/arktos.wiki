@@ -16,13 +16,6 @@ Below are some overview, talks and design documents that will help you understan
     -   [Arktos Overview](https://docs.google.com/presentation/d/1PG1m27MYRh4kuq654W9HvdoZ5QDX9tWxoCMCfeOZUrE/edit?usp=sharing)
     -   [Arktos and Mizar](https://docs.google.com/presentation/d/10GLnNpi-tucwrq3DE022NwImHBhBxtDa1Nw6nA1dZ7I/edit?usp=sharing)
 
--   Multi-tenancy
-    -   [Multi-Tenancy Design Overview](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-overview.md)
-    -   [Multi-Tenancy API Resource Model](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-api-resource-model.md)
-    -   [Multi-Tenancy Access Control](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-access-control.md)
-    -   [Multi-Tenancy Scheduler and Controllers](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-schduler-agent-and-controllers.md)
-    -   [Multi-Tenancy Networking](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-network.md)
-
 -   Scalability
     -   [Overall Scale out Architecture](https://github.com/CentaurusInfra/arktos/blob/master/docs/design-proposals/arch/arktos_scale_out.md)
     -   [Controller Framework Scale out](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/controller/scaleout-framework/ControllerFramework.md)
@@ -33,6 +26,13 @@ Below are some overview, talks and design documents that will help you understan
     -   [VPC support for VMs and Containers](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/network/NICAndVPCSupportInArktos.md) 
     -   [Action APIs to support VM-specific lifecycle events](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/Action-API-design.md)
     -   [Common Abstract between VM and Container](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/apiserver/VM-Container-Common.md) 
+
+-   Multi-tenancy
+    -   [Multi-Tenancy Design Overview](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-overview.md)
+    -   [Multi-Tenancy API Resource Model](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-api-resource-model.md)
+    -   [Multi-Tenancy Access Control](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-access-control.md)
+    -   [Multi-Tenancy Scheduler and Controllers](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-schduler-agent-and-controllers.md)
+    -   [Multi-Tenancy Networking](https://github.com/centaurusinfra/arktos/blob/master/docs/design-proposals/multi-tenancy/multi-tenancy-network.md)
 
 -   GPU Scheduling 
     -   [Features](https://github.com/CentaurusInfra/arktos/blob/master/docs/misc/a_new_deep_learning_cluster_manager.pptx)
