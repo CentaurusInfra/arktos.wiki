@@ -92,8 +92,18 @@
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
 1. Setup local cluster for multiple TPs, RPs
-    1. Script/manual for 2TP&1RP cluster set up with 3 hosts - insecure mode (2/19)
-    1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24)
+    1. Script/manual for 2TP&1RP cluster set up with 3 hosts - insecure mode (2/19) [PR 994](https://github.com/CentaurusInfra/arktos/pull/994)
+    1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24) [RP 1003](https://github.com/CentaurusInfra/arktos/pull/1003)
+1. TP components connect to RP directly
+    1. Scheduler connect to RP directly via separated clients (2/23) [PR 991](https://github.com/CentaurusInfra/arktos/pull/991)
+1. Support multiple RPs in kube-up
+    1. Script changes to bring up and cleanup multiple RPs (2/23)
+1. Complete golang 1.13.9 migration
+    1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
+        1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
+        1. Add hack/arktos_cherrypick.sh (2/19) [PR 990](https://github.com/CentaurusInfra/arktos/pull/990)
+        1. Promote admission webhook API to v1. Arktos only support v1beta1 now (2/20) [PR 981](https://github.com/CentaurusInfra/arktos/pull/981)
+        1. Promote admissionreview to v1. Arktos only support v1beta1 now [PR 998](https://github.com/CentaurusInfra/arktos/pull/998)
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
