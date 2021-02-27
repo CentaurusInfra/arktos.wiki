@@ -101,3 +101,79 @@ SchedulingThroughput:
 Load testing finished with success
 
 - Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/022621-rel430-500-up.
+
+## 02/26/2021 [Scale-out] 500 Nodes * 2TP
+- Build and commit information:
+```
+32849a616d5 (HEAD, upstream/master) Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6dddb fix issue 655 (#992)
+d11162827dc Consistent etcd key path (#989)
+e679af091ff Use HTTPS as etcd-apiserver protocol when mTLS is enabled (#987)
+3ade1409039 Use secure communication for client <--> proxy communication, cleanup unnecessary config files (#986)
+1ffad5ca6a0 Read Arktos version from file instead of environment variable (#985)
+b1b051adfdd Fix GCE deployment and arktos-up to correctly enable Vertical Scaling feature (#979)
+54bb67006c9 Show more detailed message for file-updated-check (#984)
+21c6205b999 Openapi addimportalias (#965)
+...
+```
+- Test Result-density
+ 
+For TP1: 500 nodes density run finished with success.
+For TP2: 500 nodes density run finished with success.
+
+- Test Result-load
+
+For TP1: 500 nodes load run finished with success.
+For TP2: 500 nodes load run finished with error: failed with total 10 DaemonSets timeout.
+```
+E0227 04:01:12.283559   12850 clusterloader.go:213] Test Finished
+E0227 04:01:12.283566   12850 clusterloader.go:214]   Test: testing/load/config.yaml
+E0227 04:01:12.283571   12850 clusterloader.go:215]   Status: Fail
+E0227 04:01:12.283576   12850 clusterloader.go:217]   Errors: [measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/iggvn7-testns/daemonset-0, zeta/0gzkyn-testns/daemonset-0, zeta/fcac84-testns/daemonset-0, zeta/b289mk-testns/daemonset-0, zeta/thn07g-testns/daemonset-0
+measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/thn07g-testns/daemonset-0, zeta/iggvn7-testns/daemonset-0, zeta/0gzkyn-testns/daemonset-0, zeta/fcac84-testns/daemonset-0, zeta/b289mk-testns/daemonset-0]
+E0227 04:01:12.283583   12850 clusterloader.go:219] --------------------------------------------------------------------------------
+```
+
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/rel022621-2x500.
+
+- Addtional issues: The static pods on TP master nodes were recycled after the cluster is set.
+```
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-2 get pods -AT
+TENANT   NAMESPACE     NAME                                                           HASHKEY               READY   STATUS    RESTARTS   AGE
+system   kube-system   etcd-empty-dir-cleanup-rel022621-2x500-kubemark-tp-2-master    7073766536574742017   0/1     Pending   0          3s
+system   kube-system   etcd-server-events-rel022621-2x500-kubemark-tp-2-master        2193143945917778344   0/1     Pending   0          5s
+system   kube-system   etcd-server-rel022621-2x500-kubemark-tp-2-master               4864258539134919778   0/1     Pending   0          5s
+system   kube-system   kube-addon-manager-rel022621-2x500-kubemark-tp-2-master        8749298084066034443   0/1     Pending   0          2s
+system   kube-system   kube-apiserver-rel022621-2x500-kubemark-tp-2-master            346164495081931563    0/1     Pending   0          5s
+system   kube-system   kube-controller-manager-rel022621-2x500-kubemark-tp-2-master   4341219673784413759   0/1     Pending   0          5s
+system   kube-system   kube-scheduler-rel022621-2x500-kubemark-tp-2-master            339307273191752828    0/1     Pending   0          5s
+system   kube-system   kubernetes-dashboard-57d4548978-b5mx6                          312684500175403707    1/1     Running   9          30m
+system   kube-system   metadata-proxy-v0.1-gxmv4                                      6811363807074255224   0/2     Pending   0          27m
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy get pods -AT
+TENANT   NAMESPACE     NAME                                                           HASHKEY               READY   STATUS    RESTARTS   AGE
+system   kube-system   etcd-empty-dir-cleanup-rel022621-2x500-kubemark-tp-1-master    7073766536574742017   1/1     Running   0          11s
+system   kube-system   etcd-server-events-rel022621-2x500-kubemark-tp-1-master        6449754804471478084   1/1     Running   0          13s
+system   kube-system   etcd-server-rel022621-2x500-kubemark-tp-1-master               3912826831973656951   1/1     Running   0          13s
+system   kube-system   kube-addon-manager-rel022621-2x500-kubemark-tp-1-master        8749298084066034443   1/1     Running   0          11s
+system   kube-system   kube-apiserver-rel022621-2x500-kubemark-tp-1-master            2555674615027077171   1/1     Running   0          13s
+system   kube-system   kube-controller-manager-rel022621-2x500-kubemark-tp-1-master   746976220035741203    1/1     Running   0          11s
+system   kube-system   kube-scheduler-rel022621-2x500-kubemark-tp-1-master            339307273191752828    1/1     Running   1          10s
+system   kube-system   kubernetes-dashboard-57d4548978-7mqb4                          9156635557236258716   0/1     Pending   0          35m
+system   kube-system   metadata-proxy-v0.1-dbq6w                                      8020703965770946384   0/2     Pending   0          28m
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get pods -AT
+TENANT   NAMESPACE     NAME                                                           HASHKEY               READY   STATUS    RESTARTS   AGE
+system   kube-system   etcd-empty-dir-cleanup-rel022621-2x500-kubemark-tp-1-master    7073766536574742017   0/1     Pending   0          0s
+system   kube-system   etcd-server-events-rel022621-2x500-kubemark-tp-1-master        6449754804471478084   1/1     Running   0          18s
+system   kube-system   etcd-server-rel022621-2x500-kubemark-tp-1-master               3912826831973656951   1/1     Running   0          17s
+system   kube-system   kube-addon-manager-rel022621-2x500-kubemark-tp-1-master        8749298084066034443   1/1     Running   0          16s
+system   kube-system   kube-apiserver-rel022621-2x500-kubemark-tp-1-master            2555674615027077171   1/1     Running   0          17s
+system   kube-system   kube-controller-manager-rel022621-2x500-kubemark-tp-1-master   746976220035741203    1/1     Running   0          16s
+system   kube-system   kube-scheduler-rel022621-2x500-kubemark-tp-1-master            339307273191752828    1/1     Running   1          17s
+system   kube-system   kubernetes-dashboard-57d4548978-7mqb4                          9156635557236258716   0/1     Pending   0          36m
+system   kube-system   metadata-proxy-v0.1-dbq6w                                      8020703965770946384   0/2     Pending   0          28m
+
+```
