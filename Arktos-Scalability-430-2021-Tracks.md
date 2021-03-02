@@ -92,6 +92,8 @@
 1. Test single RP limit (Sonya, YingH)
 1. Regression fix: 
    . Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen)
+   . Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) (Yunwen)
+   . 500 nodes load run finished with error: DaemonSets timeout [Issue 1007](https://github.com/CentaurusInfra/arktos/issues/1008)
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
