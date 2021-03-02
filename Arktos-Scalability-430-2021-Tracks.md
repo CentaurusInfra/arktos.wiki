@@ -31,6 +31,7 @@
 ## Design & Development status
 1. Code change for 2TPx1RP mostly completed and merged into master (v0.7.0)
 1. Enable SSL in performance test - WIP (Yunwen)
+1. Use insecure mode in local cluster setting for POC (Agreed on 3/1/2021)
 1. Kubelet
     - [x] Use a dedicated kube-client to talk to the resource manager.
     - [x] Use multiple kube-clients to connect to multiple tenant partitions.
@@ -60,7 +61,7 @@
     - Working on a design that will evaluate proxy vs. code change in each components (TBD)
 1. Performance test tools
     - Cluster loader
-        - [ ] How to talk to node in perf test
+        - [ ] How to talk to node in perf test (Vinay)
     - Kubemark
         - [x] Support 2 TP scale out cluster set up, insecure (0.7)
         - [ ] Support 2 TP scale out cluster set up, secure mode
@@ -73,8 +74,8 @@
     - Regular density test for 10K single cluster, 10Kx2. Each will be done after 500 node test
         - [ ] 2TP (10K), 1RP (20K), 20K density test, secure mode
 1. Dev tools
-    - [ ] One box setup script for 2 TP, 1 RP (Peng)
-    - [ ] One box setup script for 2 TP, 2 RP
+    - [x] One box setup script for 2 TP, 1 RP (Peng, Ying)
+    - [ ] One box setup script for 2 TP, 2 RP (Ying)
 1. 1.18 Changes
     - Complete golang 1.13.9 migration (Sonya)
         - [ ] https://github.com/CentaurusInfra/arktos/issues/923
@@ -89,6 +90,8 @@
 1. Setup local cluster for multiple TPs, scheduler & controller code changes for multiple RPs (YingH)
 1. Complete golang 1.13.9 migration (Sonya)
 1. Test single RP limit (Sonya, YingH)
+1. Regression fix: 
+   . Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen)
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
@@ -104,7 +107,8 @@
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
         1. Add hack/arktos_cherrypick.sh (2/19) [PR 990](https://github.com/CentaurusInfra/arktos/pull/990)
         1. Promote admission webhook API to v1. Arktos only support v1beta1 now (2/20) [PR 981](https://github.com/CentaurusInfra/arktos/pull/981)
-        1. Promote admissionreview to v1. Arktos only support v1beta1 now [PR 998](https://github.com/CentaurusInfra/arktos/pull/998)
+        1. Promote admissionreview to v1. Arktos only support v1beta1 now (2/25) [PR 998](https://github.com/CentaurusInfra/arktos/pull/998)
+        1. Promote CRD to v1 - WIP [PR 1004](https://github.com/CentaurusInfra/arktos/pull/1004)
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
