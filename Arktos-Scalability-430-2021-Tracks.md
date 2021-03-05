@@ -83,13 +83,13 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (3/1):
+## Current Work in Progress (3/5):
 1. Enable SSL in performance test (Yunwen)
 1. Support multiple RPs in kube-up (Vinay)
-1. Perf test changes needs for multiple RPs (Vinay)
-1. Setup local cluster for multiple TPs, scheduler & controller code changes for multiple RPs (YingH)
+1. Scheduler code changes for multiple RPs (Hongwei, YingH)
+1. Controller code changes for multiple RPs (YingH)
 1. Complete golang 1.13.9 migration (Sonya)
-1. Test single RP limit (Sonya, YingH)
+1. Get more resource in GCP (Sonya)
 1. Regression fix: 
     1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen)
     1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) (Sonya)
@@ -97,13 +97,15 @@
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
-1. Setup local cluster for multiple TPs, RPs
+1. Setup local cluster for multiple TPs, RPs (2/24)
     1. Script/manual for 2TP&1RP cluster set up with 3 hosts - insecure mode (2/19) [PR 994](https://github.com/CentaurusInfra/arktos/pull/994)
     1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24) [RP 1003](https://github.com/CentaurusInfra/arktos/pull/1003)
-1. TP components connect to RP directly
+1. TP components connect to RP directly (WIP)
     1. Scheduler connect to RP directly via separated clients (2/23) [PR 991](https://github.com/CentaurusInfra/arktos/pull/991)
-1. Support multiple RPs in kube-up
+1. Support multiple RPs in kube-up (WIP)
     1. Script changes to bring up and cleanup multiple RPs (2/23)
+1. Test single RP limit
+    1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
 1. Complete golang 1.13.9 migration
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
@@ -114,3 +116,4 @@
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
+1. Perf test changes needs for multiple RPs (TBD)
