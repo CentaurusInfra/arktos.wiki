@@ -83,13 +83,14 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (3/5):
+## Current Work in Progress (3/8):
 1. Enable SSL in performance test (Yunwen)
-1. Support multiple RPs in kube-up (Vinay)
-1. Scheduler code changes for multiple RPs (Hongwei, YingH)
+1. Support multiple RPs in kube-up (Yunwen)
+1. Scheduler code changes for multiple RPs (Hongwei)
 1. Controller code changes for multiple RPs (YingH)
 1. Complete golang 1.13.9 migration (Sonya)
-1. Get more resource in GCP (Sonya)
+1. 1TP/1RP limit test (Sonya, YingH)
+1. Perf test changes needs for multiple RPs (Sonya, YingH)
 1. Regression fix: 
     1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen)
     1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) (Sonya)
@@ -108,6 +109,7 @@
     1. Script changes to bring up and cleanup multiple RPs (2/23)
 1. Test single RP limit
     1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
+1. Get more resource in GCP (80K US central 3/8)
 1. Complete golang 1.13.9 migration
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
@@ -118,4 +120,3 @@
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
-1. Perf test changes needs for multiple RPs (TBD)
