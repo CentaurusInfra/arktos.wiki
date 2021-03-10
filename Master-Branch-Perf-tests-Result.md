@@ -177,3 +177,50 @@ system   kube-system   kubernetes-dashboard-57d4548978-7mqb4                    
 system   kube-system   metadata-proxy-v0.1-dbq6w                                      8020703965770946384   0/2     Pending   0          28m
 
 ```
+
+## 03/09/2021 [Scale-out] 500 Nodes * 1TP
+- Build and commit information:
+```
+088f56cd93f (HEAD, upstream/master) Promote CRD to v1 (#1004)
+32849a616d5 Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+...
+```
+- Test Result-density
+ 
+For TP1: 500 nodes density run finished with success.
+
+- Test Result-load
+
+For TP1: 500 nodes load run finished with success.
+
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/scaleout-0309-500-1tp.
+
+
+## 03/09/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP
+- Build and commit information:
+```
+5e767647f9b (HEAD -> upstream-master-etcd343, origin/upstream-master-etcd343) fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439a177 ETCD3.4.3
+088f56cd93f (upstream/master) Promote CRD to v1 (#1004)
+32849a616d5 Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6dddb fix issue 655 (#992)
+d11162827dc Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+For TP1: 500 nodes density run finished with success.
+
+- Test Result-load
+
+For TP1: 500 nodes load run finished with success.
+
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/etcd343-0309-500-1tp.
