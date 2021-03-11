@@ -83,11 +83,10 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (3/8):
+## Current Work in Progress (3/10):
 1. Enable SSL in performance test (Yunwen)
 1. Support multiple RPs in kube-up (Yunwen)
 1. Scheduler code changes for multiple RPs (Hongwei)
-1. Controller code changes for multiple RPs (YingH)
 1. Complete golang 1.13.9 migration (Sonya)
 1. 1TP/1RP limit test (Sonya, YingH)
 1. Perf test changes needs for multiple RPs (Sonya, YingH)
@@ -103,7 +102,7 @@
     1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24) [RP 1003](https://github.com/CentaurusInfra/arktos/pull/1003)
 1. TP components connect to RP directly (WIP)
     1. Scheduler connect to RP directly via separated clients (2/23) [PR 991](https://github.com/CentaurusInfra/arktos/pull/991)
-    1. KCM connected to RP directly via separated client [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
+    1. KCM connected to RP directly via separated client (3/10) [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
 1. RP components connect to TP directly (WIP)
     1. Nodelifecycle controller connect to TP directly via separated clients (3/9) [RP 1011](https://github.com/CentaurusInfra/arktos/pull/1011)
 1. Support multiple RPs in kube-up (WIP)
