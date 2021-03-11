@@ -59,7 +59,7 @@ PodStartupLatency:
       }
     },
 ```
-- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-100/arktos/release020321-1x10k/arktos.
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-10000/arktos/release020321-1x10k/arktos.
 
 ## 02/04/2021 10000 Nodes * 1TP-Density
 - Build and commit information:
