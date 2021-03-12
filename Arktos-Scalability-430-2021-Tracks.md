@@ -100,13 +100,13 @@
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
-1. Setup local cluster for multiple TPs, RPs (2/24)
+1. Setup local cluster for multiple TPs, RPs (Done - 2/24)
     1. Script/manual for 2TP&1RP cluster set up with 3 hosts - insecure mode (2/19) [PR 994](https://github.com/CentaurusInfra/arktos/pull/994)
     1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24) [RP 1003](https://github.com/CentaurusInfra/arktos/pull/1003)
 1. TP components connect to RP directly (WIP)
     1. Scheduler connect to RP directly via separated clients (2/23) [PR 991](https://github.com/CentaurusInfra/arktos/pull/991)
     1. KCM connected to RP directly via separated client (3/10) [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
-1. RP components connect to TP directly (Done)
+1. RP components connect to TP directly (Done - 3/12)
     1. Nodelifecycle controller connects to TP directly via separated clients (3/9) [PR 1011](https://github.com/CentaurusInfra/arktos/pull/1011)
     1. Kubelet connects to TP directly via kubeconfig (3/12) [PR 1021](https://github.com/CentaurusInfra/arktos/pull/1021)
 1. Support multiple RPs in kube-up (WIP)
@@ -122,7 +122,7 @@
         1. Promote admissionreview to v1. Arktos only support v1beta1 now (2/25) [PR 998](https://github.com/CentaurusInfra/arktos/pull/998)
         1. Promote CRD to v1 - (3/3) [PR 1004](https://github.com/CentaurusInfra/arktos/pull/1004)
         1. Bump kube-openapi to 20200410 version and SMD to V3 [PR 1010](https://github.com/CentaurusInfra/arktos/pull/1010)
-1. Enable SSL in performance test (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
+1. Enable SSL in performance test (Done - 3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
 1. Regression fix
     1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) [PR 1009](https://github.com/CentaurusInfra/arktos/pull/1019)
 
