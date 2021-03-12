@@ -89,7 +89,7 @@
 1. Garbage collector support multiple RPs (YingH)
 1. Complete golang 1.13.9 migration (Sonya/merging)
 1. 1TP/1RP limit test (Sonya, YingH)
-    1. ETCD object counts issue in 3/10 run [Issue 1023] (https://github.com/CentaurusInfra/arktos/issues/1023)
+    1. ETCD object counts issue in 3/10 run [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
     1. 10K density test halt issue in 3/10 run
     1. 10K density test
 1. Perf test for SSL mode
