@@ -104,7 +104,8 @@
     1. Scheduler connect to RP directly via separated clients (2/23) [PR 991](https://github.com/CentaurusInfra/arktos/pull/991)
     1. KCM connected to RP directly via separated client (3/10) [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
 1. RP components connect to TP directly (WIP)
-    1. Nodelifecycle controller connect to TP directly via separated clients (3/9) [RP 1011](https://github.com/CentaurusInfra/arktos/pull/1011)
+    1. Nodelifecycle controller connects to TP directly via separated clients (3/9) [PR 1011](https://github.com/CentaurusInfra/arktos/pull/1011)
+    1. Kubelet connects to TP directly via kubeconfig [PR 1021](https://github.com/CentaurusInfra/arktos/pull/1021)
 1. Support multiple RPs in kube-up (WIP)
     1. Script changes to bring up and cleanup multiple RPs (2/23)
 1. Test single RP limit
