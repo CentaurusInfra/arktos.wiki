@@ -44,14 +44,14 @@
     - Other controllers (in tenant partition)
         - [ ] If the controller list/watches node objects, it needs to use multiple kube-clients to access multiple resource managers.
     - DaemonSet controller
-        - [ ] Disable in TP, enable in RP
+        - [x] Disable in TP, enable in RP
     - Identify resources belong to RP only
     - Further perf and scalability improvements (TBD, currently non goal)
         - [ ] Partition or not cache all node objects in a single process.
 1. Scheduler
     - [x] Use a dedicated kube-client to talk to its tenant partition.
-    - [ ] Use multiple kube-clients to connect to multiple resource managers, list/watching nodes from all resource managers.
-    - [ ] Use the right kube-client to update nodes objects.
+    - [x] Use multiple kube-clients to connect to multiple resource managers, list/watching nodes from all resource managers.
+    - [?] Use the right kube-client to update nodes objects.
     - Further perf and scalability improvements (TBD)
         - [ ] Improve scheduling algorithm to reduce the possibility of scheduling conflicts.
         - [ ] Improve scheduler sampling algorithm to reduce scheduling time.
@@ -75,7 +75,7 @@
         - [ ] 2TP (10K), 1RP (20K), 20K density test, secure mode
 1. Dev tools
     - [x] One box setup script for 2 TP, 1 RP (Peng, Ying)
-    - [ ] One box setup script for 2 TP, 2 RP (Ying)
+    - [x] One box setup script for 2 TP, 2 RP (Ying)
 1. 1.18 Changes
     - Complete golang 1.13.9 migration (Sonya)
         - [ ] https://github.com/CentaurusInfra/arktos/issues/923
@@ -83,17 +83,20 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (3/10):
-1. Enable SSL in performance test (Yunwen)
+## Current Work in Progress (3/12):
 1. Support multiple RPs in kube-up (Yunwen)
-1. Scheduler code changes for multiple RPs (Hongwei)
-1. Complete golang 1.13.9 migration (Sonya)
+1. Perf test changes needs for multiple RPs (Sonya, Hongwei)
+1. Garbage collector support multiple RPs (YingH)
+1. Complete golang 1.13.9 migration (Sonya/merging)
 1. 1TP/1RP limit test (Sonya, YingH)
-1. Perf test changes needs for multiple RPs (Sonya, YingH)
-1. Regression fix: 
-    1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen)
-    1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) (Sonya)
-    1. 500 nodes load run finished with error: DaemonSets timeout [Issue 1007](https://github.com/CentaurusInfra/arktos/issues/1008)
+    1. ETCD object counts issue on 3/10 run
+    1. 10K density test halt issue on 3/10 run
+    1. 10K density test
+1. Perf test for SSL mode
+    1. 1TP/1RP 500 nodes (Yunwen, Sonya)
+    1. 1TP/1RP 10K nodes (Sonya)
+1. Regression fix:
+    1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen/Verifying)
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
@@ -111,13 +114,20 @@
 1. Test single RP limit
     1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
 1. Get more resource in GCP (80K US central 3/8)
-1. Complete golang 1.13.9 migration
+1. Complete golang 1.13.9 migration ()
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
         1. Add hack/arktos_cherrypick.sh (2/19) [PR 990](https://github.com/CentaurusInfra/arktos/pull/990)
         1. Promote admission webhook API to v1. Arktos only support v1beta1 now (2/20) [PR 981](https://github.com/CentaurusInfra/arktos/pull/981)
         1. Promote admissionreview to v1. Arktos only support v1beta1 now (2/25) [PR 998](https://github.com/CentaurusInfra/arktos/pull/998)
         1. Promote CRD to v1 - (3/3) [PR 1004](https://github.com/CentaurusInfra/arktos/pull/1004)
+        1. Bump kube-openapi to 20200410 version and SMD to V3 [PR 1010](https://github.com/CentaurusInfra/arktos/pull/1010)
+1. Enable SSL in performance test (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
+1. Regression fix
+    1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) [PR 1009](https://github.com/CentaurusInfra/arktos/pull/1019)
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
+1. Regression fix
+    1. 500 nodes load run finished with error: DaemonSets timeout [Issue 1007](https://github.com/CentaurusInfra/arktos/issues/1008)
+
