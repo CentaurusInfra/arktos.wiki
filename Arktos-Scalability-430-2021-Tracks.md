@@ -42,8 +42,9 @@
         - [x] Use a dedicated kube-client to talk to the resource manager.
         - [x] Use multiple kube-clients to talk to multiple tenant partitions.
     - Other controllers (in tenant partition)
-        - [ ] If the controller list/watches node objects, it needs to use multiple kube-clients to access multiple resource managers.
-    - DaemonSet controller
+        - [x] If the controller list/watches node objects, it needs to use multiple kube-clients to access multiple resource managers.
+    - DaemonSet controller (Service/PV/AttachDetach/Garbage)
+        - [] Move TTL/DaemonSet controllers to RP
         - [x] Disable in TP, enable in RP
     - Identify resources belong to RP only
     - Further perf and scalability improvements (TBD, currently non goal)
@@ -61,7 +62,7 @@
     - Working on a design that will evaluate proxy vs. code change in each components (TBD)
 1. Performance test tools
     - Cluster loader
-        - [ ] How to talk to node in perf test (Vinay)
+        - [ ] How to talk to node in perf test (Hongwei)
     - Kubemark
         - [x] Support 2 TP scale out cluster set up, insecure (0.7)
         - [ ] Support 2 TP scale out cluster set up, secure mode
@@ -78,22 +79,24 @@
     - [x] One box setup script for 2 TP, 2 RP (Ying)
 1. 1.18 Changes
     - Complete golang 1.13.9 migration (Sonya)
-        - [ ] https://github.com/CentaurusInfra/arktos/issues/923
+        - [x] https://github.com/CentaurusInfra/arktos/issues/923
     - Metrics platform migration (YingH)
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
 ## Current Work in Progress (3/15):
-1. Support multiple RPs in kube-up (Yunwen)
-    1. Move TTL controller etc. to RP KCM
+1. Support multiple RPs in kube-up/kubemark (Yunwen)
+    1. Merge kube-up/kubemark code from master to POC
+    1. Move DaemonSet/TTL controller etc. to RP KCM
+    1. Multiple RPs works in kube-up/kubemark
 1. Perf test changes needs for multiple RPs (Sonya, Hongwei)
 1. Enable service account/token controller in RP KCM local (YingH)
+1. System partition pod - how to handle when HA proxy is removed - design
 1. 1TP/1RP limit test (Sonya, YingH)
-    1. ETCD object counts issue in 3/10 run [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
+    1. ETCD object counts issue in 3/10 run [PR 1027](https://github.com/CentaurusInfra/arktos/pull/1027) [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
     1. 10K density test halt issue in 3/10 run
     1. 10K density test
 1. Perf test for SSL mode
-    1. 1TP/1RP 500 nodes (Yunwen, Sonya)
     1. 1TP/1RP 10K nodes (Sonya)
 
 ## Completed Tasks
@@ -122,7 +125,9 @@
         1. Promote admissionreview to v1. Arktos only support v1beta1 now (2/25) [PR 998](https://github.com/CentaurusInfra/arktos/pull/998)
         1. Promote CRD to v1 - (3/3) [PR 1004](https://github.com/CentaurusInfra/arktos/pull/1004)
         1. Bump kube-openapi to 20200410 version and SMD to V3 [PR 1010](https://github.com/CentaurusInfra/arktos/pull/1010)
-1. Enable SSL in performance test (Done - 3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
+1. Enable SSL in performance test 
+    1. Code change (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
+    1. 1TP/1RP 500 nodes (3/12)
 1. Regression fix
     1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) [PR 1009](https://github.com/CentaurusInfra/arktos/pull/1019)
     1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen/Verifying)
