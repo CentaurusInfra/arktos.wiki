@@ -85,8 +85,9 @@
 
 ## Current Work in Progress (3/15):
 1. Support multiple RPs in kube-up (Yunwen)
+    1. Move TTL controller etc. to RP KCM
 1. Perf test changes needs for multiple RPs (Sonya, Hongwei)
-1. Enable service/token controller in RP KCM local (YingH)
+1. Enable service account/token controller in RP KCM local (YingH)
 1. 1TP/1RP limit test (Sonya, YingH)
     1. ETCD object counts issue in 3/10 run [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
     1. 10K density test halt issue in 3/10 run
@@ -94,7 +95,6 @@
 1. Perf test for SSL mode
     1. 1TP/1RP 500 nodes (Yunwen, Sonya)
     1. 1TP/1RP 10K nodes (Sonya)
-1. Regression fix:
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
