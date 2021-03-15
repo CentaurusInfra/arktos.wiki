@@ -83,11 +83,10 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (3/12):
+## Current Work in Progress (3/15):
 1. Support multiple RPs in kube-up (Yunwen)
 1. Perf test changes needs for multiple RPs (Sonya, Hongwei)
-1. Garbage collector support multiple RPs (YingH)
-1. Complete golang 1.13.9 migration (Sonya/merging)
+1. Enable service/token controller in RP KCM local (YingH)
 1. 1TP/1RP limit test (Sonya, YingH)
     1. ETCD object counts issue in 3/10 run [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
     1. 10K density test halt issue in 3/10 run
@@ -96,7 +95,6 @@
     1. 1TP/1RP 500 nodes (Yunwen, Sonya)
     1. 1TP/1RP 10K nodes (Sonya)
 1. Regression fix:
-    1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen/Verifying)
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
@@ -106,6 +104,8 @@
 1. TP components connect to RP directly (WIP)
     1. Scheduler connect to RP directly via separated clients (2/23) [PR 991](https://github.com/CentaurusInfra/arktos/pull/991)
     1. KCM connected to RP directly via separated client (3/10) [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
+    1. Garbage collector support multiple RPs (YingH)
+
 1. RP components connect to TP directly (Done - 3/12)
     1. Nodelifecycle controller connects to TP directly via separated clients (3/9) [PR 1011](https://github.com/CentaurusInfra/arktos/pull/1011)
     1. Kubelet connects to TP directly via kubeconfig (3/12) [PR 1021](https://github.com/CentaurusInfra/arktos/pull/1021)
@@ -114,7 +114,7 @@
 1. Test single RP limit
     1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
 1. Get more resource in GCP (80K US central 3/8)
-1. Complete golang 1.13.9 migration ()
+1. Complete golang 1.13.9 migration (3/15)
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
         1. Add hack/arktos_cherrypick.sh (2/19) [PR 990](https://github.com/CentaurusInfra/arktos/pull/990)
@@ -125,6 +125,7 @@
 1. Enable SSL in performance test (Done - 3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
 1. Regression fix
     1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) [PR 1009](https://github.com/CentaurusInfra/arktos/pull/1019)
+    1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen/Verifying)
 
 ## Previous Task on hold
 1. Metrics platform migration (YingH)
