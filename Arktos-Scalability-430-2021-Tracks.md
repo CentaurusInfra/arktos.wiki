@@ -86,11 +86,10 @@
 
 ## Current Work in Progress (3/15):
 1. Support multiple RPs in kube-up/kubemark (Yunwen)
-    1. Merge kube-up/kubemark code from master to POC
+    1. Merge kube-up/kubemark code from master to POC (3/15) [PR 1024](https://github.com/CentaurusInfra/arktos/pull/1024)
     1. Move DaemonSet/TTL controller etc. to RP KCM
     1. Multiple RPs works in kube-up/kubemark
 1. Perf test changes needs for multiple RPs (Sonya, Hongwei)
-1. Enable service account/token controller in RP KCM local (YingH)
 1. System partition pod - how to handle when HA proxy is removed - design
 1. 1TP/1RP limit test (Sonya, YingH)
     1. ETCD object counts issue in 3/10 run [PR 1027](https://github.com/CentaurusInfra/arktos/pull/1027) [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
@@ -104,35 +103,39 @@
 1. Setup local cluster for multiple TPs, RPs (Done - 2/24)
     1. Script/manual for 2TP&1RP cluster set up with 3 hosts - insecure mode (2/19) [PR 994](https://github.com/CentaurusInfra/arktos/pull/994)
     1. Local dev environment: SSL enabled for scheduler in TP connects to RP directly (2/24) [RP 1003](https://github.com/CentaurusInfra/arktos/pull/1003)
-1. TP components connect to RP directly (WIP)
-    1. Scheduler connect to RP directly via separated clients (2/23) [PR 991](https://github.com/CentaurusInfra/arktos/pull/991)
-    1. KCM connected to RP directly via separated client (3/10) [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
-    1. Garbage collector support multiple RPs (YingH)
-
-1. RP components connect to TP directly (Done - 3/12)
-    1. Nodelifecycle controller connects to TP directly via separated clients (3/9) [PR 1011](https://github.com/CentaurusInfra/arktos/pull/1011)
-    1. Kubelet connects to TP directly via kubeconfig (3/12) [PR 1021](https://github.com/CentaurusInfra/arktos/pull/1021)
+1. Component code changes
+    1. TP components connect to RP directly (Done - 3/15)
+        1. Scheduler connect to RP directly via separated clients (2/23) [PR 991](https://github.com/CentaurusInfra/arktos/pull/991)
+        1. KCM connected to RP directly via separated client (3/10) [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
+        1. Garbage collector support multiple RPs (3/15) [RP 1025](https://github.com/CentaurusInfra/arktos/pull/1015)
+    1. RP components connect to TP directly (Done - 3/12)
+        1. Nodelifecycle controller connects to TP directly via separated clients (3/9) [PR 1011](https://github.com/CentaurusInfra/arktos/pull/1011)
+        1. Kubelet connects to TP directly via kubeconfig (3/12) [PR 1021](https://github.com/CentaurusInfra/arktos/pull/1021)
+    1. Disable/Enable controllers in TP/RP
+        1. Move TTL/DaemonSet controller from TP KCM to RP KCM (3/10) [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
+        1. Enable service account/token controller in RP KCM local (3/15) [PR 1028](https://github.com/CentaurusInfra/arktos/pull/1028)
 1. Support multiple RPs in kube-up (WIP)
     1. Script changes to bring up and cleanup multiple RPs (2/23)
-1. Test single RP limit
-    1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
-1. Get more resource in GCP (80K US central 3/8)
-1. Complete golang 1.13.9 migration (3/15)
+1. Enable SSL in performance test 
+    1. Code change (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
+    1. 1TP/1RP 500 nodes perf test (3/12)
+1. Performance test (WIP)
+    1. Test single RP limit
+        1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
+    1. Get more resource in GCP (80K US central 3/8)
+1. Complete golang 1.13.9 migration (Done - 3/12)
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
         1. Add hack/arktos_cherrypick.sh (2/19) [PR 990](https://github.com/CentaurusInfra/arktos/pull/990)
         1. Promote admission webhook API to v1. Arktos only support v1beta1 now (2/20) [PR 981](https://github.com/CentaurusInfra/arktos/pull/981)
         1. Promote admissionreview to v1. Arktos only support v1beta1 now (2/25) [PR 998](https://github.com/CentaurusInfra/arktos/pull/998)
         1. Promote CRD to v1 - (3/3) [PR 1004](https://github.com/CentaurusInfra/arktos/pull/1004)
-        1. Bump kube-openapi to 20200410 version and SMD to V3 [PR 1010](https://github.com/CentaurusInfra/arktos/pull/1010)
-1. Enable SSL in performance test 
-    1. Code change (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
-    1. 1TP/1RP 500 nodes perf test (3/12)
+        1. Bump kube-openapi to 20200410 version and SMD to V3 (3/12) [PR 1010](https://github.com/CentaurusInfra/arktos/pull/1010)
 1. Regression fix
-    1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) [PR 1009](https://github.com/CentaurusInfra/arktos/pull/1019)
+    1. Failed to collect profiling of ETCD (3/11) [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) [PR 1009](https://github.com/CentaurusInfra/arktos/pull/1019)
     1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen/Verifying)
 
-## Previous Task on hold
+## Previous Tasks on hold
 1. Metrics platform migration (YingH)
 1. Regression fix
     1. 500 nodes load run finished with error: DaemonSets timeout [Issue 1007](https://github.com/CentaurusInfra/arktos/issues/1008)
