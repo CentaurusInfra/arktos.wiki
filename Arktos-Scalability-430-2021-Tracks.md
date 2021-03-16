@@ -127,7 +127,7 @@
         1. Bump kube-openapi to 20200410 version and SMD to V3 [PR 1010](https://github.com/CentaurusInfra/arktos/pull/1010)
 1. Enable SSL in performance test 
     1. Code change (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
-    1. 1TP/1RP 500 nodes (3/12)
+    1. 1TP/1RP 500 nodes perf test (3/12)
 1. Regression fix
     1. Failed to collect profiling of ETCD [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) [PR 1009](https://github.com/CentaurusInfra/arktos/pull/1019)
     1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen/Verifying)
