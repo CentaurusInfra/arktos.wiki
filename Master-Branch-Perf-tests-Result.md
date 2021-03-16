@@ -224,3 +224,43 @@ For TP1: 500 nodes density run finished with success.
 For TP1: 500 nodes load run finished with success.
 
 - Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/etcd343-0309-500-1tp.
+
+## 03/10/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP
+- Build and commit information:
+```
+5e767647f9b (HEAD -> upstream-master-etcd343, origin/upstream-master-etcd343) fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439a177 ETCD3.4.3
+088f56cd93f (upstream/master) Promote CRD to v1 (#1004)
+32849a616d5 Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6dddb fix issue 655 (#992)
+d11162827dc Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+Perf-test for 10K nodes has be brought to a halt after 6 hrs.
+
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: //home/sonyali/logs/perf-test/gce-10000/arktos/etcd343-0310-1x10k.
+
+- Analysis:
+> perf-test logs stopped at 08:55, kube-apiserver.log
+```
+I0311 08:45:19.209451       1 cacher.go:1361] processing 6702 initEvents of *core.Pod took 5.38510514s
+I0311 08:45:19.230388       1 cacher.go:1361] processing 40252 initEvents of *core.Pod took 5.431880528s
+I0311 08:45:19.259229       1 cacher.go:1361] processing 27983 initEvents of *core.Pod took 5.429197404s
+I0311 08:45:19.343455       1 cacher.go:1361] processing 91984 initEvents of *core.Pod took 5.521229227s
+E0311 08:59:01.358287       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+I0311 08:59:12.846037       1 cacher.go:1225] Forcing watcher close due to unresponsiveness: *core.Pod
+E0311 09:12:20.605704       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+```
+> ETCD objects count for pods incorrect, only has pods# ~= 9
+```
+0.7 release run:
+2/3 10K*1 Load test - pods 300K
+2/4 10K*1 Density test - pods 310K (this is slightly higher than expected)
+2/4 10K*2 Density test - pods 308K (slightly higher than expected)
+```
