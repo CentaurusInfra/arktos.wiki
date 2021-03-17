@@ -264,3 +264,62 @@ E0311 09:12:20.605704       1 watcher.go:299] watch chan error: etcdserver: mvcc
 2/4 10K*1 Density test - pods 310K (this is slightly higher than expected)
 2/4 10K*2 Density test - pods 308K (slightly higher than expected)
 ```
+
+## 03/16/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP
+- Build and commit information:
+```
+5f2a693 Fix issue 1023 (#1027)
+5e76764 fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439 ETCD3.4.3
+088f56c Promote CRD to v1 (#1004)
+32849a6 Promote admissionreview to v1 (#998)
+103eaa9 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5 fix kubelet permission issue in kube-up (#996)
+08b0449 Promote admission webhook API to v1 (#981)
+15e3e1e add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6 fix issue 655 (#992)
+d111628 Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+Perf-test for 10K nodes has be brought to a halt around 7 hrs.
+
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/etcd343-0316-1x10k.
+
+- Analysis:
+> perf-test/clusterloader2 crashed and process was gone.
+
+> cluster in good status, and still working, except kube-apiserver has these error:
+```
+E0317 04:16:21.753368       1 status.go:71] apiserver received an error that is not an metav1.Status: &errors.errorString{s:"context canceled"}
+E0317 04:18:26.337387       1 status.go:71] apiserver received an error that is not an metav1.Status: &errors.errorString{s:"context canceled"}
+E0317 04:19:05.159390       1 status.go:71] apiserver received an error that is not an metav1.Status: &errors.errorString{s:"context canceled"}
+E0317 04:35:48.480247       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+I0317 04:38:20.233026       1 cacher.go:1361] processing 50935 initEvents of *core.Pod took 5.446604381s
+I0317 04:38:20.233457       1 cacher.go:1361] processing 36378 initEvents of *core.Pod took 5.248161827s
+I0317 04:38:20.275480       1 cacher.go:1361] processing 60598 initEvents of *core.Pod took 5.489824129s
+I0317 04:38:20.285008       1 cacher.go:1361] processing 49714 initEvents of *core.Pod took 5.3010773s
+I0317 04:38:20.348197       1 cacher.go:1361] processing 111588 initEvents of *core.Pod took 5.362539327s
+E0317 04:51:51.892248       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+I0317 05:03:52.190169       1 log.go:172] http: TLS handshake error from 65.49.20.68:42218: tls: client offered only unsupported versions: [300]
+I0317 05:04:20.871778       1 log.go:172] http: TLS handshake error from 65.49.20.68:35230: tls: no cipher suite supported by both client and server
+I0317 05:08:16.185496       1 log.go:172] http: TLS handshake error from 65.49.20.68:51730: read tcp 10.40.3.242:443->65.49.20.68:51730: read: connection reset by peer
+I0317 05:08:16.288591       1 log.go:172] http: TLS handshake error from 65.49.20.68:53448: read tcp 10.40.3.242:443->65.49.20.68:53448: read: connection reset by peer
+I0317 05:08:16.391827       1 log.go:172] http: TLS handshake error from 65.49.20.68:55038: read tcp 10.40.3.242:443->65.49.20.68:55038: read: connection reset by peer
+I0317 05:08:16.494810       1 log.go:172] http: TLS handshake error from 65.49.20.68:56744: read tcp 10.40.3.242:443->65.49.20.68:56744: read: connection reset by peer
+I0317 05:08:16.597974       1 log.go:172] http: TLS handshake error from 65.49.20.68:58380: read tcp 10.40.3.242:443->65.49.20.68:58380: read: connection reset by peer
+I0317 05:08:16.648306       1 log.go:172] http: TLS handshake error from 65.49.20.68:60008: tls: client offered only unsupported versions: [302 301 300]
+I0317 05:08:16.802678       1 log.go:172] http: TLS handshake error from 65.49.20.68:33462: read tcp 10.40.3.242:443->65.49.20.68:33462: read: connection reset by peer
+I0317 05:08:16.905747       1 log.go:172] http: TLS handshake error from 65.49.20.68:35118: read tcp 10.40.3.242:443->65.49.20.68:35118: read: connection reset by peer
+I0317 05:08:17.008839       1 log.go:172] http: TLS handshake error from 65.49.20.68:36818: read tcp 10.40.3.242:443->65.49.20.68:36818: read: connection reset by peer
+I0317 05:08:17.112111       1 log.go:172] http: TLS handshake error from 65.49.20.68:38500: read tcp 10.40.3.242:443->65.49.20.68:38500: read: connection reset by peer
+I0317 05:08:58.789961       1 cacher.go:1361] processing 23794 initEvents of *core.Pod took 5.018155483s
+I0317 05:08:58.818461       1 cacher.go:1361] processing 43281 initEvents of *core.Pod took 5.045810233s
+E0317 05:08:58.848912       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+E0317 05:26:00.086596       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+I0317 05:39:36.888004       1 trace.go:81] Trace[1904157274]: "Get /api/v1/tenants/arktos/namespaces/8c5m0z-testns/pods/saturation-deployment-0-c47675f5-fvmzd" (started: 2021-03-17 05:39:32.132409314 +00
+00 UTC m=+27589.320915454) (total time: 4.755548182s):
+Trace[1904157274]: [4.755450275s] [4.755429542s] About to write a response
+E0317 05:46:33.768153       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+```
