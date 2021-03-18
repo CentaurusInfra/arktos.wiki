@@ -84,7 +84,7 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (3/15):
+## Current Work in Progress (3/18):
 1. Support multiple RPs in kube-up/kubemark (Yunwen)
     1. Merge kube-up/kubemark code from master to POC (3/15) [PR 1024](https://github.com/CentaurusInfra/arktos/pull/1024)
     1. Move DaemonSet/TTL controller etc. to RP KCM
@@ -92,7 +92,6 @@
 1. Perf test changes needs for multiple RPs (Sonya, Hongwei)
 1. System partition pod - how to handle when HA proxy is removed - design
 1. 1TP/1RP limit test (Sonya, YingH)
-    1. ETCD object counts issue in 3/10 run [PR 1027](https://github.com/CentaurusInfra/arktos/pull/1027) [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
     1. 10K density test halt issue in 3/10, 3/16, 3/17 run
     1. 10K density test
 1. Perf test for SSL mode
@@ -139,6 +138,7 @@
 1. Regression fix
     1. Failed to collect profiling of ETCD (3/11) [Issue 1008](https://github.com/CentaurusInfra/arktos/issues/1008) [PR 1009](https://github.com/CentaurusInfra/arktos/pull/1019)
     1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen/Verifying)
+    1. ETCD object counts issue in 3/10 run (3/16) [PR 1027](https://github.com/CentaurusInfra/arktos/pull/1027) [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
 
 ## Previous Tasks on hold
 1. Metrics platform migration (YingH)
