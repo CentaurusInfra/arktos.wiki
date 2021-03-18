@@ -93,10 +93,15 @@
 1. System partition pod - how to handle when HA proxy is removed - design
 1. 1TP/1RP limit test (Sonya, YingH)
     1. ETCD object counts issue in 3/10 run [PR 1027](https://github.com/CentaurusInfra/arktos/pull/1027) [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
-    1. 10K density test halt issue in 3/10 run
+    1. 10K density test halt issue in 3/10, 3/16, 3/17 run
     1. 10K density test
 1. Perf test for SSL mode
     1. 1TP/1RP 10K nodes (Sonya)
+1. QPS tuning (YingH, Sonya)
+    1. Increase GC controller QPS
+        1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)
+    1. Increase replicaset controller QPS
+        1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
