@@ -13,6 +13,7 @@
     - For design purpose only, not for implementation - consider as trying to avoid hardcode in a lot of places
     - Quality bar only
     - Dynamically discover new tenant partitions based on CRD objects in its resource manager
+1. System partition pod handling - TBD
 
 # Non Goals
 1. API gateway
@@ -90,7 +91,9 @@
     1. Move DaemonSet/TTL controller etc. to RP KCM
     1. Multiple RPs works in kube-up/kubemark
 1. Perf test changes needs for multiple RPs (Sonya, Hongwei)
-1. System partition pod - how to handle when HA proxy is removed - design
+1. System partition pod - how to handle when HA proxy is removed
+    1. Density test should be OK
+    1. Avoid in load test: disable certain tests
 1. 1TP/1RP limit test (Sonya, YingH)
     1. 10K density test halt issue in 3/10, 3/16, 3/17 run
     1. 10K density test
