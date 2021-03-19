@@ -323,3 +323,96 @@ I0317 05:39:36.888004       1 trace.go:81] Trace[1904157274]: "Get /api/v1/tenan
 Trace[1904157274]: [4.755450275s] [4.755429542s] About to write a response
 E0317 05:46:33.768153       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
 ```
+
+## 03/17/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP enabled core dump in dev machine that run perf-test
+- Build and commit information:
+```
+5f2a693 Fix issue 1023 (#1027)
+5e76764 fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439 ETCD3.4.3
+088f56c Promote CRD to v1 (#1004)
+32849a6 Promote admissionreview to v1 (#998)
+103eaa9 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5 fix kubelet permission issue in kube-up (#996)
+08b0449 Promote admission webhook API to v1 (#981)
+15e3e1e add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6 fix issue 655 (#992)
+d111628 Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+Perf-test for 10K nodes has be brought to a halt around 11 hrs.
+
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/etcd343-0317-1x10k.
+
+- Analysis:
+> perf-test/clusterloader2 crashed and process was gone. 
+> failed to collect core dump information.
+
+## 03/18/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP 
+- Difference with 03/17
+> Restart dev machine which is the one that start perf-test
+
+> Double GC controller QPS to 40
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/perf-20210318
+```
+711ab3a Double GC controller QPS
+5f2a693 Fix issue 1023 (#1027)
+5e76764 fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439 ETCD3.4.3
+088f56c Promote CRD to v1 (#1004)
+32849a6 Promote admissionreview to v1 (#998)
+103eaa9 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5 fix kubelet permission issue in kube-up (#996)
+08b0449 Promote admission webhook API to v1 (#981)
+15e3e1e add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6 fix issue 655 (#992)
+d111628 Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+> Run finished with success.
+
+> Density test total time reduced from 14 hrs to 9.6 hrs
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1791.623735,
+        "Perc90": 2546.899424,
+        "Perc99": 3035.370173
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1811.938542,
+        "Perc90": 2513.338699,
+        "Perc99": 2925.931699
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.2,
+  "perc90": 20.6,
+  "perc99": 21.8,
+  "max": 34.8
+}
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/cloudshare/logs/perf-test/gce-10000/arktos/etcd343-0318-1x10k.
+
