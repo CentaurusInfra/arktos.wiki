@@ -85,24 +85,24 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (3/18):
+## Current Work in Progress (3/22):
 1. Support multiple RPs in kube-up/kubemark (Yunwen)
     1. Merge kube-up/kubemark code from master to POC (3/15) [PR 1024](https://github.com/CentaurusInfra/arktos/pull/1024)
     1. Move DaemonSet/TTL controller etc. to RP KCM
     1. Multiple RPs works in kube-up/kubemark
-1. Perf test changes needs for multiple RPs (Sonya, Hongwei)
-1. System partition pod - how to handle when HA proxy is removed
+1. Perf test changes needs for multiple RPs (Sonya, Hongwei - 3/18)
+1. System partition pod - how to handle when HA proxy is removed (TBD)
     1. Density test should be OK
     1. Avoid in load test: disable certain tests
 1. 1TP/1RP limit test (Sonya, YingH)
     1. 10K density test halt issue in 3/10, 3/16, 3/17 run
-    1. 10K density test
+    1. 10K density test insecure mode (3/18)
 1. Perf test for SSL mode
     1. 1TP/1RP 10K nodes (Sonya)
 1. QPS tuning (YingH, Sonya)
-    1. Increase GC controller QPS
+    1. Increase GC controller QPS (3/18)
         1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)
-    1. Increase replicaset controller QPS
+    1. Increase replicaset controller QPS (3/18)
         1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)
 
 ## Completed Tasks
@@ -126,6 +126,8 @@
 1. Enable SSL in performance test 
     1. Code change (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
     1. 1TP/1RP 500 nodes perf test (3/12)
+1. Perf test code changes
+    1. Perf test changes needs for multiple RPs (3/18)
 1. Performance test (WIP)
     1. Test single RP limit
         1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
