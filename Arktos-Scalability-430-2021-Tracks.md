@@ -87,23 +87,20 @@
 
 ## Current Work in Progress (3/22):
 1. Support multiple RPs in kube-up/kubemark (Yunwen)
-    1. Merge kube-up/kubemark code from master to POC (3/15) [PR 1024](https://github.com/CentaurusInfra/arktos/pull/1024)
-    1. Move DaemonSet/TTL controller etc. to RP KCM
-    1. Multiple RPs works in kube-up/kubemark
-1. Perf test changes needs for multiple RPs (Sonya, Hongwei - 3/18)
+    1. Density test in small cluster: 1TP/1RP (3/22), 2TP/2RP, scale up
 1. System partition pod - how to handle when HA proxy is removed (TBD)
     1. Density test should be OK
-    1. Avoid in load test: disable certain tests
+    1. Avoid in load test: disable certain tests (YingH, Sonya)
 1. 1TP/1RP limit test (Sonya, YingH)
-    1. 10K density test halt issue in 3/10, 3/16, 3/17 run
-    1. 10K density test insecure mode (3/18)
+    1. 15K density test in SSL mode
 1. Perf test for SSL mode
     1. 1TP/1RP 10K nodes (Sonya)
 1. QPS tuning (YingH, Sonya)
-    1. Increase GC controller QPS (3/18)
+    1. Increase replicaset controller QPS
         1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)
-    1. Increase replicaset controller QPS (3/18)
-        1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)
+1. Issue tracker
+    1. Local 2TP/2RP load test, scheduler in 1st TP reported bound successful but only pods in one RP started to run (YingH)
+    1. Check node authorizer in secure mode (YingH, Yunwen)
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
@@ -121,17 +118,24 @@
     1. Disable/Enable controllers in TP/RP
         1. Move TTL/DaemonSet controller from TP KCM to RP KCM (3/10) [PR 1015](https://github.com/CentaurusInfra/arktos/pull/1015)
         1. Enable service account/token controller in RP KCM local (3/15) [PR 1028](https://github.com/CentaurusInfra/arktos/pull/1028)
-1. Support multiple RPs in kube-up (WIP)
+1. Support multiple RPs in kube-up (Done)
     1. Script changes to bring up and cleanup multiple RPs (2/23)
+    1. Merge kube-up/kubemark code from master to POC (3/15) [PR 1024](https://github.com/CentaurusInfra/arktos/pull/1024)
+    1. Move DaemonSet/TTL controller etc. to RP KCM (3/16) [PR 1031](https://github.com/CentaurusInfra/arktos/pull/1031)
+    1. Multiple RPs works in kube-up/kubemark (3/22)
 1. Enable SSL in performance test 
     1. Code change (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
     1. 1TP/1RP 500 nodes perf test (3/12)
-1. Perf test code changes
+1. Perf test code changes (Done)
     1. Perf test changes needs for multiple RPs (3/18)
 1. Performance test (WIP)
     1. Test single RP limit
         1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
     1. Get more resource in GCP (80K US central 3/8)
+    1. 10K density test insecure mode - benchmark (3/18)
+1. QPS tuning
+     1. Increase GC controller QPS (3/18)
+        1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)  10K density test 14 hours reduced to 9.6 hours
 1. Complete golang 1.13.9 migration (Done - 3/12)
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
