@@ -416,3 +416,48 @@ SchedulingThroughput:
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/cloudshare/logs/perf-test/gce-10000/arktos/etcd343-0318-1x10k.
 
+## 03/19/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP-1RP
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/perf-20210319
+```
+f7f25fd2a5c (HEAD -> perf-20210319, arktos-perf/perf-20210319) Double GC/RS controller QPS. Guarded with feature gate.
+4e217dd3927 ETCD3.4.3
+488f134e6c5 Fix reference links in ControllerFramework.md (#1022)
+c1a380272c6 Fix GC controller delete pod issue for multi-tenancy (#1026)
+f41ff29723f Fix issue 1023 (#1027)
+e57db758341 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
+945730d90a0 Enable ssl transmission among Arktos components and enhance kubemark cluster setup flow (#1001)
+81f8f5054ef Enable profiling (#1019)
+...
+```
+- Test Result-density
+ 
+Perf-test has this error:
+```
+E0319 19:08:33.705502    9433 wait_for_pods.go:85] WaitForControlledPodsRunning: namespace(q7uqni-testns), labelSelector(name=saturation-deployment-0): 1 pods disappeared: saturation-deployment-0-c47675f5-68825
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/master-031921-1x500.
+
+- Analysis:
+> 500 node run with reverted PR 1026 has the following log:
+``` 
+I0319 20:43:08.030928       1 gc_controller.go:162] Found orphaned Pod 43oa7b-testns/saturation-deployment-0-c47675f5-cs2l5 assigned to the Node hollow-node-8zcvp. Deleting.
+I0319 20:43:08.032674       1 gc_controller.go:162] Found orphaned Pod 43oa7b-testns/saturation-deployment-0-c47675f5-ht9x4 assigned to the Node hollow-node-7rhx2. Deleting.
+I0319 20:43:08.034746       1 gc_controller.go:162] Found orphaned Pod 43oa7b-testns/saturation-deployment-0-c47675f5-n5v5b assigned to the Node hollow-node-bm5xs. Deleting.
+I0319 20:43:08.036744       1 gc_controller.go:162] Found orphaned Pod 43oa7b-testns/saturation-deployment-0-c47675f5-7ggdx assigned to the Node hollow-node-s5fd6. Deleting.
+``` 
+> Perf test started to delete pods on 20:51:16
+```
+I0319 20:51:16.527947    7129 simple_test_executor.go:135] Step "Deleting latency pods" started
+I0319 20:52:56.629785    7129 simple_test_executor.go:162] Step "Deleting latency pods" ended
+I0319 20:52:56.629825    7129 simple_test_executor.go:135] Step "Waiting for latency pods to be deleted" started
+I0319 20:53:11.086608    7129 simple_test_executor.go:162] Step "Waiting for latency pods to be deleted" ended
+I0319 20:53:11.086618    7129 simple_test_executor.go:135] Step "Collecting pod startup latency" started
+I0319 20:53:11.693341    7129 simple_test_executor.go:162] Step "Collecting pod startup latency" ended
+I0319 20:53:11.693352    7129 simple_test_executor.go:135] Step "Deleting saturation pods" started
+I0319 20:53:12.704414    7129 simple_test_executor.go:162] Step "Deleting saturation pods" ended
+I0319 20:53:12.704452    7129 simple_test_executor.go:135] Step "Waiting for saturation pods to be deleted" started
+I0319 21:05:53.258737    7129 simple_test_executor.go:162] Step "Waiting for saturation pods to be deleted" ended
+``` 
+> There is a hidden bug revealed by RP 1026
+
+> Without the RP support in kube-controller-manager, the kube-controller-manager should use the kubeconfig file point to the proxy so the proxy to handle getting nodes, pods etc.  It looks like the SSL change switch the kubeconfig to the local API server prematurely while the new parameter for the RP kubeconfig files are not there yet to the kube-controller-manager.
