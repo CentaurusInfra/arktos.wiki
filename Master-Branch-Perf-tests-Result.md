@@ -566,3 +566,111 @@ SchedulingThroughput:
 - Test Result-load
 
 > Load test finished with success
+
+
+## 03/23/2021 [Scale-up][POC430] 500 Nodes
+- Build and commit information: https://github.com/CentaurusInfra/arktos/commit/a42c1ec790d52b5e819bd46e417553c6ccd436ad
+```
+a42c1ec790d (HEAD, upstream/scale-out-poc-2021-0430) multiple RP support -2: reset controller for multiple RPs (#1041)
+c2de593f126 support multiple RP - 1: kubemark structure update to support multiple RPs (#1035)
+ae1f1c5e8a1 perftest: clusterloader has option not to access RPs (#1032)
+a0a3e773753 Double GC/RS controller QPS. Guarded with feature gate. (#1034)
+c427766c5d4 Add some log to perf-test tool. (#1033)
+4a5b88adf15 fix kube controller command line args in 430 branch (#1031)
+5cd61abdcea Merge pull request #1030 from yb01/yb01-430-bugfix
+6f0ac6146be Fix issue 1023 (#1027)
+6080ffcd57f Merge pull request #1029 from Sindica/scale-out-poc-2021-0430
+72fcb917e1e fix kubelet permission issue in kube-up (#996)
+a3946a29d05 Fix kube-proxy stop running issue in local scale up cluster
+bf38a08a0f1 Enable serviceaccount & serviceaccount-token controller in RP local cluster (#1028)
+9baa5ea55e9 Pick up PR 1001 from master branch (#1024)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/up-poc430-032321-500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1786.548118,
+        "Perc90": 2485.297847,
+        "Perc99": 2897.980331
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1816.725577,
+        "Perc90": 2512.774746,
+        "Perc99": 2924.103983
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 23.2
+}
+```
+
+- Test Result-load
+
+> Load test finished with success
+
+## 03/23/2021 [Scale-out][POC430] 2TP*2RP*500 Nodes
+- Build and commit information: https://github.com/CentaurusInfra/arktos/commit/a42c1ec790d52b5e819bd46e417553c6ccd436ad
+```
+a42c1ec multiple RP support -2: reset controller for multiple RPs (#1041)
+c2de593 support multiple RP - 1: kubemark structure update to support multiple RPs (#1035)
+ae1f1c5 perftest: clusterloader has option not to access RPs (#1032)
+a0a3e77 Double GC/RS controller QPS. Guarded with feature gate. (#1034)
+c427766 Add some log to perf-test tool. (#1033)
+4a5b88a fix kube controller command line args in 430 branch (#1031)
+5cd61ab Merge pull request #1030 from yb01/yb01-430-bugfix
+6f0ac61 Fix issue 1023 (#1027)
+6080ffc Merge pull request #1029 from Sindica/scale-out-poc-2021-0430
+72fcb91 fix kubelet permission issue in kube-up (#996)
+a3946a2 Fix kube-proxy stop running issue in local scale up cluster
+bf38a08 Enable serviceaccount & serviceaccount-token controller in RP local cluster (#1028)
+9baa5ea Pick up PR 1001 from master branch (#1024)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/poc430-032321-2tp2rpx500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+
+```
+SaturationPodStartupLatency
+```
+
+```
+SchedulingThroughput:
+```
+
+```
+
+- Test Result-load
+
+> Load test finished with success
