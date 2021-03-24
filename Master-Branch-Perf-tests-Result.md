@@ -461,3 +461,108 @@ I0319 21:05:53.258737    7129 simple_test_executor.go:162] Step "Waiting for sat
 > There is a hidden bug revealed by RP 1026
 
 > Without the RP support in kube-controller-manager, the kube-controller-manager should use the kubeconfig file point to the proxy so the proxy to handle getting nodes, pods etc.  It looks like the SSL change switch the kubeconfig to the local API server prematurely while the new parameter for the RP kubeconfig files are not there yet to the kube-controller-manager.
+
+## 03/23/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP-1RP with fix issue 1038
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210322
+```
+941f41a fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+992ec18 ETCD3.4.3
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+488f134 Fix reference links in ControllerFramework.md (#1022)
+c1a3802 Fix GC controller delete pod issue for multi-tenancy (#1026)
+f41ff29 Fix issue 1023 (#1027)
+e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
+945730d Enable ssl transmission among Arktos components and enhance kubemark cluster setup flow (#1001)
+81f8f50 Enable profiling (#1019)
+088f56c Promote CRD to v1 (#1004)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/fix1038-032321-1x500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+```
+PodStartupLatency:
+```
+
+```
+SaturationPodStartupLatency
+```
+
+```
+SchedulingThroughput:
+```
+
+- Test Result-load
+
+> Load test finished with error:
+
+```
+E0323 21:52:29.609338    8850 clusterloader.go:217]   Errors: [measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: arktos/cus8ix-testns/daemonset-0, arktos/ltre25-testns/daemonset-0, arktos/ixv0k4-testns/daemonset-0, arktos/przy4q-testns/daemonset-0, arktos/64f059-testns/daemonset-0
+measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: arktos/ltre25-testns/daemonset-0, arktos/ixv0k4-testns/daemonset-0, arktos/przy4q-testns/daemonset-0, arktos/64f059-testns/daemonset-0, arktos/cus8ix-testns/daemonset-0]
+```
+
+## 03/23/2021 [Scale-up][ETCD3.4.3] 500 Nodes with fix issue 1038
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210322
+```
+941f41a fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+992ec18 ETCD3.4.3
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+488f134 Fix reference links in ControllerFramework.md (#1022)
+c1a3802 Fix GC controller delete pod issue for multi-tenancy (#1026)
+f41ff29 Fix issue 1023 (#1027)
+e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
+945730d Enable ssl transmission among Arktos components and enhance kubemark cluster setup flow (#1001)
+81f8f50 Enable profiling (#1019)
+088f56c Promote CRD to v1 (#1004)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/up-fix1038-032321-500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1786.837805,
+        "Perc90": 2545.773127,
+        "Perc99": 2935.212069
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1810.171084,
+        "Perc90": 2519.816754,
+        "Perc99": 2931.110916
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 23.6
+}
+```
+
+- Test Result-load
+
+> Load test finished with success
