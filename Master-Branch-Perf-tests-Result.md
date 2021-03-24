@@ -483,16 +483,42 @@ e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
  
 > Density test finished with success:
 
-```
 PodStartupLatency:
 ```
-
+{
+      "data": {
+        "Perc50": 1771.994261,
+        "Perc90": 2473.796158,
+        "Perc99": 2901.152003
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
 ```
-SaturationPodStartupLatency
+SaturationPodStartupLatency:
 ```
-
+ {
+      "data": {
+        "Perc50": 1820.41396,
+        "Perc90": 2519.235801,
+        "Perc99": 2926.369712
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    }
 ```
 SchedulingThroughput:
+```
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 23.4
+}
 ```
 
 - Test Result-load
