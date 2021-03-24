@@ -690,21 +690,18 @@ bf38a08 Enable serviceaccount & serviceaccount-token controller in RP local clus
 
 - Test Result-density
  
-> Density test finished with success:
-
-PodStartupLatency:
-```
-
-```
-SaturationPodStartupLatency
-```
-
-```
-SchedulingThroughput:
-```
-
-```
+> Density test finished with success for both tp1 and tp2
 
 - Test Result-load
 
-> Load test finished with success
+> Load test finished with fail errors for tp1
+```
+E0324 04:13:22.127487   12230 clusterloader.go:223]   Errors: [measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: arktos/zerp7a-testns/daemonset-0, arktos/4hoa2x-testns/daemonset-0, arktos/6xmnez-testns/daemonset-0, arktos/99xkc1-testns/daemonset-0, arktos/w5l1i5-testns/daemonset-0
+measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: arktos/zerp7a-testns/daemonset-0, arktos/4hoa2x-testns/daemonset-0, arktos/6xmnez-testns/daemonset-0, arktos/99xkc1-testns/daemonset-0, arktos/w5l1i5-testns/daemonset-0]
+```
+> Load test finished with fail errors for tp2
+```
+E0324 04:09:53.356255   12224 clusterloader.go:221]   Status: Fail
+E0324 04:09:53.356262   12224 clusterloader.go:223]   Errors: [measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/curern-testns/daemonset-0, zeta/mmkjcp-testns/daemonset-0, zeta/v7kf0y-testns/daemonset-0, zeta/lyzz41-testns/daemonset-0, zeta/9mlbl5-testns/daemonset-0
+measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/curern-testns/daemonset-0, zeta/mmkjcp-testns/daemonset-0, zeta/v7kf0y-testns/daemonset-0, zeta/lyzz41-testns/daemonset-0, zeta/9mlbl5-testns/daemonset-0]
+```
