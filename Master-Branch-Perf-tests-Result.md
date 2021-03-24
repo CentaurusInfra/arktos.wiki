@@ -660,6 +660,14 @@ SchedulingThroughput:
 
 > Load test finished with success
 
+- Unexpected error in perf-test log
+
+> there are bunch of errors:
+```
+E0324 01:49:32.616332   25393 wait_for_pods.go:85] WaitForControlledPodsRunning: namespace(te45uo-testns), labelSelector(name=daemonset-0): 10 pods disappeared: daemonset-0-7gm5k, daemonset-0-gtqkt, daemonset-0-ws66c, daemonset-0-7dxzn, daemonset-0-qmpfw, daemonset-0-dh2g9, daemonset-0-ddjnq, daemonset-0-2qxlj, daemonset-0-l5x9b, daemonset-0-gqtwr
+E0324 01:49:32.616376   25393 wait_for_pods.go:89] WaitForControlledPodsRunning: namespace(te45uo-testns), labelSelector(name=daemonset-0): 10 pods appeared: daemonset-0-rjsxv, daemonset-0-llldl, daemonset-0-8dlb6, daemonset-0-qcsql, daemonset-0-v82pj, daemonset-0-gw87j, daemonset-0-bv7sw, daemonset-0-75kqt, daemonset-0-snsms, daemonset-0-2k272
+```
+
 ## 03/23/2021 [Scale-out][POC430] 2TP*2RP*500 Nodes
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/a42c1ec790d52b5e819bd46e417553c6ccd436ad
 ```
