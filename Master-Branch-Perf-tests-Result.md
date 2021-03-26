@@ -530,6 +530,14 @@ E0323 21:52:29.609338    8850 clusterloader.go:217]   Errors: [measurement call 
 measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: arktos/ltre25-testns/daemonset-0, arktos/ixv0k4-testns/daemonset-0, arktos/przy4q-testns/daemonset-0, arktos/64f059-testns/daemonset-0, arktos/cus8ix-testns/daemonset-0]
 ```
 
+
+- Analysis
+
+> High frequency log information in kube-apiserver.log on tp-1-master after cluster start up:
+```
+I0323 20:05:19.964341       1 log.go:172] http: TLS handshake error from 34.68.255.192:58092: write tcp 10.40.0.10:443->34.68.255.192:58092: write: connection reset by peer
+```
+
 ## 03/23/2021 [Scale-up][ETCD3.4.3] 500 Nodes with fix issue 1038
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210322
 ```
@@ -592,7 +600,6 @@ SchedulingThroughput:
 - Test Result-load
 
 > Load test finished with success
-
 
 ## 03/23/2021 [Scale-up][POC430] 500 Nodes
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/a42c1ec790d52b5e819bd46e417553c6ccd436ad
@@ -705,3 +712,74 @@ E0324 04:09:53.356255   12224 clusterloader.go:221]   Status: Fail
 E0324 04:09:53.356262   12224 clusterloader.go:223]   Errors: [measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/curern-testns/daemonset-0, zeta/mmkjcp-testns/daemonset-0, zeta/v7kf0y-testns/daemonset-0, zeta/lyzz41-testns/daemonset-0, zeta/9mlbl5-testns/daemonset-0
 measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/curern-testns/daemonset-0, zeta/mmkjcp-testns/daemonset-0, zeta/v7kf0y-testns/daemonset-0, zeta/lyzz41-testns/daemonset-0, zeta/9mlbl5-testns/daemonset-0]
 ```
+
+## 03/26/2021 [Scale-out][ETCD3.4.3] 1TP*1RP*500 Nodes with fix issue 1038
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210326
+```
+fba04a5 fix issue 1046
+1abbadc fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+3609f10 bug fix 1048: api server tsl handshake error with proxy server (#1051)
+9a5095c fix issue: 1039 - add readwrite access to apps group for system:kube-controller-manager
+6ce909e ETCD3.4.3
+5a7619d Disable daemonset from perf-test: load testing (#1050)
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/fix1038-032621-1x1x500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+
+```
+SaturationPodStartupLatency
+```
+
+```
+SchedulingThroughput:
+```
+
+```
+
+- Test Result-load
+
+> Load test finished with success
+
+
+## 03/26/2021 [Scale-out][ETCD3.4.3] 2TP*1RP*500 Nodes with fix issue 1038
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210326
+```
+fba04a5 fix issue 1046
+1abbadc fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+3609f10 bug fix 1048: api server tsl handshake error with proxy server (#1051)
+9a5095c fix issue: 1039 - add readwrite access to apps group for system:kube-controller-manager
+6ce909e ETCD3.4.3
+5a7619d Disable daemonset from perf-test: load testing (#1050)
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/perf032621-2x1x500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+
+```
+SaturationPodStartupLatency
+```
+
+```
+SchedulingThroughput:
+```
+
+```
+
+- Test Result-load
+
+> Load test finished with success
