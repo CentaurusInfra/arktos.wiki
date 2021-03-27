@@ -733,21 +733,52 @@ fba04a5 fix issue 1046
 
 PodStartupLatency:
 ```
-
+{
+      "data": {
+        "Perc50": 1744.775706,
+        "Perc90": 2387.502581,
+        "Perc99": 2922.969794
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    }
 ```
 SaturationPodStartupLatency
 ```
-
+{
+      "data": {
+        "Perc50": 1793.158964,
+        "Perc90": 2491.139126,
+        "Perc99": 2894.66394
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 24
+}
 ```
 
 - Test Result-load
 
 > Load test finished with success
 
+- Analysis:
+> there are bunch of error logs from tp1-master: kube-controller-manager
+```
+I0327 00:00:25.051190       1 ttl_controller.go:268] Failed to change ttl annotation for node hollow-node-hnbrp: Unauthorized
+E0327 00:00:25.051229       1 ttl_controller.go:218] Unauthorized
+```
 
 ## 03/26/2021 [Scale-out][ETCD3.4.3] 2TP*1RP*500 Nodes with fix issue 1038
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210326
@@ -765,21 +796,51 @@ fba04a5 fix issue 1046
 
 - Test Result-density
  
-> Density test finished with success:
+> TP1 Density test finished with success
 
-PodStartupLatency:
-```
-
-```
-SaturationPodStartupLatency
-```
+> TP2 Density test failed with error
 
 ```
-SchedulingThroughput:
+I0327 00:25:07.412011   25755 simple_test_executor.go:162] Step "Starting latency pod measurements" ended
+I0327 00:25:07.412061   25755 simple_test_executor.go:135] Step "Creating latency pods" started
+I0327 00:26:47.521423   25755 simple_test_executor.go:162] Step "Creating latency pods" ended
+W0327 00:26:47.521495   25755 simple_test_executor.go:165] Got errors during step execution: [namespace 3i293t-testns object latency-deployment-0 creation error: tenants "zeta" not found
+namespace 3i293t-testns object latency-deployment-1 creation error: tenants "zeta" not found
+namespace 3i293t-testns object latency-deployment-2 creation error: tenants "zeta" not found
+...
 ```
+- Analysis
 
+> TP2 kube-apiserver.log error
 ```
-
-- Test Result-load
-
-> Load test finished with success
+E0327 01:18:36.020636       1 authentication.go:66] Unable to authenticate the request due to an error: invalid bearer token
+I0327 01:18:36.020905       1 wrap.go:47] POST /api/v1/tenants/zeta/namespaces: (377.834µs) 401 [kube-controller-manager/v0.7.0 (linux/amd64) kubernetes/$Format/system:serviceaccount:kube-system:te
+nant-controller 35.236.29.200:32470]
+E0327 01:18:36.022568       1 authentication.go:66] Unable to authenticate the request due to an error: invalid bearer token
+I0327 01:18:36.022746       1 wrap.go:47] POST /api/v1/tenants/zeta/namespaces: (281.214µs) 401 [kube-controller-manager/v0.7.0 (linux/amd64) kubernetes/$Format/system:serviceaccount:kube-system:te
+nant-controller 35.236.29.200:32470]
+```
+> TP2 kube-controller-manger.log error
+```
+I0327 01:32:35.634724       1 serviceaccounts_controller.go:189] Finished syncing namespace "zeta/44ygqv-testns" (54.204255ms)
+E0327 01:32:35.634753       1 serviceaccounts_controller.go:181] zeta/44ygqv-testns failed with : tenants "zeta" not found
+I0327 01:32:35.688318       1 serviceaccounts_controller.go:189] Finished syncing namespace "zeta/i801lo-testns" (53.534374ms)
+E0327 01:32:35.688355       1 serviceaccounts_controller.go:181] zeta/i801lo-testns failed with : tenants "zeta" not found
+```
+> Apply deployment.yaml failed
+```
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy get tenant
+NAME     STORAGEID   STATUS   AGE
+arktos   0           Active   19m
+system   0           Active   41m
+zeta     0           Active   19m
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy create ns ns-debugdp --tenant zeta
+namespace/ns-debugdp created
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy get ns --tenant zeta
+NAME         STATUS   AGE   TENANT
+ns-debugdp   Active   23s   zeta
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy apply -f ~/deployment.yaml --tenant zeta
+Error from server (NotFound): error when creating "/home/sonyali/deployment.yaml": tenants "zeta" not found
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy apply -f ~/deployment.yaml
+Error from server (NotFound): error when creating "/home/sonyali/deployment.yaml": tenants "zeta" not found
+```
