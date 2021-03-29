@@ -87,27 +87,29 @@
 
 ## Current Work in Progress (3/26):
 1. Support multiple RPs
-    1. Density test and bug fixing in 500 nodes: 1TP/1RP, 2TP/2RP, scale up
-    1. Disable DaemonSet test in load (Sonya - 3/25) [PR 1050](https://github.com/CentaurusInfra/arktos/pull/1050)
+    1. Density test in 500 nodes (General guidelines): 2TP/2RP, scale up
+    1. 2TP/2RP 2x5K density test (Sonya)
+    1. Scale up 500 density test (Sonya)
 1. Perf test for SSL mode
     1. 1TP/1RP 500 nodes (Sonya)
+    1. 2TP/1RP 500 nodes (Sonya, Yunwen)
     1. 1TP/1RP 10K nodes (Sonya)
 1. 1TP/1RP limit test (Sonya, YingH)
     1. 15K density test in SSL mode
 1. QPS tuning (YingH, Sonya)
-    1. Increase replicaset controller QPS
-        1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)
+    1. Increase replicaset controller QPS - test
 1. Issue tracker
     1. Check node authorizer in secure mode (Yunwen, YingH)
-    1. Local 2TP/2RP load test, scheduler in 1st TP reported bound successful but only pods in one RP started to run. [Issue 1052](https://github.com/CentaurusInfra/arktos/issues/1052)
-    1. haproxy ssl check causes api server "TSL handshake error" [Issue 1048](https://github.com/CentaurusInfra/arktos/issues/1048)
-    1. Kubelet failed to upload events due to authorization error [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
-    1. Controllers on TP should union the nodes from RP cluster and local cluster - fixed in POC [PR 1044](https://github.com/CentaurusInfra/arktos/pull/1044) [Issue 1042](https://github.com/CentaurusInfra/arktos/issues/1042)
-    1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
-    1. KCM on TP cluster didn't get nodes in RP cluster(s) [PR 1040](https://github.com/CentaurusInfra/arktos/pull/1040) [Issue 1038](https://github.com/CentaurusInfra/arktos/issues/1038)
-    1. Static pods being recycled on TP cluster (fixed in POC) [PR 1044] [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006)
+    1. haproxy ssl check causes api server "TSL handshake error" - Yunwen [Issue 1048](https://github.com/CentaurusInfra/arktos/issues/1048)
+    1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
+    1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token - Yunwen [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
+    1. KCM on TP cluster didn't get nodes in RP cluster(s) - Yunwen [PR 1040](https://github.com/CentaurusInfra/arktos/pull/1040) [Issue 1038](https://github.com/CentaurusInfra/arktos/issues/1038)
+    1. Failed to change ttl annotation for hollow-node [Issue 1054](https://github.com/CentaurusInfra/arktos/issues/1054)
+    1. TP2: Unable to authenticate the request due to an error: invalid bearer token - Yunwen [Issue 1055](https://github.com/CentaurusInfra/arktos/issues/1055)
+    1. RP server failed to collect pprof files - Sonya [Issue 1057](https://github.com/CentaurusInfra/arktos/issues/1057)
+    1. Change scheduler PVC binder code to support multiple RPs - Hongwei [Issue 1059](https://github.com/CentaurusInfra/arktos/issues/1059)
 1. Kubeup/Kubemark improvement
-    1. Reduce 2TP/2RP cluster start up time (Hongwei, Sonya)
+    1. Reduce 2TP/2RP cluster start up time (Sonya, Hongwei)
 
 ## Completed Tasks
 1. Multiple resource partition design - decided to continue multiple client connection changes in all components for multiple RP for now. Will re-design if encountered issue in current approach. (2/17)
@@ -135,14 +137,19 @@
     1. 1TP/1RP 500 nodes perf test (3/12)
 1. Perf test code changes (Done)
     1. Perf test changes needs for multiple RPs (3/18)
+    1. Disable DaemonSet test in load (3/25) [PR 1050](https://github.com/CentaurusInfra/arktos/pull/1050)
 1. Performance test (WIP)
     1. Test single RP limit
         1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
     1. Get more resource in GCP (80K US central 3/8)
     1. 10K density test insecure mode - benchmark (3/18)
+    1. Multiple TPs/RPs density test
+        1. 2TP/2RP 2x500 passed (3/27)
 1. QPS tuning
      1. Increase GC controller QPS (3/18)
         1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)  10K density test 14 hours reduced to 9.6 hours
+    1. Increase replicaset controller QPS
+        1. 20->40 [PR 1034](https://github.com/CentaurusInfra/arktos/pull/1034)
 1. Complete golang 1.13.9 migration (Done - 3/12)
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
@@ -156,7 +163,7 @@
     1. Static pods being recycled on TP cluster [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006) (Yunwen/Verifying)
     1. ETCD object counts issue in 3/10 run (3/16) [PR 1027](https://github.com/CentaurusInfra/arktos/pull/1027) [Issue 1023](https://github.com/CentaurusInfra/arktos/issues/1023)
 
-## Previous Tasks on hold
+## Tasks on hold
 1. Metrics platform migration (YingH)
 1. Regression fix
     1. 500 nodes load run finished with error: DaemonSets timeout [Issue 1007](https://github.com/CentaurusInfra/arktos/issues/1008)
@@ -164,5 +171,13 @@
     1. Density test should be OK
 1. Issues
     1. GC controller queries its own master nodes' lease info and cause 404 error in haproxy [Issue 1047](https://github.com/CentaurusInfra/arktos/issues/1047) - appears to be in master only. Fixed in POC. Park issue till POC changes being port back to master.
+    1. [Scale out POC] pod scheduler reported bound successfully but not appear in local [Issue 1049](https://github.com/CentaurusInfra/arktos/issues/1049) - related to system tenant design. Post 430
+    1. [Scale out POC] secret not found in kubelet [Issue 1052](https://github.com/CentaurusInfra/arktos/issues/1052) - related to system tenant design. Post 430
+    1. Tenant zeta request was not redirected to TP2 master correctly [Issue 1056](https://github.com/CentaurusInfra/arktos/issues/1056) - current proxy limitation
+
+## Issue solved in POC - pending in master
+1. Static pods being recycled on TP cluster (fixed in POC) [PR 1044](https://github.com/CentaurusInfra/arktos/pull/1044) [Issue 1006](https://github.com/CentaurusInfra/arktos/issues/1006)
+1. Controllers on TP should union the nodes from RP cluster and local cluster - fixed in POC [PR 1044](https://github.com/CentaurusInfra/arktos/pull/1044) [Issue 1042](https://github.com/CentaurusInfra/arktos/issues/1042)
+
 
 
