@@ -866,7 +866,7 @@ e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
 088f56c Promote CRD to v1 (#1004)
 ...
 ```
-- Logs can be found under GCP project: workload-controller-manager on sonyadev4: .
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-5000/arktos/poc430-033021-2x2x5000.
 
 
 ## 03/30/2021 [Scale-up][POC430] 500 Nodes
@@ -890,4 +890,49 @@ e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
 088f56c Promote CRD to v1 (#1004)
 ...
 ```
-- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: .
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/up-poc430-033021-500.
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1796.734133,
+        "Perc90": 2557.721915,
+        "Perc99": 2955.612485
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1772.342906,
+        "Perc90": 2480.590887,
+        "Perc99": 2879.390078
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 23.6
+}
+```
+
+- Test Result-load
+
+> Load test finished with success
