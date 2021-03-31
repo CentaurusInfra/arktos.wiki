@@ -109,7 +109,7 @@
     1. Failed to change ttl annotation for hollow-node - Yunwen [Issue 1054](https://github.com/CentaurusInfra/arktos/issues/1054)
     1. TP2: Unable to authenticate the request due to an error: invalid bearer token - Yunwen [Issue 1055](https://github.com/CentaurusInfra/arktos/issues/1055)
     1. RP server failed to collect pprof files - Sonya [PR 1058](https://github.com/CentaurusInfra/arktos/pull/1058) [Issue 1057](https://github.com/CentaurusInfra/arktos/issues/1057)
-    1. Change scheduler PVC binder code to support multiple RPs - Hongwei [Issue 1059](https://github.com/CentaurusInfra/arktos/issues/1059)
+    1. Change scheduler PVC binder code to support multiple RPs - Hongwei [PR 1063](https://github.com/CentaurusInfra/arktos/pull/1063) [Issue 1059](https://github.com/CentaurusInfra/arktos/issues/1059)
 1. Kubeup/Kubemark improvement
     1. Reduce 2TP/2RP cluster start up time (Sonya, Hongwei)
 
