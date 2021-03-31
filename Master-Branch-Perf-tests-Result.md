@@ -868,6 +868,88 @@ e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-5000/arktos/poc430-033021-2x2x5000.
 
+- Test Result-density
+ 
+> TP1 Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1772.918184,
+        "Perc90": 2544.082337,
+        "Perc99": 2939.801529
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    }
+```
+SaturationPodStartupLatency
+```
+ {
+      "data": {
+        "Perc50": 1789.365938,
+        "Perc90": 2490.816866,
+        "Perc99": 2903.590543
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.2,
+  "perc90": 20.4,
+  "perc99": 21.6,
+  "max": 32.2
+}
+```
+ 
+> TP2 Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1815.670457,
+        "Perc90": 2566.168817,
+        "Perc99": 2964.943164
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    }
+```
+SaturationPodStartupLatency
+```
+ {
+      "data": {
+        "Perc50": 1803.227357,
+        "Perc90": 2500.013054,
+        "Perc99": 2910.145741
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.2,
+  "perc90": 20.4,
+  "perc99": 21.4,
+  "max": 25.2
+}
+```
+
 
 ## 03/30/2021 [Scale-up][POC430] 500 Nodes
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/b393fc6654c71572893d81a3d5dc1f1bb5029cd7
