@@ -1018,3 +1018,31 @@ SchedulingThroughput:
 - Test Result-load
 
 > Load test finished with success
+
+## 03/30/2021 [Scale-out][Arktos-perf] 2TP*1RP*500 Nodes
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210330
+```
+97f959a1188 (HEAD -> perf-20210330) retrieve proxy ip from kubeconfi in start-kubemark
+fba04a5dd07 (arktos-perf/perf-20210326, perf-20210326) fix issue 1046
+1abbadc93ad fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+3609f10906a bug fix 1048: api server tsl handshake error with proxy server (#1051)
+9a5095c2321 fix issue: 1039 - add readwrite access to apps group for system:kube-controller-manager
+6ce909e65a3 ETCD3.4.3
+5a7619d1dbc (upstream/master) Disable daemonset from perf-test: load testing (#1050)
+8e5c308a2a1 (arktos-perf/master) Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/perf033021-2x1x500.
+
+- Test Result-density
+ 
+> TP1 Density test finished with success; Perf data for PodStartupLatency, SaturationPodStartupLatency, SchedulingThroughput looks good
+ 
+> TP2 Density test finished with success; Perf data for PodStartupLatency, SaturationPodStartupLatency, SchedulingThroughput looks good
+
+- Test Result-load
+ 
+> TP1 load test finished with success; 
+ 
+> TP2 load test finished with success; 
+
