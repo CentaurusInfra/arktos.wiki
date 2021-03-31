@@ -85,28 +85,30 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (3/26):
+## Current Work in Progress (3/31):
 1. Support multiple RPs
-    1. Density test in 500 nodes (General guidelines): 2TP/2RP, scale up
-    1. 2TP/2RP 2x5K density test (Sonya)
-    1. Scale up 500 density test (Sonya)
+    1. Density test in 500 nodes (General guidelines): 2TP/2RP, scale up - 3/27
+    1. 2TP/2RP 2x5K density test (Sonya) - 3/30
+    1. Scale up 500 density test (Sonya) - 3/30
+    1. 2TP/2RP 2x10K density test (Sonya) - started on 3/31
+    1. 2TP/2RP 2x10K density test with double RS QPS (Sonya) - planed on 4/1
 1. Perf test for SSL mode
-    1. 1TP/1RP 500 nodes (Sonya)
-    1. 2TP/1RP 500 nodes (Sonya, Yunwen)
-    1. 1TP/1RP 10K nodes (Sonya)
+    1. 1TP/1RP 500 nodes (Sonya) - done
+    1. 2TP/1RP 500 nodes (Sonya, Yunwen) - 3/30
+    1. 1TP/1RP 10K nodes (Sonya) - parking due to 1.4
 1. 1TP/1RP limit test (Sonya, YingH)
     1. 15K density test in SSL mode
 1. QPS tuning (YingH, Sonya)
     1. Increase replicaset controller QPS - test
 1. Issue tracker
     1. Check node authorizer in secure mode (Yunwen, YingH)
-    1. haproxy ssl check causes api server "TSL handshake error" - Yunwen [Issue 1048](https://github.com/CentaurusInfra/arktos/issues/1048)
+    1. haproxy ssl check causes api server "TSL handshake error" - Yunwen master [PR 1060](https://github.com/CentaurusInfra/arktos/pull/1060) [Issue 1048](https://github.com/CentaurusInfra/arktos/issues/1048)
     1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
-    1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token - Yunwen [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
-    1. KCM on TP cluster didn't get nodes in RP cluster(s) - Yunwen [PR 1040](https://github.com/CentaurusInfra/arktos/pull/1040) [Issue 1038](https://github.com/CentaurusInfra/arktos/issues/1038)
-    1. Failed to change ttl annotation for hollow-node [Issue 1054](https://github.com/CentaurusInfra/arktos/issues/1054)
+    1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token - Yunwen master [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
+    1. KCM on TP cluster didn't get nodes in RP cluster(s) - Yunwen master [PR 1040](https://github.com/CentaurusInfra/arktos/pull/1040) [Issue 1038](https://github.com/CentaurusInfra/arktos/issues/1038)
+    1. Failed to change ttl annotation for hollow-node - Yunwen [Issue 1054](https://github.com/CentaurusInfra/arktos/issues/1054)
     1. TP2: Unable to authenticate the request due to an error: invalid bearer token - Yunwen [Issue 1055](https://github.com/CentaurusInfra/arktos/issues/1055)
-    1. RP server failed to collect pprof files - Sonya [Issue 1057](https://github.com/CentaurusInfra/arktos/issues/1057)
+    1. RP server failed to collect pprof files - Sonya [PR 1058](https://github.com/CentaurusInfra/arktos/pull/1058) [Issue 1057](https://github.com/CentaurusInfra/arktos/issues/1057)
     1. Change scheduler PVC binder code to support multiple RPs - Hongwei [Issue 1059](https://github.com/CentaurusInfra/arktos/issues/1059)
 1. Kubeup/Kubemark improvement
     1. Reduce 2TP/2RP cluster start up time (Sonya, Hongwei)
