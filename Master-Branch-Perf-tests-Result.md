@@ -350,7 +350,7 @@ Perf-test for 10K nodes has be brought to a halt around 11 hrs.
 > perf-test/clusterloader2 crashed and process was gone. 
 > failed to collect core dump information.
 
-## 03/18/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP 
+## 03/18/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP QPSDoubleGCController=true
 - Difference with 03/17
 > Restart dev machine which is the one that start perf-test
 
@@ -416,7 +416,7 @@ SchedulingThroughput:
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/cloudshare/logs/perf-test/gce-10000/arktos/etcd343-0318-1x10k.
 
-## 03/19/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP-1RP
+## 03/19/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP-1RP. QPSDoubleGCController=true
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/perf-20210319
 ```
 f7f25fd2a5c (HEAD -> perf-20210319, arktos-perf/perf-20210319) Double GC/RS controller QPS. Guarded with feature gate.
@@ -462,7 +462,7 @@ I0319 21:05:53.258737    7129 simple_test_executor.go:162] Step "Waiting for sat
 
 > Without the RP support in kube-controller-manager, the kube-controller-manager should use the kubeconfig file point to the proxy so the proxy to handle getting nodes, pods etc.  It looks like the SSL change switch the kubeconfig to the local API server prematurely while the new parameter for the RP kubeconfig files are not there yet to the kube-controller-manager.
 
-## 03/23/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP-1RP with fix issue 1038
+## 03/23/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP-1RP with fix issue 1038. QPSDoubleGCController=true
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210322
 ```
 941f41a fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
@@ -538,7 +538,7 @@ measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 
 I0323 20:05:19.964341       1 log.go:172] http: TLS handshake error from 34.68.255.192:58092: write tcp 10.40.0.10:443->34.68.255.192:58092: write: connection reset by peer
 ```
 
-## 03/23/2021 [Scale-up][ETCD3.4.3] 500 Nodes with fix issue 1038
+## 03/23/2021 [Scale-up][ETCD3.4.3] 500 Nodes with fix issue 1038. QPSDoubleGCController=true
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210322
 ```
 941f41a fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
@@ -601,7 +601,7 @@ SchedulingThroughput:
 
 > Load test finished with success
 
-## 03/23/2021 [Scale-up][POC430] 500 Nodes
+## 03/23/2021 [Scale-up][POC430] 500 Nodes. QPSDoubleGCController=true
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/a42c1ec790d52b5e819bd46e417553c6ccd436ad
 ```
 a42c1ec790d (HEAD, upstream/scale-out-poc-2021-0430) multiple RP support -2: reset controller for multiple RPs (#1041)
@@ -675,7 +675,7 @@ E0324 01:49:32.616332   25393 wait_for_pods.go:85] WaitForControlledPodsRunning:
 E0324 01:49:32.616376   25393 wait_for_pods.go:89] WaitForControlledPodsRunning: namespace(te45uo-testns), labelSelector(name=daemonset-0): 10 pods appeared: daemonset-0-rjsxv, daemonset-0-llldl, daemonset-0-8dlb6, daemonset-0-qcsql, daemonset-0-v82pj, daemonset-0-gw87j, daemonset-0-bv7sw, daemonset-0-75kqt, daemonset-0-snsms, daemonset-0-2k272
 ```
 
-## 03/23/2021 [Scale-out][POC430] 2TP*2RP*500 Nodes
+## 03/23/2021 [Scale-out][POC430] 2TP*2RP*500 Nodes. QPSDoubleGCController=true
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/a42c1ec790d52b5e819bd46e417553c6ccd436ad
 ```
 a42c1ec multiple RP support -2: reset controller for multiple RPs (#1041)
@@ -713,7 +713,7 @@ E0324 04:09:53.356262   12224 clusterloader.go:223]   Errors: [measurement call 
 measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/curern-testns/daemonset-0, zeta/mmkjcp-testns/daemonset-0, zeta/v7kf0y-testns/daemonset-0, zeta/lyzz41-testns/daemonset-0, zeta/9mlbl5-testns/daemonset-0]
 ```
 
-## 03/26/2021 [Scale-out][ETCD3.4.3] 1TP*1RP*500 Nodes with fix issue 1038
+## 03/26/2021 [Scale-out][ETCD3.4.3] 1TP*1RP*500 Nodes with fix issue 1038 QPSDoubleGCController=true
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210326
 ```
 fba04a5 fix issue 1046
@@ -780,7 +780,7 @@ I0327 00:00:25.051190       1 ttl_controller.go:268] Failed to change ttl annota
 E0327 00:00:25.051229       1 ttl_controller.go:218] Unauthorized
 ```
 
-## 03/26/2021 [Scale-out][ETCD3.4.3] 2TP*1RP*500 Nodes with fix issue 1038
+## 03/26/2021 [Scale-out][ETCD3.4.3] 2TP*1RP*500 Nodes with fix issue 1038. QPSDoubleGCController=true
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210326
 ```
 fba04a5 fix issue 1046
@@ -845,7 +845,7 @@ sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd
 Error from server (NotFound): error when creating "/home/sonyali/deployment.yaml": tenants "zeta" not found
 ```
 
-## 03/30/2021 [Scale-out][POC430] 2TP*2RP*5000 Nodes
+## 03/30/2021 [Scale-out][POC430] 2TP*2RP*5000 Nodes QPSDoubleGCController=true
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/b393fc6654c71572893d81a3d5dc1f1bb5029cd7
 ```
 b393fc6 ETCD3.4.3
@@ -951,7 +951,7 @@ SchedulingThroughput:
 ```
 
 
-## 03/30/2021 [Scale-up][POC430] 500 Nodes
+## 03/30/2021 [Scale-up][POC430] 500 Nodes QPSDoubleGCController=true
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/b393fc6654c71572893d81a3d5dc1f1bb5029cd7
 ```
 b393fc6 ETCD3.4.3
@@ -1019,7 +1019,7 @@ SchedulingThroughput:
 
 > Load test finished with success
 
-## 03/30/2021 [Scale-out][Arktos-perf] 2TP*1RP*500 Nodes
+## 03/30/2021 [Scale-out][Arktos-perf] 2TP*1RP*500 Nodes QPSDoubleGCController=true
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210330
 ```
 97f959a1188 (HEAD -> perf-20210330) retrieve proxy ip from kubeconfi in start-kubemark
@@ -1047,7 +1047,7 @@ fba04a5dd07 (arktos-perf/perf-20210326, perf-20210326) fix issue 1046
 > TP2 load test finished with success; 
 
 
-## 03/31/2021 [Scale-out][POC430] 2TP*2RP*10k Nodes
+## 03/31/2021 [Scale-out][POC430] 2TP*2RP*10k Nodes. QPSDoubleGCController=true
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/b393fc6654c71572893d81a3d5dc1f1bb5029cd7
 ```
 b393fc6 ETCD3.4.3
