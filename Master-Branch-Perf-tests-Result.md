@@ -1153,7 +1153,7 @@ SchedulingThroughput:
 ```
 
 
-## 03/31/2021 [Scale-out][POC430] 2TP*2RP*10k Nodes. QPSDoubleGCController=true, QPSDoubleRSController=true
+## 04/01/2021 [Scale-out][POC430] 2TP*2RP*10k Nodes. QPSDoubleGCController=true, QPSDoubleRSController=true
 - Build and commit information: https://github.com/CentaurusInfra/arktos/commit/b393fc6654c71572893d81a3d5dc1f1bb5029cd7
 ```
 b393fc6 ETCD3.4.3
