@@ -1046,3 +1046,108 @@ fba04a5dd07 (arktos-perf/perf-20210326, perf-20210326) fix issue 1046
  
 > TP2 load test finished with success; 
 
+
+## 03/31/2021 [Scale-out][POC430] 2TP*2RP*10k Nodes
+- Build and commit information: https://github.com/CentaurusInfra/arktos/commit/b393fc6654c71572893d81a3d5dc1f1bb5029cd7
+```
+b393fc6 ETCD3.4.3
+85970ba Disable daemonset from perf-test: load testing (#1050)
+f0d932b bug fix 1048: api server tsl handshake error with proxy server (#1051)
+750bc35 Kubeup & Kubemark changes for multiple RPs.
+a434f80 Perf test changes for multiple RPs.
+1d890c1 Manual for local scale out cluster setup.
+e064212 KCM/Scheduler/kubelet code changes for scale out 2RPs
+949981c Script change to start scale out cluster in local
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+488f134 Fix reference links in ControllerFramework.md (#1022)
+c1a3802 Fix GC controller delete pod issue for multi-tenancy (#1026)
+f41ff29 Fix issue 1023 (#1027)
+e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
+945730d Enable ssl transmission among Arktos components and enhance kubemark cluster setup flow (#1001)
+81f8f50 Enable profiling (#1019)
+088f56c Promote CRD to v1 (#1004)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/poc430-033121-2x2x10k.
+
+- Test Result-density
+ 
+> TP1 Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1826.698146,
+        "Perc90": 2631.415175,
+        "Perc99": 3726.777428
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1858.40089,
+        "Perc90": 2618.433942,
+        "Perc99": 3664.037397
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    }
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.4,
+  "perc90": 20.8,
+  "perc99": 26.8,
+  "max": 33.2
+}
+```
+ 
+> TP2 Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1842.766456,
+        "Perc90": 2640.914349,
+        "Perc99": 3580.602394
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    }
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1857.72169,
+        "Perc90": 2598.030866,
+        "Perc99": 3393.357887
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.4,
+  "perc90": 20.8,
+  "perc99": 26,
+  "max": 32.8
+}
+```
