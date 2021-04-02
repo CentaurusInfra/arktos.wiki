@@ -1238,3 +1238,13 @@ SchedulingThroughput:
   "max": 51.4
 }
 ```
+- Analysis
+
+> SaturationPodStartupLatency is extremely high than normal. This data should be almost same or slightly low than PodStartupLatency.
+
+> There are several error logs in perf-test, but only on tp1
+
+```
+error dialing sonyali@35.238.94.110:22: 'ssh: handshake failed: read tcp 10.128.0.20:48366->35.238.94.110:22: read: connection reset by peer', retrying
+E0401 23:41:20.697360   25297 kubemark.go:68] error when trying to SSH to master machine. Skipping probe
+```
