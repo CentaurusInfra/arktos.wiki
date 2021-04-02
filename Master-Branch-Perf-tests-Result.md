@@ -1182,29 +1182,32 @@ e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
 
 PodStartupLatency:
 ```
-{
-      "data": {
-        "Perc50": 1826.698146,
-        "Perc90": 2631.415175,
-        "Perc99": 3726.777428
+"data": {
+        "Perc50": 1834.248799,
+        "Perc90": 2643.494253,
+        "Perc99": 3782.61578
       },
 ```
 SaturationPodStartupLatency
 ```
 "data": {
-        "Perc50": 1858.40089,
-        "Perc90": 2618.433942,
-        "Perc99": 3664.037397
-      },      
+        "Perc50": 1208029.981685,
+        "Perc90": 2233073.243429,
+        "Perc99": 2495872.06266
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }      
       
 ```
 SchedulingThroughput:
 ```
 {
-  "perc50": 20.4,
-  "perc90": 20.8,
-  "perc99": 26.8,
-  "max": 33.2
+  "perc50": 31,
+  "perc90": 32.8,
+  "perc99": 37,
+  "max": 52.4
 }
 ```
  
