@@ -1347,3 +1347,29 @@ SchedulingThroughput:
   "max": 57
 }
 ```
+
+
+## 04/06/2021 [Scale-out][POC430] 1TP*1RP*15k Nodes. QPSDoubleGCController=true
+- Build and commit information: https://github.com/CentaurusInfra/arktos/commit/6279a553aaaf3afa285cfcefcd316beeb02d2478
+```
+80c82f3 fix rp server failed to collect pprof error (#1058)
+9b88c2f scheduler binder searches node from all RPs (#1063)
+b393fc6 ETCD3.4.3
+85970ba Disable daemonset from perf-test: load testing (#1050)
+f0d932b bug fix 1048: api server tsl handshake error with proxy server (#1051)
+750bc35 Kubeup & Kubemark changes for multiple RPs.
+a434f80 Perf test changes for multiple RPs.
+1d890c1 Manual for local scale out cluster setup.
+e064212 KCM/Scheduler/kubelet code changes for scale out 2RPs
+949981c Script change to start scale out cluster in local
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+488f134 Fix reference links in ControllerFramework.md (#1022)
+c1a3802 Fix GC controller delete pod issue for multi-tenancy (#1026)
+f41ff29 Fix issue 1023 (#1027)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-040621-1x1x15k.
+
+- Test Result-density
+ 
+> TP1 Density test finished with :
