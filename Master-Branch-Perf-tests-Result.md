@@ -1372,4 +1372,30 @@ f41ff29 Fix issue 1023 (#1027)
 
 - Test Result-density
  
-> TP1 Density test finished with :
+> TP1 Density test finished with success:
+
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 1818.621608,
+        "Perc90": 2618.664776,
+        "Perc99": 4442.431104
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 1859.907488,
+        "Perc90": 2682.057015,
+        "Perc99": 4339.077692
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 21,
+  "perc90": 22,
+  "perc99": 28,
+  "max": 46.4
+}
+```
