@@ -95,12 +95,12 @@
     1. 20K density test in SSL mode
 1. QPS tuning (YingH, Sonya)
     1. High saturation pod start up latency, scheduler throughput 31
-        1. Find scheduling evaluation latency in 2x15K node cluster
+        1. Find scheduling latency in 2x15K node cluster
             1. Add log to scheduler - 4/8
             1. 2x15K test debug - 4/9
-            1. Scheduling latency analysis
+            1. Scheduling latency analysis - YingH
         1. Check 1.18 scheduler optimization - Hongwei
-        1. Check global scheduler team optimization changes - 4/6
+        1. Back port arktos code to 1.18 scheduler - YingH
     1. Community 1.18 high QPS 10K throughput confirm - Sonya
 1. Issue tracker
     1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
@@ -156,7 +156,7 @@
         1. High saturation pod start up latency, scheduler throughput 31 (4/1, 2TPx2RP 2X10K)
             1. Check scheduler QPS distribution - (4/5 - all used pod binding)
             1. Check Vinay's high qps log to find out how many schedulers were running and whether they were changing leader frequently. (4/5 - no changing leader)
-
+    1. Check global scheduler team optimization changes - 4/6
 1. Complete golang 1.13.9 migration (Done - 3/12)
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
