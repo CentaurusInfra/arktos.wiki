@@ -85,20 +85,20 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (4/5):
+## Current Work in Progress (4/12):
 1. Support multiple RPs
-    1. 2TP/2RP 2x15K density test with normal RS QPS, double GC QPS (Sonya) 4/5
-1. Perf test for SSL mode
-    1. 1TP/1RP 10K nodes (Sonya) - parking due to 1.4
+    1. 2TP/2RP 2x15K density test with normal RS QPS, double GC QPS
+1. Perf test for SSL mode - 4/6
+    1. 1TP/1RP 15K nodes - passed on 4/6
 1. 1TP/1RP limit test (Sonya, YingH)
-    1. 15K density test in SSL mode - 1.1
+    1. 15K density test in SSL mode - passed on 4/6
+    1. 20K density test in SSL mode
 1. QPS tuning (YingH, Sonya)
     1. High saturation pod start up latency, scheduler throughput 31
-        1. Find scheduling evaluation latency in 1K/5K/10K node cluster
-            1. Add log to scheduler - Yunwen
-            1. 1K test
-            1. 5K test
-            1. 10K test
+        1. Find scheduling evaluation latency in 2x15K node cluster
+            1. Add log to scheduler - 4/8
+            1. 2x15K test debug - 4/9
+            1. Scheduling latency analysis
         1. Check 1.18 scheduler optimization - Hongwei
         1. Check global scheduler team optimization changes - 4/6
 1. Issue tracker
