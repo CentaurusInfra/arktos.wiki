@@ -101,6 +101,7 @@
             1. Scheduling latency analysis
         1. Check 1.18 scheduler optimization - Hongwei
         1. Check global scheduler team optimization changes - 4/6
+    1. Community 1.18 high QPS 10K throughput confirm - Sonya
 1. Issue tracker
     1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
     1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token - Yunwen master [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
