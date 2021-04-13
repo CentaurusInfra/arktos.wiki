@@ -1399,3 +1399,70 @@ SchedulingThroughput:
   "max": 46.4
 }
 ```
+
+
+## 04/13/2021 [Scale-up][kubernetes1.18.5] 10K Nodes, HighQPS:2000
+- Build and commit information: https://github.com/sonyafenge/kubernetes/commits/prometheus-pprof-18.5-highqps
+```
+1e5322a update qps to 2000
+738a928 add pprof
+bb17148 enable prometheus
+4feba21 enable coredump
+d0eb837 Update CHANGELOG/CHANGELOG-1.18.md for v1.18.5-rc.1
+c0e4890 Release commit for Kubernetes v1.18.5-rc.1
+378cb5b Merge pull request #92493 from justaugustus/118-hyperkube
+cf89ebb hyperkube: Use debian-hyperkube-base@v1.1.0 image
+934b415 Merge pull request #92354 from justaugustus/118-hyperkube-iptables
+71b0f5b Merge pull request #91351 from iamchuckss/automated-cherry-pick-of-#91207-upstream-release-1.18
+3f0bd32 Merge pull request #92015 from xing-yang/automated-cherry-pick-of-#91307-upstream-release-1.18
+76967c8 hyperkube: Build debian-hyperkube-base v1.1.0 image
+3b1b2d4 Merge pull request #92117 from neolit123/automated-cherry-pick-of-#89735-origin-release-1.18
+2ff66c4 Update CHANGELOG/CHANGELOG-1.18.md for v1.18.4
+9f41a1e Release commit for Kubernetes v1.18.5-rc.0
+c96aede Release commit for Kubernetes v1.18.4
+738b13e kubeadm join: Wait longer for TLS bootstrapping
+...
+```
+
+- perf-test clusterloader2 build: https://github.com/kubernetes/perf-tests/commit/d9a552b4f2e00dfc4c12e74eddae0a5e10aeed71
+```
+d9a552b Merge pull request #1168 from coltonstapper/cstapper/kubelet-upstream
+8673c8e Merge pull request #1167 from coltonstapper/cstapper/fix-golang-upstream
+974a814 ClusterLoader: add kubelet port override option
+c59e4ca Fix provider check that is always true
+b9226d9 Merge pull request #1075 from vamossagar12/perf-tests-794
+26b15e7 perf-tests-794 | Initial commit to add a wrapper measurement
+d8a6af7 Merge pull request #1161 from mm4tt/perfdash_fix
+17a84f7 Revert "feat(perfdash): build app in Dockerfile and use distroless as run image"
+2847341 Merge pull request #1160 from mm4tt/perfdash-bump
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: //home/sonyali/logs/perf-test/gce-10000/kubernetes/kubernetes-041321-n10k-qps2k.
+
+- Test Result-density: Success
+ 
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 1409.00806,
+        "Perc90": 2054.735316,
+        "Perc99": 3561.089273
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 492792.313127,
+        "Perc90": 852404.510516,
+        "Perc99": 929950.654661
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 289.8,
+  "perc90": 323,
+  "perc99": 401.2,
+  "max": 431.8
+}
+```
