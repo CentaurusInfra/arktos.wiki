@@ -752,18 +752,7 @@ e2b1d80 Force setting nodes to be evaluated as 500. (#1072)
 eae8229 reduce log entries for informational logs (#1074)
 ...
 ```
-- Logs can be found under GCP project: workload-controller-manager on sonyadev4: 
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-041621-2x2x15k
 
-- Test Result-density: 
+- Test Result-density: run is manually stopped per schedulingthroughput is not good as expected.
  
-PodStartupLatency:
-```
-
-```
-SaturationPodStartupLatency
-```
-```
-SchedulingThroughput:
-```
-
-```
