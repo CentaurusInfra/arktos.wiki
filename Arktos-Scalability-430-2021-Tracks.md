@@ -98,7 +98,11 @@
         1. Find scheduling latency in 2x15K node cluster
             1. Add log to scheduler - 4/8
             1. 2x15K test debug - 4/9
-            1. Scheduling latency analysis - YingH
+            1. Scheduling latency analysis - YingH - 4/12
+            1. Rerun 1.18 high qps - 4/13 (throughput 289.8, max 431.8, saturation latency 492s tp50)
+            1. 1x10K POC run with high qps and some scheduler improvement - 4/14 (throughput ~57)
+            1. 1x10K POC run with QPS 40 (and GC QPS double) - 4/15 (success, thoughput 40.8, startup latency tp50/90/99 1.9/3.2/5.9s)
+            1. 2x2x15K POC run with QPS 40 (and GC QPS double) - Sonya (target 4/16)
         1. Check 1.18 scheduler optimization - Hongwei
         1. Back port arktos code to 1.18 scheduler - YingH
     1. Community 1.18 high QPS 10K throughput confirm - Sonya
