@@ -104,6 +104,7 @@
                 1. Analysis - Yunwen, Hongwei
         1. Check 1.18 scheduler optimization - Hongwei
         1. Back port arktos code to 1.18 scheduler - YingH
+        1. Community benchmark test - Yunwen
     1. Community 1.18 high QPS 10K throughput confirm - 4/13
 1. Issue tracker
     1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
