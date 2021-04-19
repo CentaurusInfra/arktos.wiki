@@ -88,18 +88,15 @@
 ## Current Work in Progress (4/19):
 1. Support multiple RPs
     1. 2TP/2RP 2x15K density test with normal RS QPS, double GC QPS
-1. Perf test for SSL mode - 4/6
-    1. 1TP/1RP 15K nodes - passed on 4/6
 1. 1TP/1RP limit test (Sonya, YingH)
     1. 15K density test in SSL mode - passed on 4/6 (QPS 20)
-    1. 20K density test in SSL mode
+    1. 20K density test in SSL mode ?? (normal QPS, double QPS?)
 1. QPS tuning (YingH, Sonya)
     1. High saturation pod start up latency, scheduler throughput 31
         1. Find scheduling latency in 2x15K node cluster
             1. Add log to scheduler - 4/8
             1. 2x15K test debug - 4/9
             1. Scheduling latency analysis - YingH - 4/12
-            1. Rerun 1.18 high qps - 4/13 (throughput 289.8, max 431.8, saturation latency 492s tp50)
             1. 1x10K POC run with high qps and some scheduler improvement - 4/14 (throughput ~57)
             1. 1x10K POC run with QPS 40 (and GC QPS double) - 4/15 (success, thoughput 40.8, startup latency tp50/90/99 1.9/3.2/5.9s)
             1. 2x2x15K POC run with QPS 40 (and GC QPS double)
@@ -140,6 +137,7 @@
     1. Code change (3/12) [RP 1001](https://github.com/CentaurusInfra/arktos/pull/1001)
     1. 1TP/1RP 500 nodes perf test (3/12)
     1. 2TP/1RP 500 nodes (3/30)
+    1. 1TP/1RP 15K nodes (4/6)
 1. Perf test code changes (Done)
     1. Perf test changes needs for multiple RPs (3/18)
     1. Disable DaemonSet test in load (3/25) [PR 1050](https://github.com/CentaurusInfra/arktos/pull/1050)
