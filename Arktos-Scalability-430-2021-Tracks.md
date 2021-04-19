@@ -85,13 +85,13 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (4/12):
+## Current Work in Progress (4/19):
 1. Support multiple RPs
     1. 2TP/2RP 2x15K density test with normal RS QPS, double GC QPS
 1. Perf test for SSL mode - 4/6
     1. 1TP/1RP 15K nodes - passed on 4/6
 1. 1TP/1RP limit test (Sonya, YingH)
-    1. 15K density test in SSL mode - passed on 4/6
+    1. 15K density test in SSL mode - passed on 4/6 (QPS 20)
     1. 20K density test in SSL mode
 1. QPS tuning (YingH, Sonya)
     1. High saturation pod start up latency, scheduler throughput 31
@@ -102,10 +102,12 @@
             1. Rerun 1.18 high qps - 4/13 (throughput 289.8, max 431.8, saturation latency 492s tp50)
             1. 1x10K POC run with high qps and some scheduler improvement - 4/14 (throughput ~57)
             1. 1x10K POC run with QPS 40 (and GC QPS double) - 4/15 (success, thoughput 40.8, startup latency tp50/90/99 1.9/3.2/5.9s)
-            1. 2x2x15K POC run with QPS 40 (and GC QPS double) - Sonya (target 4/16)
+            1. 2x2x15K POC run with QPS 40 (and GC QPS double)
+                1. 4/16 - stopped in the middle, scheduler throughput ~17, a lot of pending pods
+                1. Analysis - Yunwen, Hongwei
         1. Check 1.18 scheduler optimization - Hongwei
         1. Back port arktos code to 1.18 scheduler - YingH
-    1. Community 1.18 high QPS 10K throughput confirm - Sonya
+    1. Community 1.18 high QPS 10K throughput confirm - 4/13
 1. Issue tracker
     1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
     1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token - Yunwen master [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
