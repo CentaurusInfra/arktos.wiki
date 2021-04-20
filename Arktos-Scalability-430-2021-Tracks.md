@@ -91,6 +91,10 @@
 1. 1TP/1RP limit test (Sonya, YingH)
     1. 15K density test in SSL mode - passed on 4/6 (QPS 20)
     1. 20K density test in SSL mode ?? (normal QPS, double QPS?)
+1. Perf test
+    1. Try 4TP/2RP 4x2x15K density with QPS 20
+        1. Test in 4x100 cluster - Yunwen
+        1. 4x2x15K density test - Sonya (target 4/20)
 1. QPS tuning (YingH, Sonya)
     1. High saturation pod start up latency, scheduler throughput 31
         1. Find scheduling latency in 2x15K node cluster
