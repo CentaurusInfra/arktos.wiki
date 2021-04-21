@@ -867,3 +867,62 @@ PodStartupLatency:
 I0420 22:27:37.902458   24311 phase_latency.go:127] PodStartupLatency: perc50: 1.060818408s, perc90: 1.810977685s, perc99: 2.439922883s
 I0420 22:27:37.902575   24311 simple_test_executor.go:162] Step "Collecting pod startup latency" ended
 ```
+
+
+## 04/21/2021 [Scale-out][POC430] 4TP*2RP*15k Nodes. QPSDoubleGCController=true
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/poc-perftest-04-21-2021 
+```
+58d287b CalculateInterPodAffinityPriority.processNode uses slice instead of map
+f74a865 getTPMapMatchingExistingAntiAffinity.processNode uses slice instead of map
+1a0a574 use slice of node shapshot to replace tree structure
+cfe9abc Revert "trace around scheduler queue OPs"
+7d652b4 minor fix up
+4865c9e trace around scheduler queue OPs
+ca97daf minor fix up
+92e3a72 Merge pull request #86046 from ahg-g/ahg1-affinity
+577798e Merge pull request #85862 from ahg-g/ahg-antiAffinity
+78a1259 Merge pull request #78009 from hainesc/develop
+14cf13d Merge pull request #81346 from mrkm4ntr/fits-on-node-fast-path
+201c544 Merge pull request #85030 from ahg-g/ahg-nodestoscore
+84bb538 Merge pull request #80533 from alculquicondor/refactor/find_nodes
+75a4fb2  fix UT that missed in PR 1062 (#1075)
+e2b1d80 Force setting nodes to be evaluated as 500. (#1072)
+eae8229 reduce log entries for informational logs (#1074)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042121-4x2x15k
+
+- Test Result-density
+> tp1: 
+PodStartupLatency:
+```
+
+```
+SaturationPodStartupLatency
+```
+
+```
+SchedulingThroughput:
+```
+
+}
+```
+
+> tp2:  
+PodStartupLatency:
+```
+
+```
+SaturationPodStartupLatency
+```
+
+```
+SchedulingThroughput:
+```
+
+```
+> tp3:  
+
+
+> tp4:  
+
