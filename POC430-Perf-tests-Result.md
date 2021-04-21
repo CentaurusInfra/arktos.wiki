@@ -778,4 +778,92 @@ eae8229 reduce log entries for informational logs (#1074)
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k
 
-- Test Result-density: 
+- Test Result-density
+> tp1: density passed with success
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 1857.260431,
+        "Perc90": 2670.729143,
+        "Perc99": 3914.572632
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 2699.148183,
+        "Perc90": 5054.587711,
+        "Perc99": 8280.531045
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.6,
+  "perc90": 22,
+  "perc99": 23,
+  "max": 25.8
+}
+```
+
+> tp2: density passed with success 
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 1853.79794,
+        "Perc90": 2647.615643,
+        "Perc99": 3474.451728
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 2251.666137,
+        "Perc90": 3584.809414,
+        "Perc99": 4908.4684
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.4,
+  "perc90": 22,
+  "perc99": 23.4,
+  "max": 27.2
+}
+```
+> tp3: density failed with error: 
+```
+writing to file /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/peter/34.69.147.104_kube-controller-manager_MemoryProfile_density_2021-04-20T23:03:14Z.pprof error: open /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/peter/34.69.147.104_kube-controller-manager_MemoryProfile_density_2021-04-20T23:03:14Z.pprof: too many open files
+writing to file /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/peter/34.69.147.104_kube-controller-manager_MemoryProfile_density_2021-04-20T23:38:14Z.pprof error: open /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/peter/34.69.147.104_kube-controller-manager_MemoryProfile_density_2021-04-20T23:38:14Z.pprof: too many open files]
+E0421 01:38:08.093647   24157 clusterloader.go:225] --------------------------------------------------------------------------------
+Failed to create JUnit report file: /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/peter/junit.xml
+        open /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/peter/junit.xml: too many open files
+Failed to generate JUnit report data:
+        invalid argumentF0421 01:38:08.094701   24157 clusterloader.go:333] 1 tests have failed!
+```
+PodStartupLatency:
+```
+I0420 22:30:05.946073   24157 phase_latency.go:127] PodStartupLatency: perc50: 1.768577709s, perc90: 2.535125185s, perc99: 3.178987793s
+E0420 22:30:05.946086   24157 pod_startup_latency.go:167] PodStartupLatency: labelSelector(group = latency): pod startup: too high latency 99th percentile: got 24.948014332s expected: 5s
+I0420 22:30:05.946197   24157 simple_test_executor.go:162] Step "Collecting pod startup latency" ended
+W0420 22:30:05.946205   24157 simple_test_executor.go:165] Got errors during step execution: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 24.948014332s expected: 5s]
+```
+
+
+> tp4: density failed with error: 
+
+```
+writing to file /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/zeta/34.69.147.104_kube-controller-manager_MemoryProfile_density_2021-04-20T23:03:15Z.pprof error: open /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/zeta/34.69.147.104_kube-controller-manager_MemoryProfile_density_2021-04-20T23:03:15Z.pprof: too many open files
+writing to file /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/zeta/34.69.147.104_kube-controller-manager_MemoryProfile_density_2021-04-20T23:38:15Z.pprof error: open /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/zeta/34.69.147.104_kube-controller-manager_MemoryProfile_density_2021-04-20T23:38:15Z.pprof: too many open files]
+E0421 01:35:44.248995   24311 clusterloader.go:225] --------------------------------------------------------------------------------
+Failed to create JUnit report file: /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/zeta/junit.xml
+        open /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042021-4x2x15k/zeta/junit.xml: too many open files
+Failed to generate JUnit report data:
+        invalid argumentF0421 01:35:44.250039   24311 clusterloader.go:333] 1 tests have failed!
+```
+PodStartupLatency:
+```
+I0420 22:27:37.902458   24311 phase_latency.go:127] PodStartupLatency: perc50: 1.060818408s, perc90: 1.810977685s, perc99: 2.439922883s
+I0420 22:27:37.902575   24311 simple_test_executor.go:162] Step "Collecting pod startup latency" ended
+```
