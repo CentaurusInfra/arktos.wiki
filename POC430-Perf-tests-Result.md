@@ -892,37 +892,26 @@ eae8229 reduce log entries for informational logs (#1074)
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-15000/arktos/poc430-042121-4x2x15k
 
-- Test Result-density
-> tp1: 
-PodStartupLatency:
-```
-
-```
-SaturationPodStartupLatency
-```
-
-```
-SchedulingThroughput:
-```
-
-}
-```
-
-> tp2:  
-PodStartupLatency:
-```
-
-```
-SaturationPodStartupLatency
-```
-
-```
-SchedulingThroughput:
-```
-
-```
-> tp3:  
+- Test Result-density: perf-test terminated manually per the results is almost  same as 04/20/2021 [Scale-out][POC430] run. 
 
 
-> tp4:  
 
+## 04/22/2021 [Scale-out][POC430] 1TP*1RP*20k Nodes. QPSDoubleGCController=true
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-04-13-2021  
+```
+cfe9abc Revert "trace around scheduler queue OPs"
+7d652b4 minor fix up
+4865c9e trace around scheduler queue OPs
+ca97daf minor fix up
+92e3a72 Merge pull request #86046 from ahg-g/ahg1-affinity
+577798e Merge pull request #85862 from ahg-g/ahg-antiAffinity
+78a1259 Merge pull request #78009 from hainesc/develop
+14cf13d Merge pull request #81346 from mrkm4ntr/fits-on-node-fast-path
+201c544 Merge pull request #85030 from ahg-g/ahg-nodestoscore
+84bb538 Merge pull request #80533 from alculquicondor/refactor/find_nodes
+75a4fb2  fix UT that missed in PR 1062 (#1075)
+e2b1d80 Force setting nodes to be evaluated as 500. (#1072)
+eae8229 reduce log entries for informational logs (#1074)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-20000/arktos/poc430-042121-4x2x15k
