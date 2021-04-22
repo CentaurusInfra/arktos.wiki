@@ -869,7 +869,7 @@ I0420 22:27:37.902575   24311 simple_test_executor.go:162] Step "Collecting pod 
 ```
 
 
-## 04/21/2021 [Scale-out][POC430] 4TP*2RP*15k Nodes. QPSDoubleGCController=true
+## 04/21/2021 [Scale-out][POC430] 4TP*2RP*15k Nodeswith GC double QPS and increasing apiserver requests-inflight
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/poc-perftest-04-21-2021 
 ```
 58d287b CalculateInterPodAffinityPriority.processNode uses slice instead of map
@@ -896,7 +896,7 @@ eae8229 reduce log entries for informational logs (#1074)
 
 
 
-## 04/22/2021 [Scale-out][POC430] 1TP*1RP*20k Nodes. QPSDoubleGCController=true
+## 04/22/2021 [Scale-out][POC430] 1TP*1RP*20k Nodes with GC/RS double QPS and increasing apiserver requests-inflight
 - Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-04-13-2021  
 ```
 cfe9abc Revert "trace around scheduler queue OPs"
