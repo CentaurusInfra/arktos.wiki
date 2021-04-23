@@ -917,3 +917,54 @@ eae8229 reduce log entries for informational logs (#1074)
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-20000/arktos/poc430-042221-1x1x20k
 
 - Test Result-density: perf-test terminated manually per scheduler_pending_pods keep climbing and reach 150K. 
+
+
+## 04/23/2021 [Scale-out][POC430] 1TP*1RP*10k Nodes with kube-scheduler back-port and qps 2000
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-04-23-2021  
+```
+73b0517 Make update
+5b25442 Adopting e2e to Arktos
+31fea92 Remove scheduler/algorithm/priorities/util package
+f31a1fb Pick k8s PR 86983 - Remove test/e2e dependency on scheduler/predicates package Due to scheduler backporting make quick-release dependencies. + dup log code to remove cycle dependencies
+6d21b97 Pick k8s PR 81043 - Add new flag for whitelisting node taints Due to scheduler backporting make quick release dependencies.
+1ae12d3 Pick k8s PR 79879 - [e2e] Refactor andMove node related methods to framework/node package [1] Due to scheduler backporting make quick-release dependencies.
+12d2a04 Fix perf-test clusterloader metrics - add back DeprecatedSchedulingLatencyName
+2454598 Force setting nodes to be evaluated as 500. (#1072)
+69a324e ETCD3.4.3
+23b7426 Kubeup & Kubemakr changes for multiple RPs.
+57591fe Perf test changes for multiple RPs.
+526f2bb Arktos: Manual for local scale out cluster setup.
+dc10164 Multi-tenancy changes in scheduler binder
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/newscheduler-042321-1x1x10k-qps2k
+
+- Test Result-density: failed with the errors below.
+```
+Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 50th percentile: got 5.234670136s expected: 5s]
+``` 
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 5234.670136,
+        "Perc90": 11202.54962,
+        "Perc99": 14710.537753
+      },
+```
+SaturationPodStartupLatency
+```
+ "data": {
+        "Perc50": 637288.05149,
+        "Perc90": 1152092.644907,
+        "Perc99": 1260375.376913
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 183,
+  "perc90": 468.8,
+  "perc99": 646.2,
+  "max": 701.6
+}
+```
