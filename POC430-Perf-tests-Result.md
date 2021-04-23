@@ -914,6 +914,6 @@ e2b1d80 Force setting nodes to be evaluated as 500. (#1072)
 eae8229 reduce log entries for informational logs (#1074)
 ...
 ```
-- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-20000/arktos/poc430-042121-4x2x15k
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-20000/arktos/poc430-042221-1x1x20k
 
 - Test Result-density: perf-test terminated manually per scheduler_pending_pods keep climbing and reach 150K. 
