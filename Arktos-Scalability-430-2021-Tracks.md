@@ -106,8 +106,10 @@
             1. 2x2x15K POC run with QPS 40 (and GC QPS double)
                 1. 4/16 - stopped in the middle, scheduler throughput ~17, a lot of pending pods
                 1. Analysis - Yunwen, Hongwei
+            1. 1x10K scheduler back porting with QPS 200 - 4/23
+                1. Failed with pod start up latency tp50 4.9, tp90 12s, tp99 16s, scheduling throughput tp50 204, tp90 311, tp99 558, max 588
         1. Check 1.18 scheduler optimization - Hongwei
-        1. Back port arktos code to 1.18 scheduler - YingH
+        1. Back port arktos code to 1.18 scheduler - YingH - 4/22
         1. Scheduler benchmark test - Yunwen
     1. Community 1.18 high QPS 10K throughput confirm - 4/13
 1. Issue tracker
