@@ -1057,20 +1057,124 @@ export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150" KUBE
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-15000/arktos/newsche-042721-4x2x15k-qps100
 
-- Test Result-density: 
+- TP "arktos" Test Result-density: Finished and Fail with error:
 ```
-
+E0427 20:42:12.633039   13899 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 90th percentile: got 7.903073261s expected: 5s]
 ```
 
 PodStartupLatency:
 ```
+"data": {
+        "Perc50": 3037.891447,
+        "Perc90": 7903.073261,
+        "Perc99": 14698.067367
+      },
+```
+SaturationPodStartupLatency
+```
+ "data": {
+        "Perc50": 3467.992017,
+        "Perc90": 6945.739001,
+        "Perc99": 10790.675801
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 100.8,
+  "perc90": 145.4,
+  "perc99": 202.4,
+  "max": 224.6
+}
+```
+- TP henry Test Result-density: Finished and Fail with error:
+```
+E0427 20:42:05.119818   13886 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 90th percentile: got 7.494432686s expected: 5s]
+```
 
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 2902.229435,
+        "Perc90": 7494.432686,
+        "Perc99": 13931.444051
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 3283.350949,
+        "Perc90": 6544.618786,
+        "Perc99": 9883.695166
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 101.4,
+  "perc90": 149,
+  "perc99": 187.8,
+  "max": 254.6
+}
+```
+- TP "peter" Test Result-density: Finished and Fail with error:
+```
+E0427 20:42:03.838047   18194 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 90th percentile: got 7.00188286s expected: 5s]
+```
+
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 2833.355767,
+        "Perc90": 7001.88286,
+        "Perc99": 12196.637623
+      },
 ```
 SaturationPodStartupLatency
 ```
 
+      "data": {
+        "Perc50": 3204.540387,
+        "Perc90": 6536.500612,
+        "Perc99": 9967.894416
+      },
 ```
 SchedulingThroughput:
 ```
+{
+  "perc50": 99.8,
+  "perc90": 143,
+  "perc99": 187.2,
+  "max": 196.8
+}
+```
+- TP "zeta" Test Result-density: Finished and Fail with error:
+```
+E0427 20:42:20.223526   18205 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 90th percentile: got 5.802031825s expected: 5s]
+```
 
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 2723.506326,
+        "Perc90": 5802.031825,
+        "Perc99": 11411.936411
+      },
+```
+SaturationPodStartupLatency
+```
+ "data": {
+        "Perc50": 2812.3995,
+        "Perc90": 5381.076748,
+        "Perc99": 8902.619398
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 100.6,
+  "perc90": 136.4,
+  "perc99": 183.4,
+  "max": 294
+}
 ```
