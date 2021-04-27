@@ -1024,3 +1024,53 @@ SchedulingThroughput:
   "max": 588.8
 }
 ```
+
+
+## 04/27/2021 [Scale-out][POC430] 4TP*2RP*15k Nodes with kube-scheduler back-port and qps 100
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-04-27-2021  
+```
+bfe18e4 fix scheduler error: event_recorder.go:55] Could not construct reference to: '<nil>' due to: 'can't reference a nil object'
+0e372a1 fix error: User "system:kube-scheduler" cannot create resource "events"
+73b0517 Make update
+5b25442 Adopting e2e to Arktos
+31fea92 Remove scheduler/algorithm/priorities/util package
+f31a1fb Pick k8s PR 86983 - Remove test/e2e dependency on scheduler/predicates package Due to scheduler backporting make quick-release dependencies. + dup log code to remove cycle dependencies
+6d21b97 Pick k8s PR 81043 - Add new flag for whitelisting node taints Due to scheduler backporting make quick release dependencies.
+1ae12d3 Pick k8s PR 79879 - [e2e] Refactor andMove node related methods to framework/node package [1] Due to scheduler backporting make quick-release dependencies.
+12d2a04 Fix perf-test clusterloader metrics - add back DeprecatedSchedulingLatencyName
+2454598 Force setting nodes to be evaluated as 500. (#1072)
+69a324e ETCD3.4.3
+23b7426 Kubeup & Kubemakr changes for multiple RPs.
+57591fe Perf test changes for multiple RPs.
+526f2bb Arktos: Manual for local scale out cluster setup.
+dc10164 Multi-tenancy changes in scheduler binder.
+0c2b12e Disable feature CSINodeInfo as it is introduced by 1.18.5 scheduler backporting and not supported in Arktos.
+4083ae2 make update
+1c8f8b7 Arktos POC changes - KCM/Scheduler/Kubelet code changes for scale out 2RPs - part 2 Missing changes from previous commit.
+96f3c59 Arktos POC changes - KCM/Scheduler/Kubelet code chagnes for scale out 2RPs Missing changes for some kubelet and scheduler due to scheduler refactor
+5594bd8 Arktos POC: script change to start scale out cluster in local
+...
+```
+- additional env var
+```
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150" KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450" KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-15000/arktos/newsche-042721-4x2x15k-qps100
+
+- Test Result-density: 
+```
+
+```
+
+PodStartupLatency:
+```
+
+```
+SaturationPodStartupLatency
+```
+
+```
+SchedulingThroughput:
+```
+
+```
