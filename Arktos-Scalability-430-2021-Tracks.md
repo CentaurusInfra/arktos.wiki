@@ -85,33 +85,15 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (4/19):
+## Current Work in Progress (4/26):
 1. Support multiple RPs
-    1. 2TP/2RP 2x15K density test with normal RS QPS, double GC QPS
+    1. 2TP/2RP 2x15K density test with RS QPS 100, scheduler 300
 1. 1TP/1RP limit test (Sonya, YingH)
-    1. 15K density test in SSL mode - passed on 4/6 (QPS 20)
-    1. 20K density test in SSL mode ?? (normal QPS, double QPS?)
+    1. 20K density test in SSL mode
 1. Perf test
-    1. Try 4TP/2RP 4x2x15K density with QPS 20
-        1. Test in 4x100 cluster - Yunwen
-        1. 4x2x15K density test - Sonya (target 4/20)
+    1. 4x2x15K density test - Sonya (target 4/27)
 1. QPS tuning (YingH, Sonya)
-    1. High saturation pod start up latency, scheduler throughput 31
-        1. Find scheduling latency in 2x15K node cluster
-            1. Add log to scheduler - 4/8
-            1. 2x15K test debug - 4/9
-            1. Scheduling latency analysis - YingH - 4/12
-            1. 1x10K POC run with high qps and some scheduler improvement - 4/14 (throughput ~57)
-            1. 1x10K POC run with QPS 40 (and GC QPS double) - 4/15 (success, thoughput 40.8, startup latency tp50/90/99 1.9/3.2/5.9s)
-            1. 2x2x15K POC run with QPS 40 (and GC QPS double)
-                1. 4/16 - stopped in the middle, scheduler throughput ~17, a lot of pending pods
-                1. Analysis - Yunwen, Hongwei
-            1. 1x10K scheduler back porting with QPS 200 - 4/23
-                1. Failed with pod start up latency tp50 4.9, tp90 12s, tp99 16s, scheduling throughput tp50 204, tp90 311, tp99 558, max 588
-        1. Check 1.18 scheduler optimization - Hongwei
-        1. Back port arktos code to 1.18 scheduler - YingH - 4/22
-        1. Scheduler benchmark test - Yunwen
-    1. Community 1.18 high QPS 10K throughput confirm - 4/13
+    1. Scheduler benchmark test - Yunwen
 1. Issue tracker
     1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
     1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token - Yunwen master [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
@@ -151,6 +133,7 @@
 1. Performance test (WIP)
     1. Test single RP limit
         1. 1TP/1RP achieved 40K hollow nodes (3/3). RP CPU ~44%
+        1. 15K density test in SSL mode - passed on 4/6 (QPS 20)
     1. Get more resource in GCP (80K US central 3/8)
     1. 10K density test insecure mode - benchmark (3/18)
     1. Multiple TPs/RPs density test
@@ -168,6 +151,10 @@
             1. Check scheduler QPS distribution - (4/5 - all used pod binding)
             1. Check Vinay's high qps log to find out how many schedulers were running and whether they were changing leader frequently. (4/5 - no changing leader)
     1. Check global scheduler team optimization changes - 4/6
+    1. Community 1.18 high QPS 10K throughput confirm - 4/13
+1. Back port arktos code to 1.18 scheduler - 4/22
+    1. 1x10K scheduler back porting with QPS 200 - 4/23
+        1. Failed with pod start up latency tp50 4.9, tp90 12s, tp99 16s, scheduling throughput tp50 204, tp90 311, tp99 558, max 588
 1. Complete golang 1.13.9 migration (Done - 3/12)
     1. Kube-openapi upgrade [Issue 923](https://github.com/CentaurusInfra/arktos/issues/923)
         1. Add and verify import-alias (2/10) [PR 965](https://github.com/CentaurusInfra/arktos/pull/965)
