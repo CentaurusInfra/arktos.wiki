@@ -1178,3 +1178,186 @@ SchedulingThroughput:
   "max": 294
 }
 ```
+
+
+## 04/28/2021 [Scale-out][POC430] 5TP*5RP*10k Nodes with kube-scheduler back-port and qps 100
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-04-27-2021  
+```
+bfe18e4 fix scheduler error: event_recorder.go:55] Could not construct reference to: '<nil>' due to: 'can't reference a nil object'
+0e372a1 fix error: User "system:kube-scheduler" cannot create resource "events"
+73b0517 Make update
+5b25442 Adopting e2e to Arktos
+31fea92 Remove scheduler/algorithm/priorities/util package
+f31a1fb Pick k8s PR 86983 - Remove test/e2e dependency on scheduler/predicates package Due to scheduler backporting make quick-release dependencies. + dup log code to remove cycle dependencies
+6d21b97 Pick k8s PR 81043 - Add new flag for whitelisting node taints Due to scheduler backporting make quick release dependencies.
+1ae12d3 Pick k8s PR 79879 - [e2e] Refactor andMove node related methods to framework/node package [1] Due to scheduler backporting make quick-release dependencies.
+12d2a04 Fix perf-test clusterloader metrics - add back DeprecatedSchedulingLatencyName
+2454598 Force setting nodes to be evaluated as 500. (#1072)
+69a324e ETCD3.4.3
+23b7426 Kubeup & Kubemakr changes for multiple RPs.
+57591fe Perf test changes for multiple RPs.
+526f2bb Arktos: Manual for local scale out cluster setup.
+dc10164 Multi-tenancy changes in scheduler binder.
+0c2b12e Disable feature CSINodeInfo as it is introduced by 1.18.5 scheduler backporting and not supported in Arktos.
+4083ae2 make update
+1c8f8b7 Arktos POC changes - KCM/Scheduler/Kubelet code changes for scale out 2RPs - part 2 Missing changes from previous commit.
+96f3c59 Arktos POC changes - KCM/Scheduler/Kubelet code chagnes for scale out 2RPs Missing changes for some kubelet and scheduler due to scheduler refactor
+5594bd8 Arktos POC: script change to start scale out cluster in local
+...
+```
+- additional env var
+```
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150" KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450" KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000" KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/newsche-042821-5x5x10k
+
+- TP "arktos" Test Result-density: Finished and Fail with error:
+```
+E0428 21:27:58.292726   23886 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 90th percentile: got 5.60125226s expected: 5s]
+```
+
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 2056.333699,
+        "Perc90": 5601.25226,
+        "Perc99": 12204.204594
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 3081.355968,
+        "Perc90": 6604.864961,
+        "Perc99": 13290.265016
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 103.8,
+  "perc90": 142.4,
+  "perc99": 170.2,
+  "max": 183.6
+}
+```
+- TP henry Test Result-density: Finished and Fail with error:
+```
+E0428 21:27:45.451488   23874 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 90th percentile: got 5.191205023s expected: 5s]
+```
+
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 2074.193002,
+        "Perc90": 5191.205023,
+        "Perc99": 13086.093303
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 2804.133266,
+        "Perc90": 5500.643807,
+        "Perc99": 10386.180749
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 102.8,
+  "perc90": 140,
+  "perc99": 177.2,
+  "max": 194
+}
+```
+- TP "monkey" Test Result-density: Finished and Fail with error:
+```
+E0428 21:27:14.782899   15051 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 10.984221767s expected: 5s]
+```
+
+PodStartupLatency:
+```
+ "data": {
+        "Perc50": 2064.437304,
+        "Perc90": 4870.433605,
+        "Perc99": 10984.221767
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 2683.32719,
+        "Perc90": 5408.796343,
+        "Perc99": 9082.259841
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 101.6,
+  "perc90": 144.4,
+  "perc99": 170,
+  "max": 193.6
+}
+```
+- TP "rocket" Test Result-density: Finished and Fail with error:
+```
+E0428 21:27:23.068034   15045 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 90th percentile: got 5.452288846s expected: 5s]
+```
+
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 2091.208876,
+        "Perc90": 5452.288846,
+        "Perc99": 12060.310258
+      },
+```
+SaturationPodStartupLatency
+```
+ "data": {
+        "Perc50": 2831.313161,
+        "Perc90": 5583.679766,
+        "Perc99": 8914.178914
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 102.4,
+  "perc90": 140.8,
+  "perc99": 168.2,
+  "max": 182.4
+}
+```
+- TP "zeta" Test Result-density: 
+```
+E0428 21:27:24.903597   15223 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 90th percentile: got 5.046386907s expected: 5s]
+```
+
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 2057.755476,
+        "Perc90": 5046.386907,
+        "Perc99": 10818.397391
+      },
+```
+SaturationPodStartupLatency
+```
+ "data": {
+        "Perc50": 2707.465559,
+        "Perc90": 5088.636303,
+        "Perc99": 8688.251473
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 101.4,
+  "perc90": 139.4,
+  "perc99": 163.4,
+  "max": 177.6
+}
+```
