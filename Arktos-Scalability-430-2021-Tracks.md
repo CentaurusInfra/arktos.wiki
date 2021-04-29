@@ -85,13 +85,26 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (4/26):
-1. Support multiple RPs
-    1. 2TP/2RP 2x15K density test with RS QPS 100, scheduler 300
-1. 1TP/1RP limit test (Sonya, YingH)
-    1. 20K density test in SSL mode
+## Current Work in Progress (4/29):
+1. 1TP/1RP limit test in SSL mode
+    1. 15K density test - done 4/6, QPS 20, pod start up latency p50 1.8s, p99 4.4s
+    1. 20K density test - TODO
+1. Scheduler backporting - done 4/22
 1. Perf test
-    1. 4x2x15K density test - Sonya (target 4/27)
+    1. Arktos scheduler with scheduler improvement cherry-pick
+       - Running 4TP2RP with total 30K nodes, alway have one tp failed test (pod start up latency tp99 25s 4/20), tried again and similar behavior 4.21
+    1. Arktos with scheduler back porting
+       - Perf test ready 4/22
+       - 1TP1RP 10K high QPS test 4/23 
+           - Scheduler throughput can almost reach 200
+       - 1TP1RP 10K RS QPS 200 4/23
+           - Similar pod start up latency. p50 4.9s, p90 12s, p99 16s. scheduler throughput p50 204, max 588
+           - Scheduler permission issue and logging - fixed 4/27
+       - 4TP/2RP total 30K nodes, RS QPS 100 4/27
+           - No failure except pod start up latency too high
+           - Pod start up latency maximum out of 4 TPs: p50 3.4s, p90 6.9s, p99 10.8s
+           - Scheduling throughput p50 100, max 224 ~ 294
+       - 5TP/5RP total 50K nodes, RS QPS 100 4/
 1. QPS tuning (YingH, Sonya)
     1. Scheduler benchmark test - Yunwen
 1. Issue tracker
