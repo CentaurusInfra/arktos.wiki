@@ -101,10 +101,14 @@
            - Similar pod start up latency. p50 4.9s, p90 12s, p99 16s. scheduler throughput p50 204, max 588
            - Scheduler permission issue and logging - fixed 4/27
        - 4TP/2RP total 30K nodes, RS QPS 100 4/27
-           - No failure except pod start up latency too high
+           - No failure except pod start up latency too high (community benchmark 5s at 10K level)
            - Pod start up latency maximum out of 4 TPs: p50 3.4s, p90 6.9s, p99 10.8s
            - Scheduling throughput p50 100, max 224 ~ 294
-       - 5TP/5RP total 50K nodes, RS QPS 100 4/
+       - 5TP/5RP total 50K nodes, RS QPS 100 4/28
+           - No failure except pod start up latency too high
+           - Pod start up latency maximum out of 5 TPs: p50 2.1s, p90 5.6s, p99 10~13s
+           - Scheduling throughput p50 101~103, max 177~193
+       - Planning to do more perf test at different QPS and cluster size, find whether 5s is still a valid benchmark for 50K nodes running at 500 QPS
 1. QPS tuning (YingH, Sonya)
     1. Scheduler benchmark test - Yunwen
 1. Issue tracker
