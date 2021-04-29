@@ -107,7 +107,7 @@
        - 5TP/5RP total 50K nodes, RS QPS 100 4/28
            - No failure except pod start up latency too high
            - Pod start up latency maximum out of 5 TPs: p50 2.1s, p90 5.6s, p99 10~13s
-           - Scheduling throughput p50 101~103, max 177~193
+           - Scheduling throughput p50 101 ~ 103, max 177 ~ 193
        - Planning to do more perf test at different QPS and cluster size, find whether 5s is still a valid benchmark for 50K nodes running at 500 QPS
 1. QPS tuning (YingH, Sonya)
     1. Scheduler benchmark test - Yunwen
