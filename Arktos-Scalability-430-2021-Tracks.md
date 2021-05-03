@@ -85,7 +85,27 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (4/29):
+## Current Work in Progress (5/3):
+1. Planning for 530
+    1. Back porting 1.18 scheduler and related changes to master
+       1. Back porting scheduler redo (YingH)
+       1. Apply VM/CommonInfo/Action changes to back porting branch (Yunwen/Hongwei)
+       1. UT pass code merge
+       1. Integration test pass code merge (Yunwen)
+       1. E2E test pass code merge
+    1. Kube up code optimization
+       1. Start proxy at the end (Yunwen)
+       1. TP/RP start concurrently (Hongwei)
+    1. Perf test in various cluster size/scheduler throughput
+       1. 1TP/1RP limit test - throughput 100
+          1. RP size (10K/15K/20K/30K/40K/50K per RP)
+          1. Test throughput limit with fixed pod start up latency (100-200)
+       1. 50K redo
+          1. Log analysis - suspicious errors, latency/Prometheus data check
+          1. Rerun 5TP/5RP RS 100 50K density test
+       1. Test lower scheduler throughput impact on pod start up latency
+       1. Test cluster capacity (60K/80K/100K) with fixed 1TP throughput (GCE resource limited to 80K)
+    1. Benchmark on cluster throughput, pod start up latency for 1TP/1RP, and 50K cluster
 1. 1TP/1RP limit test in SSL mode
     1. 15K density test - done 4/6, QPS 20, pod start up latency p50 1.8s, p99 4.4s
     1. 20K density test - TODO
