@@ -1398,7 +1398,7 @@ All perf tests were categorized as failed, the error is about "pod startup: too 
 | tp-5: zeta   | P50=1850.239194<br>P90=2795.451855<br>P99=5313.685245 | P50=552.022406<br>P90=968.352025<br>P99=3198.598611 | P50=228.804839<br>P90=633.713421<br>P99=790.752315 | P50=1068.138933<br>P90=1846.650674<br>P99=3953.805896 | P50=1170.761784<br>P90=1968.286605<br>P99=4040.982048 |
 
 
-## 05/10/2021 [Scale-out][POC430] 5TP*5RP*10k Nodes with kube-scheduler back-port and qps 50
+## 05/10/2021 [Scale-out][POC430] 5TP*5RP*10k Nodes with kube-scheduler back-port and qps 20
 - Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-05-07-2021 
 ```
 c5b8191 using gcr.io as docker registry for flannel ds
