@@ -1396,3 +1396,40 @@ All perf tests were categorized as failed, the error is about "pod startup: too 
 | tp-3: monkey |P50=1855.818257<br>P90=2851.940355<br>P99=5448.742658 | P50=553.408972<br>P90=979.12302<br>P99=3452.590704 | P50=232.372364<br>P90=632.767138<br>P99=794.225934 | P50=1073.829042<br>P90=1875.766527<br>P99=4114.117808 | P50=1182.986751<br>P90=1986.715327<br>P99=4408.271538 |
 | tp-4: rocket | P50=1846.332609<br>P90=2791.836084<br>P99=5083.07418 | P50=550.495673<br>P90=971.347888<br>P99=3067.141504 | P50=225.548056<br>P90=629.679832<br>P99=790.477229 | P50=1066.170935<br>P90=1852.181959<br>P99=3951.949816 | P50=1170.928675<br>P90=1968.504035<br>P99=4069.780107 |
 | tp-5: zeta   | P50=1850.239194<br>P90=2795.451855<br>P99=5313.685245 | P50=552.022406<br>P90=968.352025<br>P99=3198.598611 | P50=228.804839<br>P90=633.713421<br>P99=790.752315 | P50=1068.138933<br>P90=1846.650674<br>P99=3953.805896 | P50=1170.761784<br>P90=1968.286605<br>P99=4040.982048 |
+
+
+## 05/10/2021 [Scale-out][POC430] 5TP*5RP*10k Nodes with kube-scheduler back-port and qps 50
+- Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-05-07-2021 
+```
+c5b8191 using gcr.io as docker registry for flannel ds
+306a070 set log level 2 for getting pod from api server and starting to schedule pod
+bfe18e4 fix scheduler error: event_recorder.go:55] Could not construct reference to: '<nil>' due to: 'can't reference a nil object'
+0e372a1 fix error: User "system:kube-scheduler" cannot create resource "events"
+73b0517 Make update
+5b25442 Adopting e2e to Arktos
+31fea92 Remove scheduler/algorithm/priorities/util package
+f31a1fb Pick k8s PR 86983 - Remove test/e2e dependency on scheduler/predicates package Due to scheduler backporting make quick-release dependencies. + dup log code to remove cycle dependencies
+6d21b97 Pick k8s PR 81043 - Add new flag for whitelisting node taints Due to scheduler backporting make quick release dependencies.
+1ae12d3 Pick k8s PR 79879 - [e2e] Refactor andMove node related methods to framework/node package [1] Due to scheduler backporting make quick-release dependencies.
+```
+
+- additional env vars
+```
+KUBE_APISERVER_EXTRA_ARGS=--max-mutating-requests-inflight=20000 --max-requests-inflight=40000
+KUBE_CONTROLLER_EXTRA_ARGS=--kube-api-qps=20 --kube-api-burst=30
+KUBE_SCHEDULER_EXTRA_ARGS=--kube-api-qps=300 --kube-api-burst=450
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- logs can be found under GCP project workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/nsch-0-051021-5x5x10k/
+
+- test result
+4 out of 5 perf tests were categorized as failed, the error is about "pod startup: too high latency 99th percentile; expected: 5s"
+```
+arktos: pod startup: too high latency 99th percentile: got 5.867044077s expected: 5s
+henry: pod startup: too high latency 99th percentile: got 5.196532492s expected: 5s
+monkey: pod startup: too high latency 99th percentile: got 5.032303755s expected: 5s
+rocket: pod startup: too high latency 99th percentile: got 5.070993608s expected: 5s
+zeta: PodStartupLatency: perc50: 1.836339261s, perc90: 2.74588857s, perc99: 4.992774884s; threshold 5s
+```
+
+__notes__: as the P99 did not meet the 5s threshold, test cluster was shutdown befor ethe pref test finished and provided the phased details.  No detailed pahse percentile data is available for this run.
