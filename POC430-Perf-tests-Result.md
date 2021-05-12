@@ -1433,3 +1433,71 @@ zeta: PodStartupLatency: perc50: 1.836339261s, perc90: 2.74588857s, perc99: 4.99
 ```
 
 __notes__: as the P99 did not meet the 5s threshold, test cluster was shutdown befor ethe pref test finished and provided the phased details.  No detailed pahse percentile data is available for this run.
+
+## 05/11/2021 [Scale-out][POC430][load test] 2TP*2RP
+- 2 runs were conducted: 2x2x1000, 2x2x500
+- Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-05-07-2021 
+```
+c5b8191 using gcr.io as docker registry for flannel ds
+306a070 set log level 2 for getting pod from api server and starting to schedule pod
+bfe18e4 fix scheduler error: event_recorder.go:55] Could not construct reference to: '<nil>' due to: 'can't reference a nil object'
+0e372a1 fix error: User "system:kube-scheduler" cannot create resource "events"
+73b0517 Make update
+5b25442 Adopting e2e to Arktos
+31fea92 Remove scheduler/algorithm/priorities/util package
+f31a1fb Pick k8s PR 86983 - Remove test/e2e dependency on scheduler/predicates package Due to scheduler backporting make quick-release dependencies. + dup log code to remove cycle dependencies
+6d21b97 Pick k8s PR 81043 - Add new flag for whitelisting node taints Due to scheduler backporting make quick release dependencies.
+1ae12d3 Pick k8s PR 79879 - [e2e] Refactor andMove node related methods to framework/node package [1] Due to scheduler backporting make quick-release dependencies.
+```
+
+- additional env vars
+```
+KUBE_APISERVER_EXTRA_ARGS=--max-mutating-requests-inflight=20000 --max-requests-inflight=40000
+KUBE_CONTROLLER_EXTRA_ARGS=--kube-api-qps=100 --kube-api-burst=150
+KUBE_SCHEDULER_EXTRA_ARGS=--kube-api-qps=300 --kube-api-burst=450
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- logs can be found under GCP project workload-controller-manager on hwdev-1
+
+| run | log path |
+| --- | --- |
+| 2x2x1000 | /home/cloudshare/logs/perf-test/gce-2000/arktos/zz-nsch-load-051121-2 |
+| 2x2x500 | /home/cloudshare/logs/perf-test/gce-1000/arktos/zz-nsch-load-051121-2x500 | 
+
+- test result
+### 2x2x1000 
+#### TP1 result:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+  <testsuite name="ClusterLoaderV2" tests="1" failures="1" errors="0" time="11487.312">
+      <testcase name="testing/load/config.yaml" classname="ClusterLoaderV2" time="11487.312227205">
+          <failure type="Failure">:0&#xA;[measurement call WaitForControlledPodsRunning - WaitForRunningJobs error: 3 objects timed out: Jobs: arktos/bhve08-testns/big-job-0, arktos/tsekhz-testns/big-job-0, a
+rktos/wh9q3w-testns/big-job-0&#xA;measurement call WaitForControlledPodsRunning - WaitForRunningDeployments error: 82 objects timed out: Deployments: arktos/wcco24-testns/big-deployment-0, ...&#xA;:0</failure>
+      </testcase>
+  </testsuite>
+```
+#### TP2 result:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+  <testsuite name="ClusterLoaderV2" tests="1" failures="1" errors="0" time="11580.124">
+      <testcase name="testing/load/config.yaml" classname="ClusterLoaderV2" time="11580.124257062">
+          <failure type="Failure">:0&#xA;[measurement call WaitForControlledPodsRunning - WaitForRunningStatefulSets error: 1 objects timed out: StatefulSets: zeta/vbvof8-testns/medium-statefulset-0&#xA;measurement call WaitForControlledPodsRunning - WaitForRunningJobs error: 3 objects timed out: Jobs: zeta/8xxd65-testns/big-job-0, zeta/vbvof8-testns/big-job-0, zeta/gamv0v-testns/big-job-0&#xA;measurement call Wa
+itForControlledPodsRunning - WaitForRunningDeployments error: 80 objects timed out: Deployments: zeta/8xxd65-testns/small-deployment-192, zeta/mkvuxg-testns/small-deployment-201,...&#xA;:0</failure>
+      </testcase>
+  </testsuite>
+```
+### 2x2x500
+#### TP1 result
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+  <testsuite name="ClusterLoaderV2" tests="1" failures="0" errors="0" time="3463.166">
+      <testcase name="testing/load/config.yaml" classname="ClusterLoaderV2" time="3463.166822904"></testcase>
+  </testsuite>
+```
+#### TP2 result
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+  <testsuite name="ClusterLoaderV2" tests="1" failures="0" errors="0" time="3452.244">
+      <testcase name="testing/load/config.yaml" classname="ClusterLoaderV2" time="3452.244286134"></testcase>
+  </testsuite>
+```
