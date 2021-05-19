@@ -1501,3 +1501,36 @@ itForControlledPodsRunning - WaitForRunningDeployments error: 80 objects timed o
       <testcase name="testing/load/config.yaml" classname="ClusterLoaderV2" time="3452.244286134"></testcase>
   </testsuite>
 ```
+
+## 05/18/2021 [Scale-out][POC430] 1TP*1RP*10k QPS=100 with beefy Nodes
+- Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/commits/poc-perftest-05-12-2021 
+```
+4c9d8e6 Merge branch 'poc-perftest-05-12-2021' of github.com:futurewei-cloud/arktos-perftest into poc-perftest-05-12-2021
+e118382 fix prometheus config to include haproxy metrics
+3661999 Merge pull request #3 from futurewei-cloud/poc-530-bugfix
+a3be808 Multiple RP support - bug fix - clone nodeInfo with rpId
+3f0ae90 suppor running test without proxy
+34dfa1c add perf test log on pod watchphase time
+c5b8191 using gcr.io as docker registry for flannel ds
+306a070 set log level 2 for getting pod from api server and starting to schedule pod
+bfe18e4 fix scheduler error: event_recorder.go:55] Could not construct reference to: '<nil>' due to: 'can't reference a nil object'
+0e372a1 fix error: User "system:kube-scheduler" cannot create resource "events"
+```
+
+- additional env vars
+```
+KUBE_APISERVER_EXTRA_ARGS=--max-mutating-requests-inflight=20000 --max-requests-inflight=40000
+KUBE_CONTROLLER_EXTRA_ARGS=--kube-api-qps=100 --kube-api-burst=150
+KUBE_SCHEDULER_EXTRA_ARGS=--kube-api-qps=300 --kube-api-burst=450
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- logs can be found under GCP project workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/nsch-0-051821-1x1x10k
+
+- test result
+
+note: latency phase result matters; saturation result is for comparison only.
+
+| phase      | pod_startup(ms) | create_to_schedule(ms) |  schedule_to_run(ms) | run_to_watch(ms) | schedule_to_watch(ms) |
+| ---        | ---             | ---                    |  ---                 | ---              | ---                   |
+| latency    | P50=5986.797082<br>P90=12996.857487<br>P99=17235.833315 | P50=2453.315508<br>P90=8944.166244<br>P99=12541.101644 | P50=333.268347<br>P90=1518.502915<br>P99=6886.235872 | P50=1616.268668<br>P90=6600.878544<br>P99=13530.30464 | P50=2173.242578<br>P90=7704.447692<br>P99=14058.991634 |
+| saturation | P50=5732.359363<br>P90=14717.009754<br>P99=22845.228988 | P50=2487.577673<br>P90=7886.694697<br>P99=11946.419999 | P50=460.683258<br>P90=4169.029698<br>P99=10944.47924 |P50=2384.142823<br>P90=9490.870161<br>P99=15354.882272 | P50=1640.487808<br>P90=5704.072983<br>P99=12238.890083 | 
