@@ -37,7 +37,7 @@
     - [x] Use a dedicated kube-client to talk to the resource manager.
     - [x] Use multiple kube-clients to connect to multiple tenant partitions.
     - [x] Track the mapping between tenant ID and kube-clients.
-    - [ ] Use the right kube-client to do CRUD for all objects (To verify)
+    - [x] Use the right kube-client to do CRUD for all objects (To verify)
 1. Controllers
     - Node controllers (in resource partition)
         - [x] Use a dedicated kube-client to talk to the resource manager.
@@ -66,12 +66,12 @@
         - [ ] How to talk to node in perf test (Hongwei)
     - Kubemark
         - [x] Support 2 TP scale out cluster set up, insecure (0.7)
-        - [ ] Support 2 TP scale out cluster set up, secure mode
-        - [ ] Support 2 TP, 2 RP scale out cluster set up, secure mode
+        - [x] Support 2 TP scale out cluster set up, secure mode
+        - [x] Support 2 TP, 2 RP scale out cluster set up, secure mode
     - Kube-up
         - [ ] Support for scale out (current only kubemark support scale out)
 1. Performance test
-    - [ ] Single RP capacity test (>= 25K, preparing for 25Kx2 goal)
+    - [x] Single RP capacity test (>= 25K, preparing for 25Kx2 goal)
     - [ ] QPS optimization (x2, x3, x4, etc. in density test)
     - Regular density test for 10K single cluster, 10Kx2. Each will be done after 500 node test
         - [ ] 2TP (10K), 1RP (20K), 20K density test, secure mode
