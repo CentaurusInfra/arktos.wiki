@@ -85,18 +85,22 @@
         - [x] Migrated from metrics server to Prometheus
         - [ ] Get correct API responsiveness data
 
-## Current Work in Progress (5/21):
-1. Back porting 1.18 scheduler and related changes to master
-   1. Back porting scheduler redo - done
-   1. Apply VM/CommonInfo/Action changes to back porting branch - WIP (Yunwen)
-   1. UT pass code merge - currently all UT passing on merging branch
-   1. Integration test - WIP (Hongwei)
-   1. E2E test pass code merge
+## Current Work in Progress (6/1):
+1. CR back ported 1.18 scheduler and related changes to master
+   1. Multiple RP code change:
+       1. KCM/Scheduler/Kubelet - Hongwei
+       1. Kubeup/kubemark - Hongwei
+       1. Script (arkto scale out) - Yunwen
+       1. Perf test - Ying H.
+   1. Apply VM/CommonInfo/Action changes to back porting branch - Ying H.
+   1. Partial Runtime support - Yunwen
+   1. Multi tenancy - Yunwen
+   1. Integration test - Ying/Yunwen/Hongwei
+   1. K8s code - Hongwei - hold
 1. Perf test
-    1. 50K redo (Currently 6s. Waiting for rerun in master after code merge)
-    1. 1TP/1RP limit test in SSL mode
-        1. 15K density test - done 4/6, QPS 20, pod start up latency p50 1.8s, p99 4.4s
-        1. 20K density test - TODO
+    1. 50K density redo (Currently 6s. Waiting for rerun in master after code merge) (QPS 20)
+    1. Scale up 8K density test
+    1. 1TP/1RP 10K load test
 1. Issue tracker
     1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
     1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token - Yunwen master [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
@@ -190,6 +194,9 @@
     1. Change scheduler PVC binder code to support multiple RPs - (3/31) [PR 1063](https://github.com/CentaurusInfra/arktos/pull/1063) [Issue 1059](https://github.com/CentaurusInfra/arktos/issues/1059)
 
 ## Tasks on hold
+1. 1TP/1RP limit test
+    1. 15K density test - done 4/6, QPS 20, pod start up latency p50 1.8s, p99 4.4s
+    1. 20K density test - TODO (4/22 failed on start up latency)
 1. Metrics platform migration
 1. Regression fix
     1. 500 nodes load run finished with error: DaemonSets timeout [Issue 1007](https://github.com/CentaurusInfra/arktos/issues/1008)
