@@ -95,7 +95,7 @@
    1. Apply VM/CommonInfo/Action changes to back porting branch - Ying H.
    1. Partial Runtime support - Yunwen
    1. Multi tenancy - Yunwen
-   1. Integration test - Ying/Yunwen/Hongwei
+   1. Integration test - Ying/Yunwen/Hongwei (2 reviewers each commit)
    1. K8s code - Hongwei - hold
 1. Perf test
     1. 50K density redo (Currently 6s. Waiting for rerun in master after code merge) (QPS 20)
