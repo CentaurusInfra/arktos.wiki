@@ -99,8 +99,8 @@
    1. K8s code - Hongwei - hold
 1. Perf test
     1. 50K density redo (Currently 6s. Waiting for rerun in master after code merge) (QPS 20)
-    1. Scale up 8K density test
     1. 1TP/1RP 10K load test
+    1. Scale up 8K density test (optional)
 1. Issue tracker
     1. Kubelet failed to upload events due to authorization error - Yunwen [Issue 1046](https://github.com/CentaurusInfra/arktos/issues/1046)
     1. KCM (deployment controller) on TP cluster failed to sync up deployment with its token - Yunwen master [Issue 1039](https://github.com/CentaurusInfra/arktos/issues/1039)
