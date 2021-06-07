@@ -24,6 +24,8 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 
 ### Perf test tool
 * Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
+    * Start proxy at the end
+    * TP/RP start concurrently
 * Metrics platform migration
     * Complete migration from metrics server to Prometheus [PR #980](https://github.com/CentaurusInfra/arktos/pull/980)
     * Get correct API responsiveness data
