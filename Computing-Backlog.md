@@ -2,7 +2,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 
 # Scalabity
 ## Features
-### Framework
+### Scaleout Framework
 * Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
     * Is this part of Centaurus Summer Camp project?
 * Daemonset handling in RP
@@ -10,12 +10,13 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 * System partition pod handling
 
 ### Cluster size
-* Overall cluster size >= 100K
-* 1TP/1RP cluster capacity
-    * Verified 1TP/1RP QPS 20, 15K cluster passed density test (4/6/2021)
-* Upper limit for single TP
-* Upper limit for single RP
-    * Idle RP can have 40K nodes
+* Scale out 
+    * Overall cluster size >= 100K
+    * Upper limit for 1TP/1RP cluster capacity
+        * Verified 1TP/1RP QPS 20, 15K cluster passed density test (4/6/2021 pod start up latency p50 1.8s, p99 4.4s)
+    * Variation of TP/RP combination
+* Scale up
+    * Cluster size >= 10K
 
 ### Throughput
 * W/O pod start up latency loss (<5s), improve cluster throughput
