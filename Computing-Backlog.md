@@ -15,7 +15,15 @@ This page list features/issues that will be addressed in Centaurus Arktos.
     * Release v0.8 support 100 QPS (20 per TP) with pod start up latency < 6s
 
 ## Issues
+### Perf test tool
+* perftest/cloudloader2 to support multiple TP/RP clusters in getting node resources [#1101](https://github.com/CentaurusInfra/arktos/issues/1101)
+* 
 
+### Unknown
+* Binding error in large scale perf runs [#1089](https://github.com/CentaurusInfra/arktos/issues/1089)
+
+### Scheduler backporting leftover
+* Arktos needs migrate CSINodeInfo to GA [#1099](https://github.com/CentaurusInfra/arktos/issues/1099)
 
 # Runtime
 ## Features
@@ -26,8 +34,14 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ## Features
 
 ## Issues
+* Pod Affinity check should use tenant-namespace-podName to compare pods. [#1100](https://github.com/CentaurusInfra/arktos/issues/1100)
 
 # Network
 ## Features
 
 ## Issues
+
+# Dev Tools/Script
+### Issues
+* Refactor arktos-up/scale-out script to share common code [#1098] (https://github.com/CentaurusInfra/arktos/issues/1098)
+* hack/arktos-worker-up.sh does not get network plugin installed [#1067](https://github.com/CentaurusInfra/arktos/issues/1067)
