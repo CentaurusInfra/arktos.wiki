@@ -5,6 +5,9 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ### Framework
 * Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
     * Is this part of Centaurus Summer Camp project?
+* Daemonset handling in RP
+* Dynamic add/delete TP/RP
+* System partition pod handling
 
 ### Cluster size
 * Overall cluster size >= 100K
@@ -20,11 +23,14 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 
 ### Perf test tool
 * Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
+* Metrics platform migration
+    * Complete migration from metrics server to Prometheus [PR #980](https://github.com/CentaurusInfra/arktos/pull/980)
+    * Get correct API responsiveness data
 
 ## Issues
 ### Perf test tool
 * perftest/cloudloader2 to support multiple TP/RP clusters in getting node resources [#1101](https://github.com/CentaurusInfra/arktos/issues/1101)
-* 
+* Excessive pod start up latency in 50K density test [# 1102](https://github.com/CentaurusInfra/arktos/issues/1102)
 
 ### Unknown
 * Binding error in large scale perf runs [#1089](https://github.com/CentaurusInfra/arktos/issues/1089)
