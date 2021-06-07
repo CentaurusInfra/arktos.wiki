@@ -43,6 +43,13 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 
 # Runtime
 ## Features
+* Baremetal provision
+* Container encapsulate VM - refactor
+* Secure Container virtualization
+    * gvisor
+    * Microsoft 2019 DX
+    * Kata 
+* Check [VM and Resource Utilization Roadmap#Post 730-2020](https://github.com/CentaurusInfra/arktos/wiki/VM-and-Resource-Utilization-Roadmap)
 
 ## Issues
 
