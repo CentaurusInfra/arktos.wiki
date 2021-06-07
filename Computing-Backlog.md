@@ -4,29 +4,29 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ## Features
 ### Scaleout Framework
 * Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
-    * Is this part of Centaurus Summer Camp project?
-* Daemonset handling in RP
-* Dynamic add/delete TP/RP
-* System partition pod handling
+    * ClickToCloud
+* Daemonset handling in RP - 930 system tenant only, multi-tenancy daemonset out of scope
+* Dynamic add/delete TP/RP - post 2021
+* System partition pod handling - design 930
 
 ### Cluster size
 * Scale out 
-    * Overall cluster size >= 100K
-    * Upper limit for 1TP/1RP cluster capacity
+    * Overall cluster size >= 100K - post 930
+    * Upper limit for 1TP/1RP cluster capacity 930
         * Verified 1TP/1RP QPS 20, 15K cluster passed density test (4/6/2021 pod start up latency p50 1.8s, p99 4.4s)
-    * Variation of TP/RP combination
-* Scale up
+    * Minimum TP/RP combination for 50K nodes 930
+* Scale up - post 930
     * Cluster size >= 10K
 
-### Throughput
+### Throughput 930
 * W/O pod start up latency loss (<5s), improve cluster throughput
     * Release v0.8 support 100 QPS (20 per TP) with pod start up latency < 6s
 
 ### Perf test tool
 * Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
     * Start proxy at the end
-    * TP/RP start concurrently
-* Metrics platform migration
+    * TP/RP start concurrently (TBD)
+* Metrics platform migration - post 930
     * Complete migration from metrics server to Prometheus [PR #980](https://github.com/CentaurusInfra/arktos/pull/980)
     * Get correct API responsiveness data
 
@@ -38,7 +38,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ### Unknown
 * Binding error in large scale perf runs [#1089](https://github.com/CentaurusInfra/arktos/issues/1089)
 
-### Scheduler backporting leftover
+### Scheduler backporting leftover (TBD)
 * Arktos needs migrate CSINodeInfo to GA [#1099](https://github.com/CentaurusInfra/arktos/issues/1099)
 
 # Runtime
