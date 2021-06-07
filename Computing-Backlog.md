@@ -41,7 +41,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ### Scheduler backporting leftover (TBD)
 * Arktos needs migrate CSINodeInfo to GA [#1099](https://github.com/CentaurusInfra/arktos/issues/1099)
 
-# Runtime
+# Runtime - post 930
 ## Features
 * Baremetal provision
 * Container encapsulate VM - refactor
@@ -55,14 +55,14 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 
 # Multi Tenancy
 ## Features
+* Support multi-tenancy network
 
 ## Issues
-* Pod Affinity check should use tenant-namespace-podName to compare pods. [#1100](https://github.com/CentaurusInfra/arktos/issues/1100)
+* Pod Affinity check should use tenant-namespace-podName to compare pods. [#1100](https://github.com/CentaurusInfra/arktos/issues/1100) (TBD)
 
 # Network
 ## Features
-
-## Issues
+* Mizar integration
 
 # Dev Tools/Script
 ### Issues
