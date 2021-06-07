@@ -2,6 +2,10 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 
 # Scalabity
 ## Features
+### Framework
+* Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
+    * Is this part of Centaurus Summer Camp project?
+
 ### Cluster size
 * Overall cluster size >= 100K
 * 1TP/1RP cluster capacity
@@ -13,6 +17,9 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ### Throughput
 * W/O pod start up latency loss (<5s), improve cluster throughput
     * Release v0.8 support 100 QPS (20 per TP) with pod start up latency < 6s
+
+### Perf test tool
+* Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
 
 ## Issues
 ### Perf test tool
