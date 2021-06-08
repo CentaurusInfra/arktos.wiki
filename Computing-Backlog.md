@@ -15,6 +15,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 * Scale out 
     * Upper limit for 1TP/1RP cluster capacity 930 - YingH.
         * Verified 1TP/1RP QPS 20, 15K cluster passed density test (4/6/2021 pod start up latency p50 1.8s, p99 4.4s)
+        * Consider enable affinity (10%?) in density test for production environment prediction - not for regular perf test
     * Minimum TP/RP combination for 50K nodes 930 - YingH.
     * Overall cluster size >= 100K - post 930
 * Scale up - post 930
