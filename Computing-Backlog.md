@@ -3,18 +3,18 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 # Scalabity
 ## Features
 ### Scaleout Framework
+* Daemonset handling in RP - 930 system tenant only, multi-tenancy daemonset out of scope
+* System partition pod handling - design 930
+* Dynamic add/delete TP/RP - post 2021
 * Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
     * ClickToCloud
-* Daemonset handling in RP - 930 system tenant only, multi-tenancy daemonset out of scope
-* Dynamic add/delete TP/RP - post 2021
-* System partition pod handling - design 930
 
 ### Cluster size
 * Scale out 
-    * Overall cluster size >= 100K - post 930
     * Upper limit for 1TP/1RP cluster capacity 930
         * Verified 1TP/1RP QPS 20, 15K cluster passed density test (4/6/2021 pod start up latency p50 1.8s, p99 4.4s)
     * Minimum TP/RP combination for 50K nodes 930
+    * Overall cluster size >= 100K - post 930
 * Scale up - post 930
     * Cluster size >= 10K
 
@@ -24,19 +24,26 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 
 ### Perf test tool
 * Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
-    * Start proxy at the end
+    * Start proxy at the end (Yunwen - WIP)
     * TP/RP start concurrently (TBD)
 * Metrics platform migration - post 930
     * Complete migration from metrics server to Prometheus [PR #980](https://github.com/CentaurusInfra/arktos/pull/980)
     * Get correct API responsiveness data
 
-## Issues
-### Perf test tool
+### Issues
+#### Check
 * perftest/cloudloader2 to support multiple TP/RP clusters in getting node resources [#1101](https://github.com/CentaurusInfra/arktos/issues/1101)
-* Excessive pod start up latency in 50K density test [# 1102](https://github.com/CentaurusInfra/arktos/issues/1102)
-
-### Unknown
+* Failed to change ttl annotation for hollow-node [# 1054](https://github.com/CentaurusInfra/arktos/issues/1054)
 * Binding error in large scale perf runs [#1089](https://github.com/CentaurusInfra/arktos/issues/1089)
+* GC controller queries its own master nodes' lease info and cause 404 error in haproxy [#1047](https://github.com/CentaurusInfra/arktos/issues/1047)
+* fix usage of KubeTPClients[0] in kubelet for scale-out [#974](https://github.com/CentaurusInfra/arktos/issues/974)
+* load test failed time-out to waiting for pods using volumes to be running [#978](https://github.com/CentaurusInfra/arktos/issues/978)
+
+#### Parking
+* Excessive pod start up latency in 50K density test [# 1102](https://github.com/CentaurusInfra/arktos/issues/1102)
+* secret not found in kubelet [system tenant only [#1052](https://github.com/CentaurusInfra/arktos/issues/1052) - low (local)
+* pod scheduler reported bound successfully but not appear in local [system tenant only] [#1049](https://github.com/CentaurusInfra/arktos/issues/1049) - system pod handling
+* 500 nodes load run finished with error: DaemonSets timeout [#1007](https://github.com/CentaurusInfra/arktos/issues/1007)
 
 ### Scheduler backporting leftover (TBD)
 * Arktos needs migrate CSINodeInfo to GA [#1099](https://github.com/CentaurusInfra/arktos/issues/1099)
@@ -65,7 +72,10 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 * Mizar integration
 * Alcor integration (TBD)
 
-# Dev Tools/Script
+# Dev Tools/Script - post 930
 ### Issues
 * Refactor arktos-up/scale-out script to share common code [#1098] (https://github.com/CentaurusInfra/arktos/issues/1098)
 * hack/arktos-worker-up.sh does not get network plugin installed [#1067](https://github.com/CentaurusInfra/arktos/issues/1067)
+* cleanup unused /tmp/xxx-ip.txt entries in kubemark scripts [#1018](https://github.com/CentaurusInfra/arktos/issues/1018)
+* revisit controls on HAPROXY and Backend API servers secure/insecure mode [#1016](https://github.com/CentaurusInfra/arktos/issues/1016)
+* Make arktos-scaleout-up script run on a single dev vm (one-box) similar to arktos-up [#999](https://github.com/CentaurusInfra/arktos/issues/999)
