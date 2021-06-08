@@ -63,6 +63,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 # Network
 ## Features
 * Mizar integration
+* Alcor integration (TBD)
 
 # Dev Tools/Script
 ### Issues
