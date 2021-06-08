@@ -3,39 +3,39 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 # Scalabity
 ## Features
 ### Scaleout Framework
-* Daemonset handling in RP - 930 system tenant only, multi-tenancy daemonset out of scope
-* System partition pod handling - design 930
+* Daemonset handling in RP - 930 system tenant only, multi-tenancy daemonset out of scope - Hongwei
+* System partition pod handling - design 930 - YingH.
 * Dynamic add/delete TP/RP - post 2021
 * Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
     * ClickToCloud
 
 ### Cluster size
 * Scale out 
-    * Upper limit for 1TP/1RP cluster capacity 930
+    * Upper limit for 1TP/1RP cluster capacity 930 - YingH.
         * Verified 1TP/1RP QPS 20, 15K cluster passed density test (4/6/2021 pod start up latency p50 1.8s, p99 4.4s)
-    * Minimum TP/RP combination for 50K nodes 930
+    * Minimum TP/RP combination for 50K nodes 930 - YingH.
     * Overall cluster size >= 100K - post 930
 * Scale up - post 930
     * Cluster size >= 10K
 
 ### Throughput 930
-* W/O pod start up latency loss (<5s), improve cluster throughput
+* W/O pod start up latency loss (<5s), improve cluster throughput - YingH/Yunwen/Hongwei
     * Release v0.8 support 100 QPS (20 per TP) with pod start up latency < 6s
 
 ### Perf test tool
 * Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
     * Start proxy at the end (Yunwen - WIP)
-    * TP/RP start concurrently (TBD)
+    * TP/RP start concurrently (Hongwei - TODO)
 * Metrics platform migration - post 930
     * Complete migration from metrics server to Prometheus [PR #980](https://github.com/CentaurusInfra/arktos/pull/980)
     * Get correct API responsiveness data
 
 ### Issues
 #### Check
-* perftest/cloudloader2 to support multiple TP/RP clusters in getting node resources [#1101](https://github.com/CentaurusInfra/arktos/issues/1101)
-* Failed to change ttl annotation for hollow-node [# 1054](https://github.com/CentaurusInfra/arktos/issues/1054)
-* Binding error in large scale perf runs [#1089](https://github.com/CentaurusInfra/arktos/issues/1089)
-* GC controller queries its own master nodes' lease info and cause 404 error in haproxy [#1047](https://github.com/CentaurusInfra/arktos/issues/1047)
+* perftest/cloudloader2 to support multiple TP/RP clusters in getting node resources [#1101](https://github.com/CentaurusInfra/arktos/issues/1101) - Yunwen
+* Failed to change ttl annotation for hollow-node [# 1054](https://github.com/CentaurusInfra/arktos/issues/1054) - YingH.
+* Binding error in large scale perf runs [#1089](https://github.com/CentaurusInfra/arktos/issues/1089) - YingH.
+* GC controller queries its own master nodes' lease info and cause 404 error in haproxy [#1047](https://github.com/CentaurusInfra/arktos/issues/1047) - Yunwen
 * fix usage of KubeTPClients[0] in kubelet for scale-out [#974](https://github.com/CentaurusInfra/arktos/issues/974)
 * load test failed time-out to waiting for pods using volumes to be running [#978](https://github.com/CentaurusInfra/arktos/issues/978)
 
