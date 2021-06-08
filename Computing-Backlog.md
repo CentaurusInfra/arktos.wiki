@@ -28,6 +28,10 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 * Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
     * Start proxy at the end (Yunwen - WIP)
     * TP/RP start concurrently (Hongwei - TODO)
+* Support VM scheduling in density test - TBD
+    * Simulate delay only?
+    * What to test
+    * Cluster size?
 * Metrics platform migration - post 930
     * Complete migration from metrics server to Prometheus [PR #980](https://github.com/CentaurusInfra/arktos/pull/980)
     * Get correct API responsiveness data
