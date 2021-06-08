@@ -5,6 +5,8 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ### Scaleout Framework
 * Daemonset handling in RP - 930 system tenant only, multi-tenancy daemonset out of scope - Hongwei
 * System partition pod handling - design 930 - YingH.
+* Scheduler benchmark - TBD
+* Burst scheduling support - TBD
 * Dynamic add/delete TP/RP - post 2021
 * Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
     * ClickToCloud
