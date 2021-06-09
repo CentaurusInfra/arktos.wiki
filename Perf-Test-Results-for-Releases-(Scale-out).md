@@ -1,12 +1,15 @@
 ## Release v0.8 (2021-06-04)
 
-- Density test for 50K cluster with 5TP/5RP
-- Test env exports:
+- Density test for 50K nodes with 5TP/5RP, each RP with 10K nodes, along with 1 GW ( implemented with HAproxy in v0.8)
+
+- 5 tenants in test, one on each TP, sharing all 5 RP resources, namely tenant arktos, henry, monkey, rocket and zeta
+
+- Test was run on GCE
+- Test run with kubemark ( with slight modification in Arktos to support multiple RP/TPs ), with exports as below:
 ```
 > export KUBEMARK_NUM_NODES=10000 NUM_NODES=510 SCALEOUT_TP_COUNT=5 SCALEOUT_RP_COUNT=5 RUN_PREFIX=arktos-060121-50k
 > export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB KUBE_GCE_ZONE=us-central1-b MASTER_SIZE=n1-highmem-96 NODE_SIZE=n1-highmem-16 NODE_DISK_SIZE=1000GB GOPATH=$HOME/go KUBE_GCE_ENABLE_IP_ALIASES=true KUBE_GCE_PRIVATE_CLUSTER=true CREATE_CUSTOM_NETWORK=true KUBE_GCE_INSTANCE_PREFIX=${RUN_PREFIX} KUBE_GCE_NETWORK=${RUN_PREFIX} ENABLE_KCM_LEADER_ELECT=false ENABLE_SCHEDULER_LEADER_ELECT=false ETCD_QUOTA_BACKEND_BYTES=8589934592 SHARE_PARTITIONSERVER=false LOGROTATE_FILES_MAX_COUNT=200 LOGROTATE_MAX_SIZE=200M KUBE_ENABLE_APISERVER_INSECURE_PORT=true KUBE_ENABLE_PROMETHEUS_DEBUG=true KUBE_ENABLE_PPROF_DEBUG=true TEST_CLUSTER_LOG_LEVEL=--v=2 HOLLOW_KUBELET_TEST_LOG_LEVEL=--v=2 SCALEOUT_CLUSTER=true 
 ```
-- 5 tenants in test, one on each TP, sharing all 5 RP resources, namely tenant arktos, henry, monkey, rocket and zeta
 
 - Log: sonyadev4:/home/sonyali/logs/perf-test/gce-50k/arktos/arktos-060321-50k-qps20
 - Test result
@@ -36,6 +39,7 @@
 - Details, pod start-up latency break-up for each tenant:
 ```
 Arktos	Henry	Monkey	Rocket	Zeta
+
 sonyali@sonyadev4:~/go/src/k8s.io/arktos$ cat ~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/arktos/PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:12\:54Z.json 
 {
   "version": "1.0",
@@ -97,7 +101,8 @@ sonyali@sonyadev4:~/go/src/k8s.io/arktos$ cat ~/logs/perf-test/gce-50k/arktos/ar
     }
   ]
 }
- 	sonyali@sonyaperf-4:~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/henry$ cat PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:22\:59Z.json 
+
+sonyali@sonyaperf-4:~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/henry$ cat PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:22\:59Z.json 
 {
   "version": "1.0",
   "dataItems": [
@@ -158,7 +163,8 @@ sonyali@sonyadev4:~/go/src/k8s.io/arktos$ cat ~/logs/perf-test/gce-50k/arktos/ar
     }
   ]
 }
- 	sonyali@sonyaperf-3:~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/monkey$ cat PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:26\:24Z.json 
+
+sonyali@sonyaperf-3:~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/monkey$ cat PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:26\:24Z.json 
 {
   "version": "1.0",
   "dataItems": [
@@ -219,7 +225,8 @@ sonyali@sonyadev4:~/go/src/k8s.io/arktos$ cat ~/logs/perf-test/gce-50k/arktos/ar
     }
   ]
 }
- 	sonyali@sonyaperf2:~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/rocket$ cat PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:26\:40Z.json 
+
+sonyali@sonyaperf2:~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/rocket$ cat PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:26\:40Z.json 
 {
   "version": "1.0",
   "dataItems": [
@@ -280,7 +287,8 @@ sonyali@sonyadev4:~/go/src/k8s.io/arktos$ cat ~/logs/perf-test/gce-50k/arktos/ar
     }
   ]
 }
- 	sonyali@sonyaperf1:~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/zeta$ cat PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:28\:17Z.json 
+
+sonyali@sonyaperf1:~/logs/perf-test/gce-50k/arktos/arktos-060121-50k/zeta$ cat PodStartupLatency_PodStartupLatency_density_2021-06-04T13\:28\:17Z.json 
 {
   "version": "1.0",
   "dataItems": [
