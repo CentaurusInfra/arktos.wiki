@@ -2,7 +2,7 @@
 
 - Density test for 50K nodes with 5TP/5RP, each RP with 10K nodes, along with 1 GW ( implemented with HAproxy in v0.8)
 
-- 5 tenants in test, one on each TP, sharing all 5 RP resources, namely tenant arktos, henry, monkey, rocket and zeta
+- 5 tenants in test, one on each TP, sharing all 5 RP resources, namely tenant arktos, henry, monkey, rocket and zeta. By design in Arktos, tenant's pod objects were created in its assigned TP cluster, and the pods were distributed cross all 5 TPs.
 
 - Test was run on GCE. The test env consist of 10 n1-highmem-96 ( 96 vCPUs and 624G RAM ) for the 10 TP/RP cluster masters, 1 n1-highmem-96 for the Gateway and 510 n1-highmem-16 machines for the 50K simulated hollow-nodes in test.
 
