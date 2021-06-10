@@ -4,7 +4,7 @@
 
 - 5 tenants in test, one on each TP, sharing all 5 RP resources, namely tenant arktos, henry, monkey, rocket and zeta. By design in Arktos, tenant's pod objects were created in its assigned TP cluster, and the pods were distributed cross all 5 TPs.
 
-- Test was run on GCE. The test env consists of 10 n1-highmem-96 ( 96 vCPUs and 624G RAM ) for the 10 TP/RP cluster masters, 1 n1-highmem-96 for the Gateway and 510 n1-highmem-16 machines for the 50K simulated hollow-nodes in test.
+- Test was run on GCE. The test env consists of 10 n1-highmem-96 ( 96 vCPUs and 624G RAM ) for the 10 TP/RP cluster masters, 1 n1-highmem-96 for the Gateway and 510 n1-highmem-16 (16 vCPUs and 104 GB RAM ) machines for the 50K simulated hollow-nodes in test.
 
 - Test run with kubemark ( with slight modification in Arktos to support multiple RP/TPs ), with exports as below, where the KUBEMARK_NUM_NODES is number of simulated nodes per RP cluster, and NUM_NODES is the physical nodes in the GCE test env to run those simulated nodes in Arktos RP clusters.
 
