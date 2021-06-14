@@ -5,8 +5,11 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ### Scaleout Framework
 * Daemonset handling in RP - 930 system tenant only, multi-tenancy daemonset out of scope - Hongwei
 * System partition pod handling - design 930 - YingH.
-* Scheduler benchmark - TBD
-* Burst scheduling support - TBD
+* Scheduler benchmark - by usage requirement
+* Burst scheduling support
+    * 930 QPS 40 per 10K cluster only
+        * 1TP/1RP QPS 40
+        * 50K cluster QPS 200: 5TP/5RP, 3TP/4RP possible < 200
 * Dynamic add/delete TP/RP - post 2021
 * Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
     * ClickToCloud
@@ -15,7 +18,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 * Scale out 
     * Upper limit for 1TP/1RP cluster capacity 930 - YingH.
         * Verified 1TP/1RP QPS 20, 15K cluster passed density test (4/6/2021 pod start up latency p50 1.8s, p99 4.4s)
-        * Consider enable affinity (10%?) in density test for production environment prediction - not for regular perf test
+        * Consider enable affinity (10%?) in density test for production environment prediction - not for regular perf test - post 930
     * Minimum TP/RP combination for 50K nodes 930 - YingH.
     * Overall cluster size >= 100K - post 930
 * Scale up - post 930
@@ -29,7 +32,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 * Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
     * Start proxy at the end (Yunwen - WIP)
     * TP/RP start concurrently (Hongwei - TODO)
-* Support VM scheduling in density test - TBD
+* Support VM scheduling in density test - post 930
     * Simulate delay only?
     * What to test
     * Cluster size?
