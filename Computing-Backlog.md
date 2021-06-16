@@ -7,7 +7,8 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 * System partition pod handling - design 930 - YingH.
     * Current system tenant objects are saved in ETCD all with "system" as a part of the directory. Customize system object etcd directory is possible
     * Proposal: each TP has its own system objects, not sharing with other TPs. This will not have single point of failure issue or data population issue
-        * Need to check whether it is possible to have multiple system pods from different TP deployed on same VM and causing confliction: case by case. Currently we only have system dns pod, they can be deployed to same VM as long as there is no storage confliction.
+        * Need to check whether it is possible to have multiple system pods from different TP deployed on same VM and causing confliction: case by case.
+            * Currently we only have system dns pods and virtlet pods. DNS pods can be deployed to same VM as long as there is no storage confliction. Need to check virtlet pods.
 * Scheduler benchmark - by usage requirement
 * Burst scheduling support
     * 930 QPS 40 per 10K cluster only
