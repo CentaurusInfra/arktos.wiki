@@ -35,7 +35,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 
 ### Perf test tool
 * Refactor cluster up script, make cluster start up parallel, reduce cluster up time [#1036](https://github.com/CentaurusInfra/arktos/issues/1036)
-    * Start proxy at the end (Yunwen - WIP)
+    * Start proxy at the end (Yunwen - Done [PR 1105](https://github.com/CentaurusInfra/arktos/pull/1105))
     * TP/RP start concurrently (Hongwei - TODO)
 * Support VM scheduling in density test - post 930
     * Simulate delay only?
@@ -48,9 +48,10 @@ This page list features/issues that will be addressed in Centaurus Arktos.
 ### Issues
 #### Check
 * perftest/cloudloader2 to support multiple TP/RP clusters in getting node resources [#1101](https://github.com/CentaurusInfra/arktos/issues/1101) - Yunwen
-* Failed to change ttl annotation for hollow-node [# 1054](https://github.com/CentaurusInfra/arktos/issues/1054) - YingH.
+* Failed to change ttl annotation for hollow-node [# 1054](https://github.com/CentaurusInfra/arktos/issues/1054) - Resolved
 * Binding error in large scale perf runs [#1089](https://github.com/CentaurusInfra/arktos/issues/1089) - YingH.
-* GC controller queries its own master nodes' lease info and cause 404 error in haproxy [#1047](https://github.com/CentaurusInfra/arktos/issues/1047) - Yunwen
+* GC controller queries its own master nodes' lease info and cause 404 error in haproxy [#1047](https://github.com/CentaurusInfra/arktos/issues/1047) - Resolved
+* GC node lease object in Arktos [#1106](https://github.com/CentaurusInfra/arktos/issues/1106)
 * fix usage of KubeTPClients[0] in kubelet for scale-out [#974](https://github.com/CentaurusInfra/arktos/issues/974)
 * load test failed time-out to waiting for pods using volumes to be running [#978](https://github.com/CentaurusInfra/arktos/issues/978)
 
