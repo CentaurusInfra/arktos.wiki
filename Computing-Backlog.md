@@ -17,7 +17,7 @@ This page list features/issues that will be addressed in Centaurus Arktos.
     * Post 930 distribute VM allocation, VM start up latency, etc.
 * Dynamic add/delete TP/RP - post 2021
 * Create Tenant requests need to go through proxy and be properly redirected to correct TP API server [#1056](https://github.com/CentaurusInfra/arktos/issues/1056)
-    * ClickToCloud
+    * Click2Cloud
 
 ### Cluster size
 * Scale out 
