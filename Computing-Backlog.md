@@ -1,6 +1,6 @@
 This page list features/issues that will be addressed in Centaurus Arktos.
 
-# Scalabity
+# Scalability
 ## Features
 ### Scaleout Framework
 * Daemonset handling in RP - 930 system tenant only, multi-tenancy daemonset out of scope - Hongwei
