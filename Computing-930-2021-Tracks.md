@@ -22,6 +22,7 @@
         1. Kubelet - big improvement on schedule_to_run - Yunwen
         1. Api server pod watch improvement related - YingH
     1. Scan all K8s performance improvment - Carl
+    1. Set up Promethus for k8s - Hongwei
 1. Minimal management cost for 50K cluster
     1. Start cluster in parallel
         1. Start TP in parallel, start RP in parallel - Hongwei [PR 1113](https://github.com/CentaurusInfra/arktos/pull/1113)
