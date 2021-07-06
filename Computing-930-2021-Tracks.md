@@ -14,11 +14,30 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (6/24)
+## Current Work in Progress (7/6)
+1. Burst scheduling support
+    1. 1TP/1PR 15K cluster 100 QPS - 6/30, pod start up latency > 5s, p99 > 22s
+    1. API server performance: log, code analysis - Yunwen
+    1. API server 1.18 improvement - YingH, Yunwen
+        1. Kubelet - big improvement on schedule_to_run - Yunwen
+        1. Api server pod watch improvement related - YingH
+    1. Scan all K8s performance improvment - Carl
+1. Minimal management cost for 50K cluster
+    1. Start cluster in parallel
+        1. Start TP in parallel, start RP in parallel - Hongwei [PR 1113](https://github.com/CentaurusInfra/arktos/pull/1113)
+        1. Start TP/RP in parallel
+1. Daemonset handling in RP
+    1. Implementation - TBD
+
+## Completed Task
 1. Burst scheduling support
     1. 1TP/1RP 10K cluster 100 QPS - 6/21, pod start up latency <= 3s (p99)
     1. 1TP/1RP 15K cluster 100 QPS - 6/22, pod start up latency > 5s, p99 > 21s
-    1. API server performance: log, code analysis - Yunwen
-    1. API server 1.18 improvement - YingH
+    1. 6/28 - v0.8 +  ETCD 3.4.3 + api server improvement on cache
+    1. 6/29 - 6/28 + remove list partition lock [PR 1111](https://github.com/CentaurusInfra/arktos/pull/1111)
+    1. 6/30 - 6/28 + api server endpoints handler field manager reduces etcd writes
+    1. 1.18.5 15K cluster 100 QPS (1 API server, 1 ETCD) - 7/1, pod start up latency 1.4s, p99 5.25s
+        1. Diff between pod_start_up and run_to_watch is whole seconds: 0s (9192), 1s(4961), 2s(449), 3s(211), 4s, 5s(34)
 1. Daemonset handling in RP
-    1. Design - Hongwei
+    1. Design - Hongwei (Done 7/6)
+
