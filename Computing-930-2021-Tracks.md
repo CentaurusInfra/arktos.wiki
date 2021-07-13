@@ -26,10 +26,10 @@
     1. K8s 15K - 20K QPS100 density test for 1.18.5 & 1.21 - Hongwei
 1. Minimal management cost for 50K cluster
     1. Start cluster in parallel
-        1. Start TP in parallel, start RP in parallel - Hongwei [PR 1113](https://github.com/CentaurusInfra/arktos/pull/1113)
-        1. Start TP/RP in parallel
+        1. Start TP/RP in parallel - needs a lot of work, does not have significant improvement - on hold
 1. Daemonset handling in RP
     1. Implementation - TBD
+1. Allow new node join RP - manually set up full arktos scale out cluster
 
 ## Completed Task
 1. Burst scheduling support
@@ -41,6 +41,8 @@
     1. 1.18.5 15K cluster 100 QPS (1 API server, 1 ETCD) - 7/1, pod start up latency 1.4s, p99 5.25s
         1. Diff between pod_start_up and run_to_watch is whole seconds: 0s (9192), 1s(4961), 2s(449), 3s(211), 4s, 5s(34)
     1. Set up Promethus for k8s 1.18.5 & 1.21 (7/12)
+1. Minimal management cost for 50K cluster
+    1. Start TP in parallel, start RP in parallel - Done 7/8 [PR 1113](https://github.com/CentaurusInfra/arktos/pull/1113)
 1. Daemonset handling in RP
     1. Design - Hongwei (Done 7/6)
 
