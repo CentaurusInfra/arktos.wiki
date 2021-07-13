@@ -14,15 +14,16 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (7/6)
+## Current Work in Progress (7/13)
 1. Burst scheduling support
-    1. 1TP/1PR 15K cluster 100 QPS - 6/30, pod start up latency > 5s, p99 > 22s
-    1. API server performance: log, code analysis - Yunwen
+    1. 1TP/1PR 15K cluster 100 QPS - 7/8, pod start up latency > 5s, p99 > 20s
+    1. API server performance: log, code analysis - Yunwen, YingH
     1. API server 1.18 improvement - YingH, Yunwen
         1. Kubelet - big improvement on schedule_to_run - Yunwen
         1. Api server pod watch improvement related - YingH
     1. Scan all K8s performance improvment - Carl
-    1. Set up Promethus for k8s - Hongwei
+        1. Current focus on watch improvement
+    1. K8s 15K - 20K QPS100 density test for 1.18.5 & 1.21 - Hongwei
 1. Minimal management cost for 50K cluster
     1. Start cluster in parallel
         1. Start TP in parallel, start RP in parallel - Hongwei [PR 1113](https://github.com/CentaurusInfra/arktos/pull/1113)
@@ -39,6 +40,7 @@
     1. 6/30 - 6/28 + api server endpoints handler field manager reduces etcd writes
     1. 1.18.5 15K cluster 100 QPS (1 API server, 1 ETCD) - 7/1, pod start up latency 1.4s, p99 5.25s
         1. Diff between pod_start_up and run_to_watch is whole seconds: 0s (9192), 1s(4961), 2s(449), 3s(211), 4s, 5s(34)
+    1. Set up Promethus for k8s 1.18.5 & 1.21 (7/12)
 1. Daemonset handling in RP
     1. Design - Hongwei (Done 7/6)
 
