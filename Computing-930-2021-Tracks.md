@@ -29,7 +29,9 @@
         1. Start TP/RP in parallel - needs a lot of work, does not have significant improvement - on hold
 1. Daemonset handling in RP
     1. Implementation - TBD
-1. Allow new node join RP - manually set up full arktos scale out cluster
+1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
+    1. Add new node into scale up cluster, update manual
+    1. Add new node into scale out cluster, update manual
 
 ## Completed Task
 1. Burst scheduling support
