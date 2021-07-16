@@ -41,3 +41,11 @@ export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
 export KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=200 --kube-api-burst=300"
 export KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
 ```
+* Test summary
+
+Test was aborted, as we observed that scheduler and KCM had been restarted several times due to "leader election lost" error.
+
+* Detailed log
+
+No test result files available as it was aborted. <br/>
+We did collect some log files, saved at //hw-k8s-test:/home/howell/logs/perf-test/gce-20000/hwtest-k8s121-20k-0716/
