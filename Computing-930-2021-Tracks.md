@@ -18,12 +18,20 @@
 1. Burst scheduling support
     1. 1TP/1PR 15K cluster 100 QPS - 7/8, pod start up latency > 5s, p99 > 20s
     1. API server performance: log, code analysis - Yunwen, YingH
+        1. Kubelet container died - Yunwen
+        1. Pod creation event diff in 1.18&arktos audit log - YingH
+            1. 1.18.5 behave the same as arktos in local cluster up
+            1. 1.18.5 uses v1 for event in kube up, no audit log
+            1. Arktos use v1beta1 for event in kube up (same as local cluster up)
     1. API server 1.18 improvement - YingH, Yunwen
         1. Kubelet - big improvement on schedule_to_run - Yunwen
         1. Api server pod watch improvement related - YingH
     1. Scan all K8s performance improvment - Carl
         1. Current focus on watch improvement
     1. K8s 15K - 20K QPS100 density test for 1.18.5 & 1.21 - Hongwei
+        1. Enable promethus for 1.18 & 1.21 test run
+        1. Automatically collect profiling data for 1.18&1.21 (10-15 min per QPS 100)
+        1. Change Arktos profiling collection to 10-15 min interval (reduce from 30 min)
 1. Minimal management cost for 50K cluster
     1. Start cluster in parallel
         1. Start TP/RP in parallel - needs a lot of work, does not have significant improvement - on hold
