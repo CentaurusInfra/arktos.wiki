@@ -23,6 +23,7 @@
             1. 1.18.5 behave the same as arktos in local cluster up
             1. 1.18.5 uses v1 for event in kube up, no audit log
             1. Arktos use v1beta1 for event in kube up (same as local cluster up)
+            1. Fix user agent of event client - PR 1120 https://github.com/CentaurusInfra/arktos/pull/1120
     1. API server 1.18 improvement - YingH, Yunwen
         1. Kubelet - big improvement on schedule_to_run - Yunwen
         1. Api server pod watch improvement related - YingH
