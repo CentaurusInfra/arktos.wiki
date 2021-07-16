@@ -48,8 +48,10 @@
     1. 6/28 - v0.8 +  ETCD 3.4.3 + api server improvement on cache
     1. 6/29 - 6/28 + remove list partition lock [PR 1111](https://github.com/CentaurusInfra/arktos/pull/1111)
     1. 6/30 - 6/28 + api server endpoints handler field manager reduces etcd writes
-    1. 1.18.5 15K cluster 100 QPS (1 API server, 1 ETCD) - 7/1, pod start up latency 1.4s, p99 5.25s
+    1. 1.18.5 15K cluster 100 QPS (1 API server, 1 ETCD) - 7/1, pod start up latency 1.41s, 2.17s, 5.25s
         1. Diff between pod_start_up and run_to_watch is whole seconds: 0s (9192), 1s(4961), 2s(449), 3s(211), 4s, 5s(34)
+    1. 1.21 15K cluster 100 QPS - 7/15, pod start up latency 1.54s, 2.6s1, 5.65s
+    1. 1.21 20K cluster 100 QPS - 7/16. Scheduler restarted multiple times due to leader election lost
     1. Set up Promethus for k8s 1.18.5 & 1.21 (7/12)
 1. Minimal management cost for 50K cluster
     1. Start TP in parallel, start RP in parallel - Done 7/8 [PR 1113](https://github.com/CentaurusInfra/arktos/pull/1113)
