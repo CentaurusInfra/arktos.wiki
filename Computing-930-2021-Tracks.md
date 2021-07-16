@@ -14,7 +14,7 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (7/13)
+## Current Work in Progress (7/16)
 1. Burst scheduling support
     1. 1TP/1PR 15K cluster 100 QPS - 7/8, pod start up latency > 5s, p99 > 20s
     1. API server performance: log, code analysis - Yunwen, YingH
