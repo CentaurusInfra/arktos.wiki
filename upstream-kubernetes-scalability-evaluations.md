@@ -1,10 +1,11 @@
 In order to have an idea how well the upstream Kubernetes is doing with large scaled configuration, we conduct some kubemark perf tests and record the results. the purpose of such exercises is for comparison with Arktos in scalability, and get the estimate the room for Arktos 1x1 setup to potentially improve.
 
-Perf tool used is clusterloader2 corresponding k8s 1.18.5 (commit d9a552b4f2e00dfc4c12e74eddae0a5e10aeed71, 2020/4/9). This version is used as we would like to have the "same" tool as Arktos perf runs.
+Perf tool used is clusterloader2 corresponding k8s 1.18.5 (commit d9a552b4f2e00dfc4c12e74eddae0a5e10aeed71, 2020/4/9). This version is used as we would like to have the "same" tool as Arktos perf runs. The density configuration artifact is from arktos repo (pvc being disabled).
 
 This is known issue that perf test reported as failed due to inability to extract metrics from scheduler pod by the perf tool against k8s 1.21. Since we care about pod latency only for the sake of scalability, such failure is ignored. 
 
-### version 1.21, 15K hollow nodes
+### version 1.21
+#### 15K hollow nodes
 * significant vars in use
 ```
 export KUBEMARK_NUM_NODES=15000 NUM_NODES=160
@@ -27,3 +28,16 @@ export KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-r
 
 host: hw-k8s-test <br/>
 folder: home/howell/logs/perf-test/gce-15000/hwtest-k8s121-0715-15k/
+
+#### 20K hollow nodes
+* significant vars in use
+```
+export KUBEMARK_NUM_NODES=20000 NUM_NODES=214
+export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB MASTER_SIZE=n1-highmem-96
+export NODE_SIZE=n1-highmem-16 NODE_DISK_SIZE=1000GB
+export LOGROTATE_FILES_MAX_COUNT=200 LOGROTATE_MAX_SIZE=200M
+
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+export KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=200 --kube-api-burst=300"
+export KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+```
