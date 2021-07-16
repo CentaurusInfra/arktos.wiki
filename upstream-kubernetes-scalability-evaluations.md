@@ -5,6 +5,18 @@ Perf tool used is clusterloader2 corresponding k8s 1.18.5 (commit d9a552b4f2e00d
 This is known issue that perf test reported as failed due to inability to extract metrics from scheduler pod by the perf tool against k8s 1.21. Since we care about pod latency only for the sake of scalability, such failure is ignored. 
 
 ### version 1.21, 15K hollow nodes
+* significant vars in use
+```
+export KUBEMARK_NUM_NODES=15000 NUM_NODES=160
+export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB MASTER_SIZE=n1-highmem-96
+export NODE_SIZE=n1-highmem-16 NODE_DISK_SIZE=1000GB
+export LOGROTATE_FILES_MAX_COUNT=200 LOGROTATE_MAX_SIZE=200M
+
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+export KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=200 --kube-api-burst=300"
+export KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+```
+
 * Latency result
 
 | phase      | pod_startup(ms) | create_to_schedule(ms) |  schedule_to_run(ms) | run_to_watch(ms) | schedule_to_watch(ms) |
