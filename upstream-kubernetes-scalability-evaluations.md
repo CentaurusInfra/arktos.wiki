@@ -49,3 +49,10 @@ Test was aborted, as we observed that scheduler and KCM had been restarted sever
 
 No test result files available as it was aborted. <br/>
 We did collect some log files, saved at //hw-k8s-test:/home/howell/logs/perf-test/gce-20000/hwtest-k8s121-20k-0716/
+
+#### 20K hollow nodes (disabling leader-elect)
+* on top of the above regular 20K used env vars,
+```
+export KUBE_CONTROLLER_EXTRA_ARGS="${KUBE_CONTROLLER_EXTRA_ARGS} --leader-elect=false"
+export KUBE_SCHEDULER_EXTRA_ARGS="${KUBE_SCHEDULER_EXTRA_ARGS} --leader-elect=false"
+```
