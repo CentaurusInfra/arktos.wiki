@@ -33,6 +33,7 @@
         1. Enable promethus for 1.18 & 1.21 test run
         1. Automatically collect profiling data for 1.18&1.21 (10-15 min per QPS 100)
         1. Change Arktos profiling collection to 10-15 min interval (reduce from 30 min)
+    1. Preserve historical promethus data - Hongwei
 1. Minimal management cost for 50K cluster
     1. Start cluster in parallel
         1. Start TP/RP in parallel - needs a lot of work, does not have significant improvement - on hold
