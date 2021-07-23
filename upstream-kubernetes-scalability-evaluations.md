@@ -56,3 +56,14 @@ We did collect some log files, saved at //hw-k8s-test:/home/howell/logs/perf-tes
 export KUBE_CONTROLLER_EXTRA_ARGS="${KUBE_CONTROLLER_EXTRA_ARGS} --leader-elect=false"
 export KUBE_SCHEDULER_EXTRA_ARGS="${KUBE_SCHEDULER_EXTRA_ARGS} --leader-elect=false"
 ```
+
+* Latency result
+
+| phase      | pod_startup(ms) | create_to_schedule(ms) |  schedule_to_run(ms) | run_to_watch(ms) | schedule_to_watch(ms) |
+| ---        | ---             | ---                    |  ---                 | ---              | ---                   |
+| latency    | P50=1747.16<br>P90=3309.87<br>P99=9285.54 | P50=0<br>P90=0<br>P99=0 | P50=0<br>P90=0<br>P99=0 | P50=1150.36<br>P90=1915.31<br>P99=6780.82 | P50=0<br>P90=0<br>P99=0 |
+
+* detailed log
+
+host: hw-k8s-test <br/>
+folder: home/howell/logs/perf-test/gce-20000/hwtest-k8s-121-20k-0722/
