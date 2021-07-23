@@ -32,7 +32,7 @@ folder: home/howell/logs/perf-test/gce-15000/hwtest-k8s121-0715-15k/
 #### 20K hollow nodes
 * significant vars in use
 ```
-export KUBEMARK_NUM_NODES=20000 NUM_NODES=214
+export KUBEMARK_NUM_NODES=20000 NUM_NODES=236
 export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB MASTER_SIZE=n1-highmem-96
 export NODE_SIZE=n1-highmem-16 NODE_DISK_SIZE=1000GB
 export LOGROTATE_FILES_MAX_COUNT=200 LOGROTATE_MAX_SIZE=200M
