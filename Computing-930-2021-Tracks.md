@@ -14,16 +14,18 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (7/16)
+## Current Work in Progress (7/26)
 1. Burst scheduling support
     1. 1TP/1PR 15K cluster 100 QPS - 7/8, pod start up latency > 5s, p99 > 20s
     1. API server performance: log, code analysis - Yunwen, YingH
         1. Kubelet container died - Yunwen
-        1. Pod creation event diff in 1.18&arktos audit log - YingH
+        1. Pod creation event diff in 1.18&arktos audit log - YingH (Parking)
             1. 1.18.5 behave the same as arktos in local cluster up
             1. 1.18.5 uses v1 for event in kube up, no audit log
             1. Arktos use v1beta1 for event in kube up (same as local cluster up)
-            1. Fix user agent of event client - PR 1120 https://github.com/CentaurusInfra/arktos/pull/1120
+        1. Fix user agent of event client - PR 1120 https://github.com/CentaurusInfra/arktos/pull/1120
+            1. Has some issue with pod deletion - Hongwei is working on it
+        1. Node controller has expensive list pods - PR adopted and tested - YingH
     1. API server 1.18 improvement - YingH, Yunwen
         1. Kubelet - big improvement on schedule_to_run - Yunwen
         1. Api server pod watch improvement related - YingH
