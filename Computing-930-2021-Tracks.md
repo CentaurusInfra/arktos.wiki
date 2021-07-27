@@ -44,6 +44,8 @@
 1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
     1. Add new node into scale up cluster, update manual
     1. Add new node into scale out cluster, update manual
+1. Security alert
+    1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
 
 ## Completed Task
 1. Burst scheduling support
