@@ -36,7 +36,7 @@
     1. Existing PRs:
         1. Add Immutable objects support from community [PR 904](https://github.com/CentaurusInfra/arktos/pull/904)
         1. Reduce kubelet getting node [PR 835](https://github.com/CentaurusInfra/arktos/pull/835)
-        1. Reduce cachesize for event in apiserver
+        1. Reduce cachesize for event in apiserver (https://github.com/kubernetes/kubernetes/pull/96117)
     1. Enable apiserver audit in local dev env
     1. Enable api server request latency
         1. Migrate to scalability metrics framework [PR 980](https://github.com/CentaurusInfra/arktos/pull/980)
