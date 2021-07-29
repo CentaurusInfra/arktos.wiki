@@ -14,14 +14,13 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (7/26)
+## Current Work in Progress (7/29)
 1. Burst scheduling support
     1. 1TP/1PR 15K cluster 100 QPS - 7/26, pod start up latency p50 1.8s, p90 2.6s, p99 4.2s
     1. 1TP/1PR 20K cluster 100 QPS
     1. Fix user agent of event client - PR 1120 https://github.com/CentaurusInfra/arktos/pull/1120
-        1. Has some issue with pod deletion - Hongwei is working on it
+        1. Has some issue with pod deletion - Hongwei is working on it - fixed
     1. API server 1.18 improvement - YingH, Yunwen
-        1. Node controller has expensive list pods - PR adopted and tested - YingH
         1. Pick performance improvement changes in K8s [Issue 77733](https://github.com/kubernetes/kubernetes/issues/77733)
 1. Minimal management cost for 50K cluster
     1. Start cluster in parallel
@@ -33,6 +32,11 @@
     1. Add new node into scale out cluster, update manual
 1. Security alert
     1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
+1. Scalability improvement thoughts
+    1. Enable apiserver audit in local dev env
+    1. Enable api server request latency
+    1. Auto scan audit log, summarize all request type, resources, duration, etc.
+    1. Evaluate all list requests from clients that go to ETCD directly.
 
 ## Completed Task
 1. Burst scheduling support
@@ -44,6 +48,8 @@
     1. 1.21 20K cluster 100 QPS - 7/16. Scheduler restarted multiple times due to leader election lost
     1. 1.21 20K cluster 100 QPS - 7/22. p50 1.7s, p90 3.3s, p99 9.3s, saturation latency bad (p50 926s)
     1. Set up Promethus for k8s 1.18.5 & 1.21 (7/12)
+    1. Identify 1.18 perf improvment changes
+        1. Node controller has expensive list pods, switched to watch [PR 1129](https://github.com/CentaurusInfra/arktos/pull/1129)
 1. Minimal management cost for 50K cluster
     1. Start TP in parallel, start RP in parallel - Done 7/8 [PR 1113](https://github.com/CentaurusInfra/arktos/pull/1113)
 1. Daemonset handling in RP
@@ -59,6 +65,6 @@
         1. 1.18.5 behave the same as arktos in local cluster up
         1. 1.18.5 uses v1 for event in kube up, no audit log
         1. Arktos use v1beta1 for event in kube up (same as local cluster up)
-1. Scan all K8s performance improvment - Carl
+1. Scan all K8s performance improvment - Carl - still necessary?
     1. Current focus on watch improvement
 
