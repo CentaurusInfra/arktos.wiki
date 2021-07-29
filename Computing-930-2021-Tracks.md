@@ -33,8 +33,13 @@
 1. Security alert
     1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
 1. Scalability improvement thoughts
+    1. Existing PRs:
+        1. Add Immutable objects support from community [PR 904](https://github.com/CentaurusInfra/arktos/pull/904)
+        1. Reduce kubelet getting node [PR 835](https://github.com/CentaurusInfra/arktos/pull/835)
+        1. Reduce cachesize for event in apiserver
     1. Enable apiserver audit in local dev env
     1. Enable api server request latency
+        1. Migrate to scalability metrics framework [PR 980](https://github.com/CentaurusInfra/arktos/pull/980)
     1. Auto scan audit log, summarize all request type, resources, duration, etc.
     1. Evaluate all list requests from clients that go to ETCD directly.
 
