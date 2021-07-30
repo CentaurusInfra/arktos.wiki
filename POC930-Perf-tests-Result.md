@@ -83,3 +83,51 @@ SchedulingThroughput:
   "max": 167.6
 }
 ```
+
+
+## 07/29/2021 [Scale-out][POC930] 1TP*1RP*20k qps 100
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/poc20210930-perf-0728  
+```
+62f5941 copy right header fix
+16f1b50 Adopting PR 79370 - Migrate TaintManager to use watch for listing pods instead of expensive listing pods call. TODO - pick up UT.
+a283c15 PR 88131: Shrink mutation detection critical section liggitt @2020-02-14
+18f188e Merge master into POC 930 (#1121)
+2ff8d8d loggimg to investiagte extra GET calls (#1118)
+1e99cf1 ETCD3.4.3 (#1110)
+8addb44 set user agnet for hollow nodes and perf test clients (#1108)
+1156bbc Add perf log to perf test and controller manager (#1107)
+fdf160f Decouple proxy operations from kube-up and create-master functions in Kubemark and kube-up and only create once at the end of clusters setup. (#1105)
+d4ebf1e fix prometheus config to include haproxy metrics (#1103)
+fb66dab Multiple RP with scheduler backporting from 1.18.5 (#1097)
+f092f83 Add mizar namespace controller (#1095)
+8f83b3a Add labels to mizar pod controller (#1094)
+0d55111 Add mizar network policy json conversion (#1090)
+fea14b6 Adding mizar network policy controller (#1080)
+dd6922b fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs (#1040)
+00fbd1a fix rp server failed to collect pprof error (#1058)
+4338f4f bug fix 1048: api server tsl handshake error with proxy server (#1051) (#1060)
+...
+```
+- additional env var
+```
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
+KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-20k/arktos/poc930-072921-1x1x20k/arktos
+
+- Test Result-density: Success
+
+PodStartupLatency:
+```
+
+```
+SaturationPodStartupLatency
+```
+
+```
+SchedulingThroughput:
+```
+
+```
