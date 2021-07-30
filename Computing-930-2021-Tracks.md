@@ -37,11 +37,16 @@
         1. Add Immutable objects support from community [PR 904](https://github.com/CentaurusInfra/arktos/pull/904)
         1. Reduce kubelet getting node [PR 835](https://github.com/CentaurusInfra/arktos/pull/835)
         1. Reduce cachesize for event in apiserver (https://github.com/kubernetes/kubernetes/pull/96117)
-    1. Enable apiserver audit in local dev env
-    1. Enable api server request latency
-        1. Migrate to scalability metrics framework [PR 980](https://github.com/CentaurusInfra/arktos/pull/980)
-    1. Auto scan audit log, summarize all request type, resources, duration, etc.
-    1. Evaluate all list requests from clients that go to ETCD directly.
+    1. Reduce perf test duration
+        1. Increase QPS for latency pod creation - perhaps in cluster loader (saturation 20->100, latency 5->25?)
+        1. Increase QPS for garbage collection, or skip garbage collection step
+    1. Ultization of audit log
+        1. Enable apiserver audit in local dev env
+        1. Auto scan audit log, summarize all request type, resources, duration, etc.
+    1. Fine tuning
+        1. Enable api server request latency
+            1. Migrate to scalability metrics framework [PR 980](https://github.com/CentaurusInfra/arktos/pull/980)
+        1. Evaluate all list requests from clients that go to ETCD directly.
 
 ## Completed Task
 1. Burst scheduling support
