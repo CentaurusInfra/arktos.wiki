@@ -25,31 +25,31 @@
 1. Minimal management cost for 50K cluster
     1. Start cluster in parallel
         1. Start TP/RP in parallel - needs a lot of work, does not have significant improvement - on hold
-1. Daemonset handling in RP
-    1. Implementation - TBD
 1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
     1. Add new node into scale up cluster, update manual
     1. Add new node into scale out cluster, update manual
-1. Security alert
+1. Service support in arktos
+    1. Requirement/plan research - Hongwei
+1. Security alert (TBD)
     1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
         1. github.com/gorilla/websocket to v1.4.1: code/PR ready and pending small cluster testing
         2. containerd to v1.4.8: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924 
-        3. runc to v1.0.0-rc95: As dependency, k8s.io/utils upgrade is necessary;tracked by issue https://github.com/CentaurusInfra/arktos/issues/924
+        3. runc to v1.0.0-rc95: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924
 1. Scalability improvement thoughts
-    1. Existing PRs:
+    1. Existing PRs (on hold):
         1. Add Immutable objects support from community [PR 904](https://github.com/CentaurusInfra/arktos/pull/904)
         1. Reduce kubelet getting node [PR 835](https://github.com/CentaurusInfra/arktos/pull/835)
         1. Reduce cachesize for event in apiserver (https://github.com/kubernetes/kubernetes/pull/96117)
     1. Reduce perf test duration
         1. Increase QPS for latency pod creation - perhaps in cluster loader (saturation 20->100, latency 5->25?)
         1. Increase QPS for garbage collection, or skip garbage collection step
-    1. Ultization of audit log
+    1. Utilization of audit log (post 930)
         1. Enable apiserver audit in local dev env
-        1. Auto scan audit log, summarize all request type, resources, duration, etc.
+        1. Auto scan audit log, summarize all request type, resources, duration, etc. (Look for existing tools)
     1. Fine tuning
-        1. Enable api server request latency
+        1. Enable api server request latency (post 930)
             1. Migrate to scalability metrics framework [PR 980](https://github.com/CentaurusInfra/arktos/pull/980)
-        1. Evaluate all list requests from clients that go to ETCD directly.
+        1. Evaluate all list requests from clients that go to ETCD directly (on demand)
 
 ## Completed Task
 1. Burst scheduling support
@@ -80,4 +80,6 @@
         1. Arktos use v1beta1 for event in kube up (same as local cluster up)
 1. Scan all K8s performance improvment - Carl - still necessary?
     1. Current focus on watch improvement
+1. Daemonset handling
+    1. Implementation - TBD
 
