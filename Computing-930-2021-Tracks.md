@@ -32,6 +32,9 @@
     1. Add new node into scale out cluster, update manual
 1. Security alert
     1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
+        1. github.com/gorilla/websocket to v1.4.1: code/PR ready and pending small cluster testing
+        2. containers to v1.4.8: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924 
+        3. run to v1.0.0-rc95: As dependency, k8s.io/utils upgrade is necessary;tracked by issue https://github.com/CentaurusInfra/arktos/issues/924
 1. Scalability improvement thoughts
     1. Existing PRs:
         1. Add Immutable objects support from community [PR 904](https://github.com/CentaurusInfra/arktos/pull/904)
