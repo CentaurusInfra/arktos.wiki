@@ -16,13 +16,15 @@
 
 ## Current Work in Progress (7/29)
 1. Burst scheduling support
-    1. 1TP/1PR 15K cluster 100 QPS - 7/26, pod start up latency p50 1.8s, p90 2.6s, p99 4.2s
-    1. 1TP/1PR 20K cluster 100 QPS
     1. Fix user agent of event client - PR 1120 https://github.com/CentaurusInfra/arktos/pull/1120
         1. Has some issue with pod deletion - Hongwei is working on it - fixed
     1. API server 1.18 improvement - YingH, Yunwen
         1. Pick performance improvement changes in K8s [Issue 77733](https://github.com/kubernetes/kubernetes/issues/77733)
 1. Minimal management cost for 50K cluster
+    1. 1TP/1RP maximal nodes
+        1. 1TP/1PR 15K cluster 100 QPS - 7/26, pod start up latency p50 1.8s, p90 2.6s, p99 4.2s
+        1. 1TP/1PR 20K cluster 100 QPS - 7/29, pod start up latency p50 1.8s, p90 2.7s, p99 5.5s
+        1. 1TP/1RP 25K cluster 100 QPS - 7/30, pod start up latency p50 1.9s, p90 2.8s, p99 7.1s
     1. Start cluster in parallel
         1. Start TP/RP in parallel - needs a lot of work, does not have significant improvement - on hold
 1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
