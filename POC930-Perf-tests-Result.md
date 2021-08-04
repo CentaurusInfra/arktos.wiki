@@ -208,3 +208,89 @@ SchedulingThroughput:
   "max": 235.2
 }
 ```
+
+
+## 08/04/2021 [Scale-out][POC930] 2TP*2RP*500 qps 100
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/poc20210930-perf-0803  
+```
+e6f4b6e uses CopyConfigs to deep-copy config composite object
+fc8673a bug fix: gc controller deletes pods as it cannot access node resources
+ec21c44 bug fix: unable to delete pods at hollow nodes
+a2b7b52 Add role for node-ipam-controller
+63e7008 Set user agent for clients when talking to api servers in the partition - fix scale out client identity
+62f5941 copy right header fix
+16f1b50 Adopting PR 79370 - Migrate TaintManager to use watch for listing pods instead of expensive listing pods call. TODO - pick up UT.
+a283c15 PR 88131: Shrink mutation detection critical section liggitt @2020-02-14
+18f188e Merge master into POC 930 (#1121)
+2ff8d8d loggimg to investiagte extra GET calls (#1118)
+1e99cf1 ETCD3.4.3 (#1110)
+8addb44 set user agnet for hollow nodes and perf test clients (#1108)
+1156bbc Add perf log to perf test and controller manager (#1107)
+...
+```
+- additional env var
+```
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
+KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/poc930-080421-2x2x500
+
+- Density Test Result: success
+> 1. TP: arktos test result
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1850.280082,
+        "Perc90": 2588.968538,
+        "Perc99": 3018.740031
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 1950.861258,
+        "Perc90": 2760.258483,
+        "Perc99": 3549.568641
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 99.8,
+  "perc90": 100.2,
+  "perc99": 122.4,
+  "max": 122.4
+}
+```
+> 2. TP: zeta test result
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1867.66991,
+        "Perc90": 2610.547892,
+        "Perc99": 3000.401292
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 1934.511826,
+        "Perc90": 2750.422403,
+        "Perc99": 3546.555203
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 100,
+  "perc90": 100.2,
+  "perc99": 122.4,
+  "max": 122.4
+}
+```
