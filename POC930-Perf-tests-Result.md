@@ -294,3 +294,4 @@ SchedulingThroughput:
   "max": 122.4
 }
 ```
+- Load Test Result: success
