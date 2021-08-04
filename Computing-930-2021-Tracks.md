@@ -30,8 +30,14 @@
 1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
     1. Add new node into scale up cluster, update manual
     1. Add new node into scale out cluster, update manual
-1. Service support in arktos
-    1. Requirement/plan research - Hongwei
+1. Service support in arktos -  Hongwei
+    1. Implemented components, need to enable & verify
+        1. kubernetes service entries:  have to be network specific, instead of kubernetes global;
+        1. kube-dns (in kube-system namespace) service entries: have to be network specific; each network should have its own deployment;
+        1. Arktos network controller: whenever a teannt is created, the default network object should be created automatically, plus its kubernetes and kube-dns service entry; for flat type network, it should also take care of kube-dns deployment.
+    1. kubelet: when initializing pod sandbox, should provision /etc/resolv.conf with proper kube-dns_{network} service IP
+    1. Data entry in Prometheus (and solve previous 404 issue)
+    1. Simple on/off feature gate(s)
 1. Security alert (TBD)
     1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
         1. github.com/gorilla/websocket to v1.4.1: code/PR ready and pending small cluster testing
