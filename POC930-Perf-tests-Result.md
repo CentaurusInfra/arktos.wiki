@@ -295,3 +295,62 @@ SchedulingThroughput:
 }
 ```
 - Load Test Result: success
+
+
+
+## 08/05/2021 [Scale-up][POC930] 10k qps 100
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/poc20210930-perf-0803  
+```
+e6f4b6e uses CopyConfigs to deep-copy config composite object
+fc8673a bug fix: gc controller deletes pods as it cannot access node resources
+ec21c44 bug fix: unable to delete pods at hollow nodes
+a2b7b52 Add role for node-ipam-controller
+63e7008 Set user agent for clients when talking to api servers in the partition - fix scale out client identity
+62f5941 copy right header fix
+16f1b50 Adopting PR 79370 - Migrate TaintManager to use watch for listing pods instead of expensive listing pods call. TODO - pick up UT.
+a283c15 PR 88131: Shrink mutation detection critical section liggitt @2020-02-14
+18f188e Merge master into POC 930 (#1121)
+2ff8d8d loggimg to investiagte extra GET calls (#1118)
+1e99cf1 ETCD3.4.3 (#1110)
+8addb44 set user agnet for hollow nodes and perf test clients (#1108)
+1156bbc Add perf log to perf test and controller manager (#1107)
+...
+```
+- additional env var
+```
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
+KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/up-poc930-080521-10k
+
+- Density Test Result: success
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1863.00916,
+        "Perc90": 2768.231141,
+        "Perc99": 4091.06059
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 1909.72077,
+        "Perc90": 2789.223187,
+        "Perc99": 4235.790797
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 102.2,
+  "perc90": 111.4,
+  "perc99": 151.4,
+  "max": 180.8
+}
+```
