@@ -40,7 +40,7 @@
     1. Simple on/off feature gate(s)
 1. Security alert (TBD)
     1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
-        1. github.com/gorilla/websocket to v1.4.1: code/PR ready and pending small cluster testing
+        1. github.com/gorilla/websocket to v1.4.1: code/PR ready: https://github.com/CentaurusInfra/arktos/pull/1127
         2. containerd to v1.4.8: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924 
         3. runc to v1.0.0-rc95: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924
 1. Scalability improvement thoughts
