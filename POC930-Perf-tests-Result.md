@@ -459,22 +459,71 @@ KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
 KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
 KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
 ```
-- Logs can be found under GCP project: workload-controller-manager on sonyadev4: 
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/poc930-081121-2x2x25k
 
-- [arktos] Test Result-density: Test finished with fail error:
+- [tenant: arktos] Test Result-density: Test finished with fail error:
 ```
-
+E0812 02:23:48.757614    3802 clusterloader.go:221]   Status: Fail
+E0812 02:23:48.757619    3802 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 10.123553901s expected: 5s]
 ```
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1928.117317,
+        "Perc90": 4254.743634,
+        "Perc99": 10123.553901
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 2389.635258,
+        "Perc90": 6700.131713,
+        "Perc99": 9949.474826
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
+{
+  "perc50": 104.2,
+  "perc90": 144.2,
+  "perc99": 165.2,
+  "max": 212.8
+}
+```
+- [tenant: zeta] Test Result-density: Test finished with fail error:
+```
+E0812 02:23:53.374513   12045 clusterloader.go:221]   Status: Fail
+E0812 02:23:53.374518   12045 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 9.137562428s expected: 5s]
+```
 
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1915.74634,
+        "Perc90": 3525.170915,
+        "Perc99": 9137.562428
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 2250.369552,
+        "Perc90": 6035.220474,
+        "Perc99": 9062.337617
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 104.4,
+  "perc90": 145.2,
+  "perc99": 168.8,
+  "max": 227.2
+}
 ```
