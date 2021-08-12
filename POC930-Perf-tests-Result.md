@@ -527,3 +527,51 @@ SchedulingThroughput:
   "max": 227.2
 }
 ```
+
+
+## 08/12/2021 [Scale-out][POC930] 1TP*1RP*25k qps 100
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/poc20210930-perf-0806  
+```
+4b7eb083166 (HEAD -> poc20210930-perf-0812, arktos-perf/poc20210930-perf-0812) Reduce kubelet getting node requests.
+b84d2a6ae4b (upstream/scale-out-poc-2021-0930) Increase watch timeout period. Trying to reduce impact on frequently re-establishing watch connections.
+495ebe5130e Revert changes to resyncCheckPeriod. It is not used in watch time out.
+a704ddbbe56 (arktos-perf/poc20210930-perf-0811, poc20210930-perf-0811) Merge master PR 1129 (replace watch with list pods in node controller) - pick up UT changes.
+669e5c10df7 Set watch as never expire
+7f68baac03a PR 96117 - Disable watchcache for events 1.18
+ecd69c6b5bc (arktos-perf/poc20210930-perf-0806, poc20210930-perf-0806) Start informer after index was added
+e6f4b6ef1f4 (arktos-perf/poc20210930-perf-0803) uses CopyConfigs to deep-copy config composite object
+fc8673a0209 bug fix: gc controller deletes pods as it cannot access node resources
+ec21c44bf26 (arktos-perf/poc20210930-perf-0729) bug fix: unable to delete pods at hollow nodes
+a2b7b5293c4 Add role for node-ipam-controller
+63e7008e3e3 Set user agent for clients when talking to api servers in the partition - fix scale out client identity
+62f5941aebe (arktos-perf/poc20210930-perf-0728) copy right header fix
+16f1b508eaf Adopting PR 79370 - Migrate TaintManager to use watch for listing pods instead of expensive listing pods call. TODO - pick up UT.
+a283c159727 PR 88131: Shrink mutation detection critical section liggitt @2020-02-14
+...
+```
+- additional env var
+```
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
+KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/poc930-081221-1x1x25k
+
+- Test Result-density: Test finished with fail error:
+```
+
+```
+
+PodStartupLatency: 
+```
+
+```
+SaturationPodStartupLatency:
+```
+
+```
+SchedulingThroughput:
+```
+
+```
