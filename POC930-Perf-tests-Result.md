@@ -560,18 +560,34 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 
 - Test Result-density: Test finished with fail error:
 ```
-
+E0813 02:41:50.731908   12800 clusterloader.go:221]   Status: Fail
+E0813 02:41:50.731913   12800 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.241544013s expected: 5s]
 ```
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1849.764339,
+        "Perc90": 2737.235867,
+        "Perc99": 6241.544013
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 1841.003084,
+        "Perc90": 2640.322459,
+        "Perc99": 4667.066684
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 103.6,
+  "perc90": 111.2,
+  "perc99": 158.4,
+  "max": 210.2
+}
 ```
