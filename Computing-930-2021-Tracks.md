@@ -25,12 +25,13 @@
         1. 1TP/1PR 15K cluster 100 QPS - 7/26, pod start up latency p50 1.8s, p90 2.6s, p99 4.2s
         1. 1TP/1PR 20K cluster 100 QPS - 7/29, pod start up latency p50 1.8s, p90 2.7s, p99 5.5s
         1. 1TP/1RP 25K cluster 100 QPS - 7/30, pod start up latency p50 1.9s, p90 2.8s, p99 7.1s
+        1. 1TP/1RP 25K cluster 100 QPS - 8/12, pod start up latency p50 1.8s, p90 2.7s, p99 6.2s
     1. Start cluster in parallel
         1. Start TP/RP in parallel - needs a lot of work, does not have significant improvement - on hold
 1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
     1. Add new node into scale up cluster, update manual
     1. Add new node into scale out cluster, update manual
-1. Service support in arktos -  Hongwei
+1. Service support in arktos - Hongwei
     1. Implemented components, need to enable & verify
         1. kubernetes service entries:  have to be network specific, instead of kubernetes global;
         1. kube-dns (in kube-system namespace) service entries: have to be network specific; each network should have its own deployment;
@@ -38,6 +39,8 @@
     1. kubelet: when initializing pod sandbox, should provision /etc/resolv.conf with proper kube-dns_{network} service IP
     1. Data entry in Prometheus (and solve previous 404 issue)
     1. Simple on/off feature gate(s)
+    1. Containerize network controller
+    1. Make Kube proxy aware multi-tenancy
 1. Security alert (TBD)
     1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
         1. github.com/gorilla/websocket to v1.4.1: code/PR ready: https://github.com/CentaurusInfra/arktos/pull/1127
