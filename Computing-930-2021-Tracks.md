@@ -14,7 +14,7 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (7/29)
+## Current Work in Progress (8/16)
 1. Burst scheduling support
     1. Fix user agent of event client - PR 1120 https://github.com/CentaurusInfra/arktos/pull/1120
         1. Has some issue with pod deletion - Hongwei is working on it - fixed
@@ -26,6 +26,7 @@
         1. 1TP/1PR 20K cluster 100 QPS - 7/29, pod start up latency p50 1.8s, p90 2.7s, p99 5.5s
         1. 1TP/1RP 25K cluster 100 QPS - 7/30, pod start up latency p50 1.9s, p90 2.8s, p99 7.1s
         1. 1TP/1RP 25K cluster 100 QPS - 8/12, pod start up latency p50 1.8s, p90 2.7s, p99 6.2s
+        1. 1TP/1RP 25K cluster 100 QPS - 8/16, pod start up latency p50 1.8s, p90 2.7s, p99 5.9s
     1. Start cluster in parallel
         1. Start TP/RP in parallel - needs a lot of work, does not have significant improvement - on hold
 1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
@@ -49,8 +50,6 @@
 1. Scalability improvement thoughts
     1. Existing PRs (on hold):
         1. Add Immutable objects support from community [PR 904](https://github.com/CentaurusInfra/arktos/pull/904)
-        1. Reduce kubelet getting node [PR 835](https://github.com/CentaurusInfra/arktos/pull/835)
-        1. Reduce cachesize for event in apiserver (https://github.com/kubernetes/kubernetes/pull/96117)
     1. Reduce perf test duration
         1. Increase QPS for latency pod creation - perhaps in cluster loader (saturation 20->100, latency 5->25?)
         1. Increase QPS for garbage collection, or skip garbage collection step
@@ -72,8 +71,12 @@
     1. 1.21 20K cluster 100 QPS - 7/16. Scheduler restarted multiple times due to leader election lost
     1. 1.21 20K cluster 100 QPS - 7/22. p50 1.7s, p90 3.3s, p99 9.3s, saturation latency bad (p50 926s)
     1. Set up Promethus for k8s 1.18.5 & 1.21 (7/12)
-    1. Identify 1.18 perf improvment changes
+    1. Identify 1.18 perf improvement changes
         1. Node controller has expensive list pods, switched to watch [PR 1129](https://github.com/CentaurusInfra/arktos/pull/1129)
+        1. Reduce cachesize for event in apiserver (https://github.com/kubernetes/kubernetes/pull/96117)
+    1. Arktos perf change
+        1. Reduce kubelet getting node [PR 835](https://github.com/CentaurusInfra/arktos/pull/835)
+        1. Increased watch timeout from 5min mean to 30 min mean
 1. Minimal management cost for 50K cluster
     1. Start TP in parallel, start RP in parallel - Done 7/8 [PR 1113](https://github.com/CentaurusInfra/arktos/pull/1113)
 1. Daemonset handling in RP
