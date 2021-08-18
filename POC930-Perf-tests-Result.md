@@ -694,35 +694,67 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 
 - [tenant: arktos] Test Result-density: Test finished with fail error:
 ```
-
+E0818 00:27:12.294501   14624 clusterloader.go:221]   Status: Fail
+E0818 00:27:12.294507   14624 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.59198245s expected: 5s]
 ```
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1872.543351,
+        "Perc90": 2737.056435,
+        "Perc99": 6591.98245
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 1887.956645,
+        "Perc90": 2975.651761,
+        "Perc99": 6194.65866
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 103.8,
+  "perc90": 119.4,
+  "perc99": 159,
+  "max": 243
+}
 ```
 - [tenant: zeta] Test Result-density: Test finished with fail error:
 ```
-
+E0818 00:27:05.167437   27389 clusterloader.go:221]   Status: Fail
+E0818 00:27:05.167441   27389 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.28700086s expected: 5s]
 ```
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1870.721801,
+        "Perc90": 2732.194128,
+        "Perc99": 6287.00086
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 1883.449623,
+        "Perc90": 2832.542762,
+        "Perc99": 5975.803154
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
 
+  "perc50": 103.8,
+  "perc90": 116.2,
+  "perc99": 166.4,
+  "max": 216.2
+}
 ```
