@@ -826,3 +826,108 @@ SchedulingThroughput:
   "max": 215.2
 }
 ```
+
+
+
+## 08/20/2021 [Scale-out][POC930] 2TP*2RP*25k qps 50
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/poc20210930-perf-0820  
+```
+e0123559dd6 (HEAD, arktos-perf/poc20210930-perf-0820) Add constants to skip deleting latency pods or satuationn pods
+7066ac70b83 add POD_STARTUP_LATENCY_THRESHOLD override for 25K_nodes (#1158)
+85c4948f2cb (upstream/scale-out-poc-2021-0930, arktos-perf/poc20210930-perf-0816, poc20210930-perf-0818, poc20210930-perf-0816) porting changes from community issue 77733 (#1151)
+46089756785 Reduce kubelet getting node requests.
+b84d2a6ae4b Increase watch timeout period. Trying to reduce impact on frequently re-establishing watch connections.
+495ebe5130e Revert changes to resyncCheckPeriod. It is not used in watch time out.
+a704ddbbe56 (arktos-perf/poc20210930-perf-0811, poc20210930-perf-0811) Merge master PR 1129 (replace watch with list pods in node controller) - pick up UT changes.
+669e5c10df7 Set watch as never expire
+7f68baac03a PR 96117 - Disable watchcache for events 1.18
+ecd69c6b5bc (arktos-perf/poc20210930-perf-0806, poc20210930-perf-0806) Start informer after index was added
+e6f4b6ef1f4 (arktos-perf/poc20210930-perf-0803) uses CopyConfigs to deep-copy config composite object
+fc8673a0209 bug fix: gc controller deletes pods as it cannot access node resources
+ec21c44bf26 (arktos-perf/poc20210930-perf-0729) bug fix: unable to delete pods at hollow nodes
+a2b7b5293c4 Add role for node-ipam-controller
+63e7008e3e3 Set user agent for clients when talking to api servers in the partition - fix scale out client identity
+62f5941aebe (arktos-perf/poc20210930-perf-0728) copy right header fix
+...
+```
+- additional env var
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=50 --kube-api-burst=100" 
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450" 
+KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: change pod latency threshold to 6s; skip deleting saturation pods; skip deleting latency pods
+```
+--testoverrides=./testing/density/25k_nodes/override.yaml
+--testoverrides=./testing/experiments/deleting_saturation_pods.yaml
+--testoverrides=./testing/experiments/deleting_latency_pods.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/poc930-082021-1x1x25k
+
+- [tenant: arktos] Test Result-density: Test finished with fail error:
+```
+E0820 21:39:43.155303   16628 clusterloader.go:221]   Status: Fail
+E0820 21:39:43.155307   16628 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.827615689s expected: 6s]
+```
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1853.351013,
+        "Perc90": 2722.151033,
+        "Perc99": 6827.615689
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 1822.260466,
+        "Perc90": 2619.64076,
+        "Perc99": 4992.105344
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 51.8,
+  "perc90": 54.8,
+  "perc99": 79.6,
+  "max": 104
+}
+```
+- [tenant: zeta] Test Result-density: Test finished with fail error:
+```
+E0820 21:39:33.353287   14582 clusterloader.go:221]   Status: Fail
+E0820 21:39:33.353291   14582 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.336461945s expected: 6s]
+```
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1838.41623,
+        "Perc90": 2706.205624,
+        "Perc99": 6336.461945
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 1817.006373,
+        "Perc90": 2595.185493,
+        "Perc99": 4622.631648
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 52,
+  "perc90": 54.6,
+  "perc99": 80.2,
+  "max": 166.6
+}
+```
