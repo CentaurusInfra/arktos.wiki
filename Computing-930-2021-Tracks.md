@@ -14,17 +14,13 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (8/18)
+## Current Work in Progress (9/1)
 1. Burst scheduling support
     1. API server 1.18 improvement - YingH, Yunwen
         1. Pick performance improvement changes in K8s [Issue 77733](https://github.com/kubernetes/kubernetes/issues/77733)
 1. Minimal management cost for 50K cluster
     1. 1TP/1RP maximal nodes
-        1. 1TP/1PR 15K cluster 100 QPS - 7/26, pod start up latency p50 1.8s, p90 2.6s, p99 4.2s
-        1. 1TP/1PR 20K cluster 100 QPS - 7/29, pod start up latency p50 1.8s, p90 2.7s, p99 5.5s
-        1. 1TP/1RP 25K cluster 100 QPS - 7/30, pod start up latency p50 1.9s, p90 2.8s, p99 7.1s
-        1. 1TP/1RP 25K cluster 100 QPS - 8/12, pod start up latency p50 1.8s, p90 2.7s, p99 6.2s
-        1. 1TP/1RP 25K cluster 100 QPS - 8/16, pod start up latency p50 1.8s, p90 2.7s, p99 5.9s
+        1. 1TP/1RP 25K cluster 100 QPS - 8/26, pod start up latency p50 1.8s, p90 2.7s, p99 5.0s
     1. 2TP/2RP 50K node
         1. 100*2 QPS - 8/17
             1. TP1: p50 1.87s, p90 2.74s, p99 6.59s
@@ -64,6 +60,8 @@
 1. Burst scheduling support
     1. 1TP/1RP 10K cluster 100 QPS - 6/21, pod start up latency <= 3s (p99)
     1. 1TP/1PR 15K cluster 100 QPS - 7/26, pod start up latency p50 1.8s, p90 2.6s, p99 4.2s
+    1. 1TP/1PR 20K cluster 100 QPS - 7/29, pod start up latency p50 1.8s, p90 2.7s, p99 5.5s
+    1. 1TP/1RP 25K cluster 100 QPS - 8/26, pod start up latency p50 1.8s, p90 2.7s, p99 5.0s
     1. 1.18.5 15K cluster 100 QPS (1 API server, 1 ETCD) - 7/1, pod start up latency 1.41s, 2.17s, 5.25s
         1. Diff between pod_start_up and run_to_watch is whole seconds: 0s (9192), 1s(4961), 2s(449), 3s(211), 4s, 5s(34)
     1. 1.21 15K cluster 100 QPS - 7/15, pod start up latency 1.54s, 2.6s1, 5.65s
