@@ -1090,39 +1090,71 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/poc930-090221-1x1x25k
 
-- [tenant: arktos] Test Result-density: 
+- [tenant: arktos] Test Result-density: Test finished with Status: Fail
 ```
-
-```
-
-PodStartupLatency: 
-```
-
-```
-SaturationPodStartupLatency:
-```
-
-```
-SchedulingThroughput:
-```
-
-```
-- [tenant: zeta] Test Result-density: 
-```
-
+E0902 21:49:57.940801   16375 clusterloader.go:221]   Status: Fail
+E0902 21:49:57.940805   16375 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 9.143108099s expected: 6s]
 ```
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1871.028412,
+        "Perc90": 2904.951549,
+        "Perc99": 9143.108099
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 2462.078896,
+        "Perc90": 6734.088267,
+        "Perc99": 9548.794433
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
+{
+  "perc50": 119.8,
+  "perc90": 262.4,
+  "perc99": 356.8,
+  "max": 413.6
+}
+```
+- [tenant: zeta] Test Result-density: Test finished with Status: Fail
+```
+E0902 21:50:30.151746   26270 clusterloader.go:221]   Status: Fail
+E0902 21:50:30.151750   26270 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 8.271200995s expected: 6s]
+```
 
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1866.508274,
+        "Perc90": 2836.541837,
+        "Perc99": 8271.200995
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 2157.059386,
+        "Perc90": 5682.357165,
+        "Perc99": 8760.282799
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 110.4,
+  "perc90": 240,
+  "perc99": 334.8,
+  "max": 391.2
+}
 ```
 
 
