@@ -75,8 +75,7 @@
     1. 1.21 20K cluster 100 QPS - 7/22. p50 1.7s, p90 3.3s, p99 9.3s, saturation latency bad (p50 926s)
     1. Set up Promethus for k8s 1.18.5 & 1.21 (7/12)
     1. Identify 1.18 perf improvement changes
-        1. Node controller has expensive list pods, switched to watch [PR 1129](https://github.com/CentaurusInfra/arktos/pull/1129) (Part I of [Issue 77733](https://github.com/kubernetes/kubernetes/issues/77733))
-        1. Taint manager change list to watch [PR 1151](https://github.com/CentaurusInfra/arktos/pull/1151) (Part II of [Issue 77733](https://github.com/kubernetes/kubernetes/issues/77733))
+        1. Node controller has expensive list pods, switched to watch [PR 1129](https://github.com/CentaurusInfra/arktos/pull/1129), [PR 1151](https://github.com/CentaurusInfra/arktos/pull/1151) ([Issue 77733](https://github.com/kubernetes/kubernetes/issues/77733)) 
         1. Reduce cachesize for event in apiserver (https://github.com/kubernetes/kubernetes/pull/96117)
     1. Arktos perf change
         1. Reduce kubelet getting node [PR 835](https://github.com/CentaurusInfra/arktos/pull/835)
