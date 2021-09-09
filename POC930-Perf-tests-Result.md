@@ -1228,3 +1228,74 @@ SchedulingThroughput:
 
 
 
+
+## 09/09/2021 [Scale-out][POC930] 2TP*2RP*25k qps 100
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/poc20210930-perf-0909  
+```
+c4fcecf27bc (HEAD -> poc20210930-perf-0909, arktos-perf/poc20210930-perf-0909) add POD_STARTUP_LATENCY_THRESHOLD override for 25K_nodes (#1158)
+e8da0836410 Add constants to skip deleting latency pods or satuationn pods (#1159)
+7c03ee6f668 add 5 minutes delay before cleanup resources
+81cca9cd236 Increase log level for watch closing due to expiration
+d30f5d7bcc1 Temporary increase pod cache size for density test in 25K cluster.
+c33ecf282be (upstream/scale-out-poc-2021-0930) Add label name indexer to pod (#1169)
+8f718d2fbde porting community perftest PR 1855 Add channel for events to PodStartupLatency
+49596b7fc55 community perftest PR 1780: Migrate NewInformer to cache.ListerWatcher
+5651252ad6e Merge pull request #1165 from sonyafenge/fixETCDinstallerror
+5ddd1ddf5ad Add "create_to_run" to pod latency"
+702501938c8 (origin/fixETCDinstallerror, fixETCDinstallerror) fix hack/install-etcd.sh error for linux when run hack/instal-etcd.sh or hack/update-etcd.sh, will get error below !!! [0825 02:03:27] Call tree: !!! [0825 02:03:27]  1: hack/update-etcd.sh:25 kube::etcd::install(...) !!! Error in /home/sonyali/go/src/k8s.io/arktos/hack/lib/etcd.sh:156   Error in /home/sonyali/go/src/k8s.io/arktos/hack/lib/etcd.sh:156. '((i<3-1))' exited with status 1
+8412e931551 Reduce perf test list all pods from API server cache
+a19d13da409 Revert "Increase watch timeout period. Trying to reduce impact on frequently re-establishing watch connections."
+fdb3a9d069c Add trace for list/watch resync
+...
+```
+- additional env var
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150" 
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450" 
+KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: change pod latency threshold to 6s; skip deleting saturation pods; skip deleting latency pods
+```
+--testoverrides=./testing/density/25k_nodes/override.yaml
+--testoverrides=./testing/experiments/deleting_saturation_pods.yaml
+--testoverrides=./testing/experiments/deleting_latency_pods.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/poc930-090921-1x1x25k
+
+- [tenant: arktos] Test Result-density: Test finished with Status: 
+```
+
+```
+
+PodStartupLatency: 
+```
+
+```
+SaturationPodStartupLatency:
+```
+
+```
+SchedulingThroughput:
+```
+
+```
+- [tenant: zeta] Test Result-density: Test finished with Status: 
+```
+
+```
+
+PodStartupLatency: 
+```
+
+```
+SaturationPodStartupLatency:
+```
+
+```
+SchedulingThroughput:
+```
+
+```
+
+
