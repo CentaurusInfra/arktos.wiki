@@ -1263,39 +1263,71 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/poc930-090921-1x1x25k
 
-- [tenant: arktos] Test Result-density: Test finished with Status: 
+- [tenant: arktos] Test Result-density: Test finished with Status: Fail
 ```
-
-```
-
-PodStartupLatency: 
-```
-
-```
-SaturationPodStartupLatency:
-```
-
-```
-SchedulingThroughput:
-```
-
-```
-- [tenant: zeta] Test Result-density: Test finished with Status: 
-```
-
+E0910 00:22:03.703874    4624 clusterloader.go:221]   Status: Fail
+E0910 00:22:03.703878    4624 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 9.890521923s expected: 6s]
 ```
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1830.458097,
+        "Perc90": 2814.290098,
+        "Perc99": 9890.521923
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 2448.434348,
+        "Perc90": 7856.327592,
+        "Perc99": 11844.112978
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
+{
+  "perc50": 110.2,
+  "perc90": 148.2,
+  "perc99": 178.6,
+  "max": 205.2
+}
+```
+- [tenant: zeta] Test Result-density: Test finished with Status: Fail
+```
+E0910 00:22:18.167961   26339 clusterloader.go:221]   Status: Fail
+E0910 00:22:18.167966   26339 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 9.012538712s expected: 6s]
+```
 
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1851.907282,
+        "Perc90": 2795.141373,
+        "Perc99": 9012.538712
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 2185.389878,
+        "Perc90": 6834.90322,
+        "Perc99": 11687.961996
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 107.2,
+  "perc90": 148.2,
+  "perc99": 162.6,
+  "max": 239.8
+}
 ```
 
 
