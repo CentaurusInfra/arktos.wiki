@@ -14,11 +14,12 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (9/7)
+## Current Work in Progress (9/13)
 1. Burst scheduling support & minimal management cost for 50K cluster
     1. 1TP/1RP maximal nodes
-        1. 1TP/1RP 25K cluster 100 QPS - 8/26, pod start up latency p50 1.8s, p90 2.7s, p99 5.0s
-        1. 1TP/1RP 25K cluster 100 QPS - 9/1, pod start up latency p50 1.8s, p90 2.7s, p99 4.9s
+        1. 1TP/1RP 25K cluster 100 QPS - 8/26, pod start up latency p50 1.8s, p90 2.7s, p99 5.0s (reduced list/watch pods in perf test)
+        1. 1TP/1RP 25K cluster 100 QPS - 9/1, pod start up latency p50 1.8s, p90 2.7s, p99 4.9s (using event receiving time as watch time in perf test)
+        1. 1TP/1RP 25K cluster 100 QPS - 9/8, pod start up latency p50 1.8s, p90 2.6s, p99 4.5s (index pod by label selector in perf test)
     1. 2TP/2RP 50K node
         1. 100*2 QPS - 8/17 (Could be incorrect as misconfiguration caused watchers number are much less than usually)
             1. TP1: p50 1.87s, p90 2.74s, p99 6.59s
@@ -26,12 +27,15 @@
         1. 100*2 QPS - 9/2
             1. TP1: p50 1.87s, p90 2.90s, p99 9.14s
             1. TP2: p50 1.87s, p90 2.84s, p99 8.27s
+        1. 100*2 QPS - 9/9
+            1. TP1: p50 1.83s, p90 2.81s, p99 9.89s
+            1. TP2: p50 1.85s, p90 2.80s, p99 9.01s
     1. 50K cluster tp99 improvement thoughts
-        1. API server watcher indexer (increased # of watchers seems reduce tp 99 performance) - YingH
-        1. API server field selector indexer (kubelet uses fieldSelector as node name) - YingH
+        1. API server watcher indexer (increased # of watchers seems reduce tp 99 performance) - YingH - no need
+        1. API server field selector indexer (kubelet uses fieldSelector as node name) - YingH - no need
         1. Reduce # of secret watcher - Yunwen
-        1. Reduce list pods from perf test - YingH - [PR 1163](https://github.com/CentaurusInfra/arktos/pull/1163)
-        1. Add indexer to perf test - YingH [PR 1169](https://github.com/CentaurusInfra/arktos/pull/1169)
+        1. Increase pod cache size - YingH [PR 1175](https://github.com/CentaurusInfra/arktos/pull/1175)
+        1. Send fake bookmark event to client to reduce size of initEvents - YingH [PR 1179](https://github.com/CentaurusInfra/arktos/pull/1179)
 1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
     1. Add new node into scale up cluster, update manual - DONE
     1. Add new node into scale out cluster, update manual - TBD
@@ -80,6 +84,8 @@
     1. Arktos perf change
         1. Reduce kubelet getting node [PR 835](https://github.com/CentaurusInfra/arktos/pull/835)
         1. Increased watch timeout from 5min mean to 30 min mean (reverted - watch cannot be longer than 10 min)
+        1. Reduce list pods from perf test [PR 1163](https://github.com/CentaurusInfra/arktos/pull/1163)
+        1. Add indexer to perf test [PR 1169](https://github.com/CentaurusInfra/arktos/pull/1169)
 1. Bug fix
     1. Fix user agent of event client - PR 1120 https://github.com/CentaurusInfra/arktos/pull/1120
 1. Minimal management cost for 50K cluster
