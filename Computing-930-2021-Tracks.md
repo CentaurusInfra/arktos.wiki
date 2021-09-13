@@ -28,9 +28,9 @@ b. 2TP/2RP 2x25K=50K node
 
 | Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
 | ---  | ---:| ---:|----:|----:|----:|:---|
-| 8/17 |2x25K| 100 |1.87<br>1.87|2.74<br>2.73>|6.59<br>6.29| Could be incorrect as misconfiguration caused watchers number are much less than usually<br>(using as a reference) |
-| 9/02 |2x25K| 100 |1.87<br>1.87|2.90<br>2.84|9.14<br>8.27| Same as 9/1 1x25K cluster run|
-| 9/09 |2x25K| 100 |1.83<br>1.85|2.81<br>2.80|9.89<br>9.01| 9/8 + increased cache size for pod to accomodate 25K cluster |
+| 8/17 |2x25K| 2x100 |1.87<br>1.87|2.74<br>2.73|6.59<br>6.29| Could be incorrect as misconfiguration caused watchers number are much less than usually<br>(using as a reference) |
+| 9/02 |2x25K| 2x100 |1.87<br>1.87|2.90<br>2.84|9.14<br>8.27| Same as 9/1 1x25K cluster run|
+| 9/09 |2x25K| 2x100 |1.83<br>1.85|2.81<br>2.80|9.89<br>9.01| 9/8 + increased cache size for pod to accomodate 25K cluster |
 
 c. 50K cluster tp99 improvement thoughts
 + API server watcher indexer (increased # of watchers seems reduce tp 99 performance) - YingH - no need
