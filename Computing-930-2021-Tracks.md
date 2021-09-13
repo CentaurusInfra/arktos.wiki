@@ -15,56 +15,62 @@
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
 ## Current Work in Progress (9/13)
-1. Burst scheduling support & minimal management cost for 50K cluster
-    1. 1TP/1RP maximal nodes
-        1. 1TP/1RP 25K cluster 100 QPS - 8/26, pod start up latency p50 1.8s, p90 2.7s, p99 5.0s (reduced list/watch pods in perf test)
-        1. 1TP/1RP 25K cluster 100 QPS - 9/1, pod start up latency p50 1.8s, p90 2.7s, p99 4.9s (using event receiving time as watch time in perf test)
-        1. 1TP/1RP 25K cluster 100 QPS - 9/8, pod start up latency p50 1.8s, p90 2.6s, p99 4.5s (index pod by label selector in perf test)
-    1. 2TP/2RP 50K node
-        1. 100*2 QPS - 8/17 (Could be incorrect as misconfiguration caused watchers number are much less than usually)
-            1. TP1: p50 1.87s, p90 2.74s, p99 6.59s
-            1. TP2: p50 1.87s, p90 2.73s, p99 6.29s
-        1. 100*2 QPS - 9/2
-            1. TP1: p50 1.87s, p90 2.90s, p99 9.14s
-            1. TP2: p50 1.87s, p90 2.84s, p99 8.27s
-        1. 100*2 QPS - 9/9
-            1. TP1: p50 1.83s, p90 2.81s, p99 9.89s
-            1. TP2: p50 1.85s, p90 2.80s, p99 9.01s
-    1. 50K cluster tp99 improvement thoughts
-        1. API server watcher indexer (increased # of watchers seems reduce tp 99 performance) - YingH - no need
-        1. API server field selector indexer (kubelet uses fieldSelector as node name) - YingH - no need
-        1. Reduce # of secret watcher - Yunwen
-        1. Increase pod cache size - YingH [PR 1175](https://github.com/CentaurusInfra/arktos/pull/1175)
-        1. Send fake bookmark event to client to reduce size of initEvents - YingH [PR 1179](https://github.com/CentaurusInfra/arktos/pull/1179)
-1. Allow new node join RP - manually set up full arktos scale out cluster - Carl
-    1. Add new node into scale up cluster, update manual - DONE
-    1. Add new node into scale out cluster, update manual - TBD
-1. Service support in arktos - Hongwei/Carl
-    1. Implemented components, need to enable & verify (WIP)
-        1. kubernetes service entries: have to be network specific, instead of kubernetes global (done)
-        1. kube-dns (in kube-system namespace) service entries: have to be network specific; each network should have its own deployment (done)
-        1. Make flannel working in arktos
-            1. Scale up (done)
-            1. Scale out (WIP)
-        1. Start dns pods in arktos
-            1. Scale up (done)
-            1. Scale out (WIP)
-        1. Arktos network controller: whenever a teannt is created, the default network object should be created automatically, plus its kubernetes and kube-dns service entry; for flat type network, it should also take care of kube-dns deployment.
-    1. kubelet: when initializing pod sandbox, should provision /etc/resolv.conf with proper kube-dns_{network} service IP
-    1. Make Kube proxy aware multi-tenancy
-    1. Simple on/off feature gate(s)
-    1. Containerize network controller
-    1. Data entry in Prometheus (and solve previous 404 issue)
-1. Security alert (TBD)
-    1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
-        1. github.com/gorilla/websocket to v1.4.1: code/PR ready: https://github.com/CentaurusInfra/arktos/pull/1127 - (DONE - Sonya)
-        2. containerd to v1.4.8: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924 
-        3. runc to v1.0.0-rc95: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924
-1. Scalability improvement thoughts
-    1. Reduce perf test duration
-        1. Increase QPS for latency pod creation - perhaps in cluster loader (saturation 20->100, latency 5->25?)
-    1. Fine tuning
-        1. Evaluate all list requests from clients that go to ETCD directly (on demand)
+### 1. Burst scheduling support & minimal management cost for 50K cluster
+a.  1TP/1RP maximal nodes - 25K
+
+| Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
+| ---  | ---:| ---:|----:|----:|----:|:---|
+| 8/26 | 25K | 100 | 1.8 | 2.7 | 5.0 | Reduced list/watch pods in perf test |
+| 9/01 | 25K | 100 | 1.8 | 2.7 | 4.9 | Using event receiving time as watch time in perf test |
+| 9/08 | 25K | 100 | 1.8 | 2.6 | 4.5 | Index pod by label selector in perf test |
+
+b. 2TP/2RP 50K node
+
+| Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
+| ---  | ---:| ---:|----:|----:|----:|:---|
+| 8/17 |2x25K| 100 |1.87<br>1.87|2.74<br>2.73>|6.59<br>6.29| Could be incorrect as misconfiguration caused watchers number are much less than usually<br>(using as a reference) |
+| 9/02 |2x25K| 100 |1.87<br>1.87|2.90<br>2.84|9.14<br>8.27| Same as 9/1 1x25K cluster run|
+| 9/09 |2x25K| 100 |1.83<br>1.85|2.81<br>2.80|9.89<br>9.01| 9/8 + increased cache size for pod to accomodate 25K cluster |
+
+c. 50K cluster tp99 improvement thoughts
+    1. API server watcher indexer (increased # of watchers seems reduce tp 99 performance) - YingH - no need
+    1. API server field selector indexer (kubelet uses fieldSelector as node name) - YingH - no need
+    1. Reduce # of secret watcher - Yunwen
+    1. Increase pod cache size - YingH [PR 1175](https://github.com/CentaurusInfra/arktos/pull/1175)
+    1. Send fake bookmark event to client to reduce size of initEvents - YingH [PR 1179](https://github.com/CentaurusInfra/arktos/pull/1179)
+
+### 2. Allow new node join RP - manually set up full arktos scale out cluster - Carl
+1. Add new node into scale up cluster, update manual - DONE
+1. Add new node into scale out cluster, update manual - TBD
+
+### 3. Service support in arktos - Hongwei/Carl
+1. Implemented components, need to enable & verify (WIP)
+    1. kubernetes service entries: have to be network specific, instead of kubernetes global (done)
+    1. kube-dns (in kube-system namespace) service entries: have to be network specific; each network should have its own deployment (done)
+    1. Make flannel working in arktos
+        1. Scale up (done)
+        1. Scale out (WIP)
+    1. Start dns pods in arktos
+        1. Scale up (done)
+        1. Scale out (WIP)
+    1. Arktos network controller: whenever a teannt is created, the default network object should be created automatically, plus its kubernetes and kube-dns service entry; for flat type network, it should also take care of kube-dns deployment.
+1. kubelet: when initializing pod sandbox, should provision /etc/resolv.conf with proper kube-dns_{network} service IP
+1. Make Kube proxy aware multi-tenancy
+1. Simple on/off feature gate(s)
+1. Containerize network controller
+1. Data entry in Prometheus (and solve previous 404 issue)
+
+### 4. Security alert (TBD)
+1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
+    1. github.com/gorilla/websocket to v1.4.1: code/PR ready: https://github.com/CentaurusInfra/arktos/pull/1127 - (DONE - Sonya)
+    2. containerd to v1.4.8: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924 
+    3. runc to v1.0.0-rc95: As dependency, k8s.io/utils upgrade is necessary; tracked by issue https://github.com/CentaurusInfra/arktos/issues/924
+
+### 5. Scalability improvement thoughts
+1. Reduce perf test duration
+    1. Increase QPS for latency pod creation - perhaps in cluster loader (saturation 20->100, latency 5->25?)
+1. Fine tuning
+    1. Evaluate all list requests from clients that go to ETCD directly (on demand)
 
 ## Completed Task
 1. Burst scheduling support
