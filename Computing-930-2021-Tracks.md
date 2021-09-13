@@ -16,15 +16,15 @@
 
 ## Current Work in Progress (9/13)
 ### 1. Burst scheduling support & minimal management cost for 50K cluster
-a.  1TP/1RP maximal nodes - 25K
+a.  1TP/1RP maximal nodes - 1x25K
 
 | Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
 | ---  | ---:| ---:|----:|----:|----:|:---|
-| 8/26 | 25K | 100 | 1.8 | 2.7 | 5.0 | Reduced list/watch pods in perf test |
-| 9/01 | 25K | 100 | 1.8 | 2.7 | 4.9 | Using event receiving time as watch time in perf test |
-| 9/08 | 25K | 100 | 1.8 | 2.6 | 4.5 | Index pod by label selector in perf test |
+| 8/26 | 1x25K | 100 | 1.8 | 2.7 | 5.0 | Reduced list/watch pods in perf test |
+| 9/01 | 1x25K | 100 | 1.8 | 2.7 | 4.9 | Using event receiving time as watch time in perf test |
+| 9/08 | 1x25K | 100 | 1.8 | 2.6 | 4.5 | Index pod by label selector in perf test |
 
-b. 2TP/2RP 50K node
+b. 2TP/2RP 2x25K=50K node
 
 | Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
 | ---  | ---:| ---:|----:|----:|----:|:---|
@@ -33,11 +33,11 @@ b. 2TP/2RP 50K node
 | 9/09 |2x25K| 100 |1.83<br>1.85|2.81<br>2.80|9.89<br>9.01| 9/8 + increased cache size for pod to accomodate 25K cluster |
 
 c. 50K cluster tp99 improvement thoughts
-    1. API server watcher indexer (increased # of watchers seems reduce tp 99 performance) - YingH - no need
-    1. API server field selector indexer (kubelet uses fieldSelector as node name) - YingH - no need
-    1. Reduce # of secret watcher - Yunwen
-    1. Increase pod cache size - YingH [PR 1175](https://github.com/CentaurusInfra/arktos/pull/1175)
-    1. Send fake bookmark event to client to reduce size of initEvents - YingH [PR 1179](https://github.com/CentaurusInfra/arktos/pull/1179)
++ API server watcher indexer (increased # of watchers seems reduce tp 99 performance) - YingH - no need
++ API server field selector indexer (kubelet uses fieldSelector as node name) - YingH - no need
++ Reduce # of secret watcher - Yunwen
++ Increase pod cache size - YingH [PR 1175](https://github.com/CentaurusInfra/arktos/pull/1175)
++ Send fake bookmark event to client to reduce size of initEvents - YingH [PR 1179](https://github.com/CentaurusInfra/arktos/pull/1179)
 
 ### 2. Allow new node join RP - manually set up full arktos scale out cluster - Carl
 1. Add new node into scale up cluster, update manual - DONE
