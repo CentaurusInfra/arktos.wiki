@@ -20,9 +20,9 @@ a.  1TP/1RP maximal nodes - 1x25K
 
 | Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
 | ---  | ---:| ---:|----:|----:|----:|:---|
-| 8/26 | 1x25K | 100 | 1.8 | 2.7 | 5.0 | Reduced list/watch pods in perf test |
-| 9/01 | 1x25K | 100 | 1.8 | 2.7 | 4.9 | Using event receiving time as watch time in perf test |
-| 9/08 | 1x25K | 100 | 1.8 | 2.6 | 4.5 | Index pod by label selector in perf test |
+| 8/26 | 1x25K | 1x100 | 1.8 | 2.7 | 5.0 | Reduced list/watch pods in perf test |
+| 9/01 | 1x25K | 1x100 | 1.8 | 2.7 | 4.9 | Using event receiving time as watch time in perf test |
+| 9/08 | 1x25K | 1x100 | 1.8 | 2.6 | 4.5 | Index pod by label selector in perf test |
 
 b. 2TP/2RP 2x25K=50K node
 
