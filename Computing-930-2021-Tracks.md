@@ -5,7 +5,8 @@
     - 50K cluster QPS 200: 5TP/5RP, 3TP/4RP possible < 200
 1. Minimal management cost for 50K cluster
     - Number of TP <= 5, number of RP <= 5
-1. Daemonset handling in RP
+1. Service Support in scale out cluster
+1. Daemonset handling in RP (on hold in favor of service support)
     - System tenant only
     - Multi-tenancy daemonset out of scope
 1. System partition pod handling raw design
