@@ -1448,7 +1448,7 @@ c33ecf282be (upstream/scale-out-poc-2021-0930) Add label name indexer to pod (#1
 ```
 - additional env var
 ```
-export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=150 --kube-api-burst=300"
 KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
 KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
 KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
@@ -1465,13 +1465,28 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1816.77689,
+        "Perc90": 2662.080838,
+        "Perc99": 5529.433075
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 2144.578815,
+        "Perc90": 5318.939241,
+        "Perc99": 8253.679783
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 163.4,
+  "perc90": 209.4,
+  "perc99": 237,
+  "max": 265
+}
 ```
