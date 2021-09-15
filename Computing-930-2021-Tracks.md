@@ -21,9 +21,11 @@ a.  1TP/1RP maximal nodes - 1x25K
 
 | Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
 | :---: | :---: | :---:|----:|----:|----:|:---|
-| 8/26 | 1x25K | 1x100 | 1.8 | 2.7 | 5.0 | Reduced list/watch pods in perf test |
-| 9/01 | 1x25K | 1x100 | 1.8 | 2.7 | 4.9 | Using event receiving time as watch time in perf test |
-| 9/08 | 1x25K | 1x100 | 1.8 | 2.6 | 4.5 | Index pod by label selector in perf test |
+| 8/26 | 1x25K | 100/5 | 1.82 | 2.65 | 5.00 | Reduced list/watch pods in perf test |
+| 9/01 | 1x25K | 100/5 | 1.82 | 2.65 | 4.88 | Using event receiving time as watch time in perf test |
+| 9/08 | 1x25K | 100/5 | 1.81 | 2.62 | 4.51 | Index pod by label selector in perf test |
+| 9/14 | 1x25K | 150/25 | 1.82 | 2.66 | 5.53 | * Increased cache size for 25K cluster (previous cachesize is for 10K cluster)<br>* Send bookmark event to client<br>* Saturation pod QPS 100 -> 150, Latency pod QPS 5->25 |
+| 9/15 | 1x30K | 150/30 | 1.83 | 2.76 | 6.96 | * Cachesize increased to 30K cluster<br>* Latency pod QPS 30 |
 
 b. 2TP/2RP 2x25K=50K node
 
@@ -32,13 +34,10 @@ b. 2TP/2RP 2x25K=50K node
 | 8/17 |2x25K| 2x100 |1.87<br>1.87|2.74<br>2.73|6.59<br>6.29| Could be incorrect as misconfiguration caused watchers number are much less than usually<br>(using as a reference) |
 | 9/02 |2x25K| 2x100 |1.87<br>1.87|2.90<br>2.84|9.14<br>8.27| Same as 9/1 1x25K cluster run|
 | 9/09 |2x25K| 2x100 |1.83<br>1.85|2.81<br>2.80|9.89<br>9.01| 9/8 + increased cache size for pod to accomodate 25K cluster |
+| 9/13 |2x25K| 2x100 |1.79<br>1.79|2.54<br>2.54|2.99<br>2.96| 9/9 + send bookmark event to client |
 
 c. 50K cluster tp99 improvement thoughts
-+ API server watcher indexer (increased # of watchers seems reduce tp 99 performance) - YingH - no need
-+ API server field selector indexer (kubelet uses fieldSelector as node name) - YingH - no need
 + Reduce # of secret watcher - Yunwen
-+ Increase pod cache size - YingH [PR 1175](https://github.com/CentaurusInfra/arktos/pull/1175)
-+ Send fake bookmark event to client to reduce size of initEvents - YingH [PR 1179](https://github.com/CentaurusInfra/arktos/pull/1179)
 
 ### 2. Allow new node join RP - manually set up full arktos scale out cluster - Carl
 1. Add new node into scale up cluster, update manual - DONE
@@ -93,6 +92,8 @@ c. 50K cluster tp99 improvement thoughts
         1. Increased watch timeout from 5min mean to 30 min mean (reverted - watch cannot be longer than 10 min)
         1. Reduce list pods from perf test [PR 1163](https://github.com/CentaurusInfra/arktos/pull/1163)
         1. Add indexer to perf test [PR 1169](https://github.com/CentaurusInfra/arktos/pull/1169)
+        1. Increase pod cache size - YingH [PR 1175](https://github.com/CentaurusInfra/arktos/pull/1175)
+        1. Send fake bookmark event to client to reduce size of initEvents - YingH [PR 1179](https://github.com/CentaurusInfra/arktos/pull/1179)
 1. Bug fix
     1. Fix user agent of event client - PR 1120 https://github.com/CentaurusInfra/arktos/pull/1120
 1. Minimal management cost for 50K cluster
