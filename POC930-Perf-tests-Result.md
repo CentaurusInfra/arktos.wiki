@@ -1527,17 +1527,37 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-30k/arktos/poc930-091521-1x1x30k
 
-- Test Result-density: Test finished with 
+- Test Result-density: Test finished with Status: Fail
+```
+E0915 19:51:31.426537   18980 clusterloader.go:221]   Status: Fail
+E0915 19:51:31.426541   18980 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.962550064s expected: 6s]
+```
 
 PodStartupLatency: 
 ```
 
+      "data": {
+        "Perc50": 1830.498221,
+        "Perc90": 2755.426461,
+        "Perc99": 6962.550064
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 3460.608304,
+        "Perc90": 7879.513122,
+        "Perc99": 10653.584051
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 175.4,
+  "perc90": 203,
+  "perc99": 258.8,
+  "max": 1641.6
+}
 ```
