@@ -15,9 +15,9 @@
 ## Release 0.8
 1. 5TP/5RP 50K cluster 20 QPS, pod start up latency <= 6s (p99)
 
-## Current Work in Progress (9/13)
+## Current Work in Progress (9/16)
 ### 1. Burst scheduling support & minimal management cost for 50K cluster
-a.  1TP/1RP maximal nodes - 1x25K
+a.  1TP/1RP maximal nodes - 1x30K
 
 | Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
 | :---: | :---: | :---:|----:|----:|----:|:---|
@@ -26,6 +26,7 @@ a.  1TP/1RP maximal nodes - 1x25K
 | 9/08 | 1x25K | 100/5 | 1.81 | 2.62 | 4.51 | Index pod by label selector in perf test |
 | 9/14 | 1x25K | 150/25 | 1.82 | 2.66 | 5.53 | * Increased cache size for 25K cluster (previous cachesize is for 10K cluster)<br>* Send bookmark event to client<br>* Saturation pod QPS 100 -> 150, Latency pod QPS 5->25 |
 | 9/15 | 1x30K | 150/30 | 1.83 | 2.76 | 6.96 | * Cachesize increased to 30K cluster<br>* Latency pod QPS 30 |
+| 9/16 | 1x35K | 150/35 | WIP | | | * Cachesize increased to 35K cluster<br>* Latency pod QPS 35 |
 
 b. 2TP/2RP 2x25K=50K node
 
@@ -39,11 +40,7 @@ b. 2TP/2RP 2x25K=50K node
 c. 50K cluster tp99 improvement thoughts
 + Reduce # of secret watcher - Yunwen
 
-### 2. Allow new node join RP - manually set up full arktos scale out cluster - Carl
-1. Add new node into scale up cluster, update manual - DONE
-1. Add new node into scale out cluster, update manual - TBD
-
-### 3. Service support in arktos - Hongwei/Carl
+### 2. Service support in arktos - Hongwei/Carl
 1. Implemented components, need to enable & verify (WIP)
     1. kubernetes service entries: have to be network specific, instead of kubernetes global (done)
     1. kube-dns (in kube-system namespace) service entries: have to be network specific; each network should have its own deployment (done)
@@ -59,6 +56,10 @@ c. 50K cluster tp99 improvement thoughts
 1. Simple on/off feature gate(s)
 1. Containerize network controller
 1. Data entry in Prometheus (and solve previous 404 issue)
+
+### 3. Allow new node join RP - manually set up full arktos scale out cluster - Carl
+1. Add new node into scale up cluster, update manual - DONE
+1. Add new node into scale out cluster, update manual - TBD
 
 ### 4. Security alert (TBD)
 1. [Issue 1126](https://github.com/CentaurusInfra/arktos/issues/1126) - github dependabot alerts
