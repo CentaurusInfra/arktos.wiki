@@ -1561,3 +1561,57 @@ SchedulingThroughput:
   "max": 1641.6
 }
 ```
+
+
+
+## 09/16/2021 [Scale-out][POC930] 1TP*1RP*35k qps 150
+- Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/tree/poc20210930-perf-0916 
+```
+8dfdbbfb5b7 (HEAD -> poc20210930-perf-0916) update target-ram-mb = ${NUM_NODES} * 60
+580c67e3607 update perftest tuningSets qpsLoad to 35
+dc7402e5768 Reduce threshold of send bookmark event. But only does it for watcher that is very specific.
+48d066ed10d Send fake bookmark event to client to reduce size of initEvents.
+5189028f447 Add log for apiserver watch channel size
+9143216213c add POD_STARTUP_LATENCY_THRESHOLD override for 25K_nodes (#1158)
+ee9f27920c7 Add constants to skip deleting latency pods or satuationn pods (#1159)
+28df4b35c2a add 5 minutes delay before cleanup resources
+6fa5b55189c Increase log level for watch closing due to expiration
+c33ecf282be (upstream/scale-out-poc-2021-0930) Add label name indexer to pod (#1169)
+8f718d2fbde porting community perftest PR 1855 Add channel for events to PodStartupLatency
+49596b7fc55 community perftest PR 1780: Migrate NewInformer to cache.ListerWatcher
+5651252ad6e Merge pull request #1165 from sonyafenge/fixETCDinstallerror
+5ddd1ddf5ad Add "create_to_run" to pod latency"
+...
+```
+- additional env var
+```
+export KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=150 --kube-api-burst=300"
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
+KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=40000 --max-requests-inflight=80000"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: change pod latency threshold to 6s; skip deleting saturation pods; skip deleting latency pods
+```
+--testoverrides=./testing/density/25k_nodes/override.yaml
+--testoverrides=./testing/experiments/deleting_saturation_pods.yaml
+--testoverrides=./testing/experiments/deleting_latency_pods.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-35k/arktos/poc930-091621-1x1x35k
+
+- Test Result-density: Test finished with Status: Fail
+```
+
+```
+
+PodStartupLatency: 
+```
+
+```
+SaturationPodStartupLatency:
+```
+
+```
+SchedulingThroughput:
+```
+
+```
