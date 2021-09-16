@@ -1600,18 +1600,41 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 
 - Test Result-density: Test finished with Status: Fail
 ```
+E0916 20:07:57.093545   18130 clusterloader.go:221]   Status: Fail
+E0916 20:07:57.093549   18130 clusterloader.go:223]   Errors: [namespace jieeyz-testns object latency-deployment-30 creation error: the server is currently unable to handle the request
+…….
+measurement call WaitForControlledPodsRunning - WaitForRunningLatencyDeployments error: 2 objects timed out: Deployments: arktos/01qlqx-testns/latency-deployment-0, arktos/01qlqx-testns/latency-deployment-2
+measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 8.626109645s expected: 6s]
 
 ```
 
 PodStartupLatency: 
 ```
+"data": {
+        "Perc50": 1866.946704,
+        "Perc90": 2888.931091,
+        "Perc99": 8626.109645
+      },
+      "unit": "ms",
 
 ```
 SaturationPodStartupLatency:
 ```
+"data": {
+        "Perc50": 5716.501344,
+        "Perc90": 11555.876429,
+        "Perc99": 17591.731826
+      },
+      "unit": "ms",
 
 ```
 SchedulingThroughput:
 ```
+{
+  "perc50": 179,
+  "perc90": 216.4,
+  "perc99": 295,
+  "max": 383.2
+}
 
 ```
