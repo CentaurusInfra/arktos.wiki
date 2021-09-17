@@ -37,8 +37,13 @@ b. 2TP/2RP 2x25K=50K node
 | 9/09 |2x25K| 2x100 |1.83<br>1.85|2.81<br>2.80|9.89<br>9.01| 9/8 + increased cache size for pod to accomodate 25K cluster |
 | 9/13 |2x25K| 2x100 |1.79<br>1.79|2.54<br>2.54|2.99<br>2.96| 9/9 + send bookmark event to client |
 
-c. 50K cluster tp99 improvement thoughts
-+ Reduce # of secret watcher - Yunwen
+c. 930 release test plan
+. Scale up/scale out/1TP1RP/2TP2RP 50K
+. Density/Load
+. Cluster QPS/Latency pod QPS
+
+d. 50K cluster tp99 improvement thoughts
++ Reduce # of secret watcher - Yunwen (TBD)
 
 ### 2. Service support in arktos - Hongwei/Carl
 1. Implemented components, need to enable & verify (WIP)
