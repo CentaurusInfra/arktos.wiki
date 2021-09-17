@@ -19,14 +19,14 @@
 ### 1. Burst scheduling support & minimal management cost for 50K cluster
 a.  1TP/1RP maximal nodes - 1x30K
 
-| Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes |
-| :---: | :---: | :---:|----:|----:|----:|:---|
-| 8/26 | 1x25K | 100/5 | 1.82 | 2.65 | 5.00 | Reduced list/watch pods in perf test |
-| 9/01 | 1x25K | 100/5 | 1.82 | 2.65 | 4.88 | Using event receiving time as watch time in perf test |
-| 9/08 | 1x25K | 100/5 | 1.81 | 2.62 | 4.51 | Index pod by label selector in perf test |
-| 9/14 | 1x25K | 150/25 | 1.82 | 2.66 | 5.53 | * Increased cache size for 25K cluster (previous cachesize is for 10K cluster)<br>* Send bookmark event to client<br>* Saturation pod QPS 100 -> 150, Latency pod QPS 5->25 |
-| 9/15 | 1x30K | 150/30 | 1.83 | 2.76 | 6.96 | * Cachesize increased to 30K cluster<br>* Latency pod QPS 30 |
-| 9/16 | 1x35K | 150/35 | 1.87 | 2.89 | 8.63 | * Cachesize increased to 35K cluster<br>* Latency pod QPS 35<br>* KCM 500 error |
+| Date | Cluster Size | QPS | p50(s) | p90(s) | p99(s) | Changes | Note |
+| :---: | :---: | :---:|----:|----:|----:|:---|:---|
+| 8/26 | 1x25K | 100/5 | 1.82 | 2.65 | 5.00 | Reduced list/watch pods in perf test ||
+| 9/01 | 1x25K | 100/5 | 1.82 | 2.65 | 4.88 | Using event receiving time as watch time in perf test ||
+| 9/08 | 1x25K | 100/5 | 1.81 | 2.62 | 4.51 | Index pod by label selector in perf test ||
+| 9/14 | 1x25K | 150/25 | 1.82 | 2.66 | 5.53 | * Increased cache size for 25K cluster (previous cachesize is for 10K cluster)<br>* Send bookmark event to client<br>* Saturation pod QPS 100 -> 150, Latency pod QPS 5->25 ||
+| 9/15 | 1x30K | 150/30 | 1.83 | 2.76 | 6.96 | * Cachesize increased to 30K cluster<br>* Latency pod QPS 30 ||
+| 9/16 | 1x35K | 150/35 | 1.87 | 2.89 | 8.63 | * Cachesize increased to 35K cluster<br>* Latency pod QPS 35 | * KCM 500 error |
 
 b. 2TP/2RP 2x25K=50K node
 
