@@ -26,7 +26,7 @@ a.  1TP/1RP maximal nodes - 1x30K
 | 9/08 | 1x25K | 100/5 | 1.81 | 2.62 | 4.51 | Index pod by label selector in perf test |
 | 9/14 | 1x25K | 150/25 | 1.82 | 2.66 | 5.53 | * Increased cache size for 25K cluster (previous cachesize is for 10K cluster)<br>* Send bookmark event to client<br>* Saturation pod QPS 100 -> 150, Latency pod QPS 5->25 |
 | 9/15 | 1x30K | 150/30 | 1.83 | 2.76 | 6.96 | * Cachesize increased to 30K cluster<br>* Latency pod QPS 30 |
-| 9/16 | 1x35K | 150/35 | WIP | | | * Cachesize increased to 35K cluster<br>* Latency pod QPS 35 |
+| 9/16 | 1x35K | 150/35 | 1.87 | 2.89 | 8.63 | * Cachesize increased to 35K cluster<br>* Latency pod QPS 35<br>* KCM 500 error |
 
 b. 2TP/2RP 2x25K=50K node
 
