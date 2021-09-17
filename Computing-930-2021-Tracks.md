@@ -38,9 +38,9 @@ b. 2TP/2RP 2x25K=50K node
 | 9/13 |2x25K| 2x100 |1.79<br>1.79|2.54<br>2.54|2.99<br>2.96| 9/9 + send bookmark event to client |
 
 c. 930 release test plan
-. Scale up/scale out/1TP1RP/2TP2RP 50K
-. Density/Load
-. Cluster QPS/Latency pod QPS
++ Scale up/scale out/1TP1RP/2TP2RP 50K
++ Density/Load
++ Cluster QPS/Latency pod QPS
 
 d. 50K cluster tp99 improvement thoughts
 + Reduce # of secret watcher - Yunwen (TBD)
