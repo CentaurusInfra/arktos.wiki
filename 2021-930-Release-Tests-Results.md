@@ -45,7 +45,7 @@ SCALEOUT_TEST_TENANT=zeta RUN_PREFIX=poc930-041621-2x2x15k PERF_LOG_DIR=/home/so
 ```
 
 
-## 09/20/2021 [Scale-out][Master] 1TP*1RP*500 qps 150
+## 09/20/2021 [Scale-out][Master] 1TP*1RP*500 qps 100
 - Build and commit information:  https://github.com/CentaurusInfra/arktos 
 ```
 1c72316c4ec (HEAD, upstream/master) Pick up 930 fix in role for node-impam-controller (#1186)
@@ -122,7 +122,7 @@ PodStartupLatency:
 
 
 
-## 09/20/2021 [Scale-up][Master] 1k qps 150
+## 09/20/2021 [Scale-up][Master] 1k qps 100
 - Build and commit information:  https://github.com/CentaurusInfra/arktos 
 ```
 1c72316c4ec (HEAD, upstream/master) Pick up 930 fix in role for node-impam-controller (#1186)
@@ -195,3 +195,61 @@ PodStartupLatency:
       },
       "unit": "ms",
 ```
+
+
+## 09/20/2021 [Scale-out][Master] 1TP*1RP*1k qps 100
+- Build and commit information:  https://github.com/CentaurusInfra/arktos 
+```
+1c72316c4ec (HEAD, upstream/master) Pick up 930 fix in role for node-impam-controller (#1186)
+7cbde9ee88e arktos-network-controller introduces arg to make names of resources it creates not fully hardcoded (#1177)
+b30b32f77a4 adds deployment network admission controller to enforce network label in deployment spec (#1174)
+c3528796abc scale-out: kube-proxy connects to multiple TPs and arranges service/endpoint in tenant aware way  (#1172)
+d34f1579605 porting changes from community issue 77733 (#1151) (#1173)
+ac9d025672d Update Etcd to 3.4.3 (#1188)
+58acf5437be PR 96117 - Disable watchcache for events 1.18 (#1184)
+fabe3bbf0ea Send fake bookmark event to client to reduce size of initEvents (#1183)
+64e96aa9bfa (sindica/master) Reduce kubelet getting node (#835)
+fb51e0eed57 Set user agent for clients when talking to api servers in the partition - fix scale out client identity (#1125)
+2e83ef8b6cd Add constants to skip deleting latency pods or satuationn pods (#1159)
+1561a2722b2 add POD_STARTUP_LATENCY_THRESHOLD override for 25K_nodes (#1158)
+3bf7b03f3af (origin/master, origin/HEAD) bump github.com/gorilla/websocket  to v1.4.2 to fix integer overflow vulnerability (#1127)
+e270ec985d9 Use watch instead of list pods in node controller (#1129)
+...
+```
+- additional env var
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150”
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450" 
+KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: Deamonset is disabled by default
+```
+--testoverrides=./testing/experiments/disable_pvs.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-1000/arktos/rel930-092021-1x1x1k
+
+- **Density** Test Result: Test finished with Status: Success
+
+
+PodStartupLatency: 
+```
+
+```
+SaturationPodStartupLatency:
+```
+
+```
+SchedulingThroughput:
+```
+
+```
+
+- **Load** Test Result: Test finished with Status: Success
+
+PodStartupLatency: 
+```
+
+```
+
+
