@@ -159,16 +159,39 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 
 PodStartupLatency: 
 ```
+"data": {
+        "Perc50": 1746.712945,
+        "Perc90": 2460.305625,
+        "Perc99": 2866.544242
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
+"data": {
+        "Perc50": 1879.837238,
+        "Perc90": 2681.480384,
+        "Perc99": 3445.401847
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
+{
+  "perc50": 149.8,
+  "perc90": 151.6,
+  "perc99": 199.6,
+  "max": 199.6
+}
 ```
 - **Load** Test Result: Test finished with Status: Success
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 2017.372876,
+        "Perc90": 2844.70221,
+        "Perc99": 3746.805639
+      },
+      "unit": "ms",
 ```
