@@ -71,7 +71,7 @@ KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
 KUBE_APISERVER_EXTRA_ARGS="--max-mutating-requests-inflight=20000 --max-requests-inflight=40000"
 KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
 ```
-- Additional perf config: change pod latency threshold to 6s; skip deleting saturation pods; skip deleting latency pods
+- Additional perf config: Deamonset is disabled by default
 ```
 --testoverrides=./testing/experiments/disable_pvs.yaml
 ```
