@@ -45,6 +45,20 @@ SCALEOUT_TEST_TENANT=zeta RUN_PREFIX=poc930-041621-2x2x15k PERF_LOG_DIR=/home/so
 ```
 
 
+### Scale-out: TP + RP
+Node Num | Test Setup | Test Scope | Test Setup |  Cluster QPS/Latency pod QPS |  Run Status | Run Date  | Log Address
+----------| ------ | ---- | ---- | ---- | ---- | ---- | ---- |
+500 | Kubemark Hollow-node | Density&Load | 1TP + 1RP | 100/5 | Done | 9/20/2021 | sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/rel930-092021-1x1x500
+1K | Kubemark Hollow-node | Load Only | 1TP + 1RP | 100/5 | Done | 9/20/2021 | sonyadev4: /home/sonyali/logs/perf-test/gce-1000/arktos/rel930-092021-1x1x1k
+30K | Kubemark Hollow-node | Density | 1TP + 1RP  | 120/30 | yet to start |  |
+30K | Kubemark Hollow-node | Density | 1TP + 1RP  | 120/5 | yet to start |  |
+50K | Kubemark Hollow-node | Density | 2TP + 2RP  | 100/25 | yet to start |  |
+
+### Scale-up: 1apiserver
+Node Num | Test Setup | Test Scope |   Run Status | Run Date  | Log Address 
+----------| ------ | ---- | ---- | ---- | ---- |
+1K | Kubemark Hollow-node | Load/Density |  Done | 9/20/2021 | sonyadev4: /home/sonyali/logs/perf-test/gce-1000/arktos/up-rel930-092021-1k
+
 ## 09/20/2021 [Scale-out][Master] 1TP*1RP*500 qps 100
 - Build and commit information:  https://github.com/CentaurusInfra/arktos 
 ```
