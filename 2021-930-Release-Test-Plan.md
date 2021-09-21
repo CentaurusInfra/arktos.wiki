@@ -17,16 +17,16 @@ WIP | Latency of non-streaming read-only API calls | 99th percentile per cluste 
 ### Scale-out: TP + RP
 Node Num | Test Setup | Test Scope | Test Setup |  Cluster QPS/Latency pod QPS |  ETA |
 ----------| ------ | ---- | ---- | ---- | ---- |
-500 | Kubemark Hollow-node | Density&Load | 1TP + 1RP | 100/5 | 9/22/2021
-1K | Kubemark Hollow-node | Load Only | 1TP + 1RP | 100/5 | 9/22/2021
-30K | Kubemark Hollow-node | Density | 1TP + 1RP  | 120/30 | 9/24/2021
-30K | Kubemark Hollow-node | Density | 1TP + 1RP  | 120/5 | 9/24/2021
-50K | Kubemark Hollow-node | Density | 2TP + 2RP  | 100/25 | 9/28/2021
+500 | Kubemark Hollow-node | Density&Load | 1TP + 1RP | 100/5 | 9/20/2021 - DONE
+1K | Kubemark Hollow-node | Load Only | 1TP + 1RP | 100/5 | 9/20/2021 - DONE
+30K | Kubemark Hollow-node | Density | 1TP + 1RP  | 120/30 | 9/24/2021 - TODO
+30K | Kubemark Hollow-node | Density | 1TP + 1RP  | 120/5 | 9/24/2021 - TODO
+50K | Kubemark Hollow-node | Density | 2TP + 2RP  | 100/25 | 9/28/2021 - TODO
 
 ### Scale-up: 1apiserver
 Node Num | Test Setup | Test Scope | ETA | 
 ----------| ------ | ---- | ---- |
-1K | Kubemark Hollow-node | Load/Density | 9/22/2021
+1K | Kubemark Hollow-node | Load/Density | 9/20/2021 - DONE
 
 ## Test Results
 https://github.com/CentaurusInfra/arktos/wiki/2021-930-Release-Tests-Results
