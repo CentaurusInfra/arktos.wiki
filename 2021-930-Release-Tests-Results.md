@@ -243,27 +243,16 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-1000/arktos/rel930-092021-1x1x1k
 
-- **Density** Test Result: Test finished with Status: Success
-
-
-PodStartupLatency: 
-```
-
-```
-SaturationPodStartupLatency:
-```
-
-```
-SchedulingThroughput:
-```
-
-```
-
 - **Load** Test Result: Test finished with Status: Success
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1907.033333,
+        "Perc90": 2617.332192,
+        "Perc99": 3329.851975
+      },
+      "unit": "ms",
 ```
 
 
