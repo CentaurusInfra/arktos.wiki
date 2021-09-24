@@ -59,7 +59,7 @@ Node Num | Test Setup | Test Scope |   Run Status | Run Date  | Log Address
 ----------| ------ | ---- | ---- | ---- | ---- |
 1K | Kubemark Hollow-node | Load/Density |  Done | 9/20/2021 | sonyadev4: /home/sonyali/logs/perf-test/gce-1000/arktos/up-rel930-092021-1k
 
-## 09/20/2021 [Scale-out][Master] 1TP*1RP*500 qps 100
+## 09/20/2021 [Scale-out][Master] 1TPx1RPx500 qps 100
 - Build and commit information:  https://github.com/CentaurusInfra/arktos 
 ```
 1c72316c4ec (HEAD, upstream/master) Pick up 930 fix in role for node-impam-controller (#1186)
@@ -211,7 +211,7 @@ PodStartupLatency:
 ```
 
 
-## 09/20/2021 [Scale-out][Master] 1TP*1RP*1k qps 100
+## 09/20/2021 [Scale-out][Master] 1TPx1RPx1k qps 100
 - Build and commit information:  https://github.com/CentaurusInfra/arktos 
 ```
 1c72316c4ec (HEAD, upstream/master) Pick up 930 fix in role for node-impam-controller (#1186)
@@ -256,3 +256,283 @@ PodStartupLatency:
 ```
 
 
+
+
+## 09/21/2021 [Scale-out][Master] 1TPx1RPx30k qps 120/30
+- Build and commit information:  https://github.com/CentaurusInfra/arktos 
+```
+3327b72797e (HEAD -> rel20210930-perf-0921) override tuningsets qps for 25k and 30k nodes
+01fc7f2ff3e (upstream/master) Update apiserver for large-scale cluster: target-ram-mb, max_request_inflight,max_mutating_request_inflight (#1185)
+1c72316c4ec Pick up 930 fix in role for node-impam-controller (#1186)
+7cbde9ee88e arktos-network-controller introduces arg to make names of resources it creates not fully hardcoded (#1177)
+b30b32f77a4 adds deployment network admission controller to enforce network label in deployment spec (#1174)
+c3528796abc scale-out: kube-proxy connects to multiple TPs and arranges service/endpoint in tenant aware way  (#1172)
+d34f1579605 porting changes from community issue 77733 (#1151) (#1173)
+ac9d025672d Update Etcd to 3.4.3 (#1188)
+58acf5437be PR 96117 - Disable watchcache for events 1.18 (#1184)
+fabe3bbf0ea Send fake bookmark event to client to reduce size of initEvents (#1183)
+64e96aa9bfa (sindica/master) Reduce kubelet getting node (#835)
+fb51e0eed57 Set user agent for clients when talking to api servers in the partition - fix scale out client identity (#1125)
+2e83ef8b6cd Add constants to skip deleting latency pods or satuationn pods (#1159)
+1561a2722b2 add POD_STARTUP_LATENCY_THRESHOLD override for 25K_nodes (#1158)
+3bf7b03f3af (origin/master, origin/HEAD) bump github.com/gorilla/websocket  to v1.4.2 to fix integer overflow vulnerability (#1127)
+e270ec985d9 Use watch instead of list pods in node controller (#1129)
+b303fda3e88 (issue-1126) Updated README.md
+1437e379d7d Updated README.md
+459fc85571a (arktos-perf/master) Fix a bug that event client was created with wrong user agent (#1120)
+...
+```
+- additional env var
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=120 --kube-api-burst=200" 
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450" 
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: Deamonset is disabled by default
+```
+--testoverrides=./testing/density/30k_nodes/override.yaml
+--testoverrides=./testing/experiments/deleting_saturation_pods.yaml
+--testoverrides=./testing/experiments/deleting_latency_pods.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/ logs/perf-test/gce-30k/arktos/rel930-092121-1x1x30k
+
+- **Density** Test Result: Test finished with Status: Fail
+```
+E0921 20:14:22.240119   16673 clusterloader.go:220]   Test: testing/density/config.yaml
+
+E0921 20:14:22.240124   16673 clusterloader.go:221]   Status: Fail
+
+E0921 20:14:22.240129   16673 clusterloader.go:223]   Errors: [namespace 7ygz6l-testns object latency-deployment-24 creation error: the server is currently unable to handle the request
+
+namespace 7ygz6l-testns object latency-deployment-31 creation error: the server is currently unable to handle the request 
+```
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 213582.848197,
+        "Perc90": 1232935.677379,
+        "Perc99": 1373512.405907
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 2049.810256,
+        "Perc90": 5748.047782,
+        "Perc99": 10077.930794
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 126.2,
+  "perc90": 176,
+  "perc99": 213,
+  "max": 330
+}
+```
+
+
+
+## 09/22/2021 [Scale-out][Master] 1TPx1RPx500 qps 100/5
+- Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/tree/rel20210930-perf-0922 
+```
+98a04d332c9 (HEAD -> rel20210930-perf-0922, arktos-perf/rel20210930-perf-0922) fix pod_startup_letancy unused "strings" error
+685d90975fe make update
+36545fb2492 porting community perftest PR 1855 Add channel for events to PodStartupLatency
+ca08a7449fb community perftest PR 1780: Migrate NewInformer to cache.ListerWatcher
+ac3834ffac1 Add label name indexer to pod (#1169) * Add label name indexer to pod * Add label group indexer to pod * Add namespace to LabelName indexer. Label group does not need it. * Remove excessive klog.
+4dad0f0d17a Reduce perf test list all pods from API server cache
+c11f4f3d99d (upstream/master) scale-up.sh: able to install flannel cni plugin (#1191)
+ac410eacbae (sindica/master) scale-up.sh enables network service support by default (#1190)
+8998a61c981 This PR is to fix both issue #1180 and issue #1140 after consolidating with PR1176 (#1181)
+50f7a1f6f32 override tuningsets qps for 25k and 30k nodes (#1193)
+01fc7f2ff3e Update apiserver for large-scale cluster: target-ram-mb, max_request_inflight,max_mutating_request_inflight (#1185)
+1c72316c4ec Pick up 930 fix in role for node-impam-controller (#1186)
+7cbde9ee88e arktos-network-controller introduces arg to make names of resources it creates not fully hardcoded (#1177)
+b30b32f77a4 adds deployment network admission controller to enforce network label in deployment spec (#1174)
+c3528796abc scale-out: kube-proxy connects to multiple TPs and arranges service/endpoint in tenant aware way  (#1172)
+d34f1579605 porting changes from community issue 77733 (#1151) (#1173)
+ac9d025672d Update Etcd to 3.4.3 (#1188)
+...
+```
+- additional env var
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150”
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450" 
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: Deamonset is disabled by default
+```
+--testoverrides=./testing/experiments/disable_pvs.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/rel930-092221-1x1x500
+
+- **Density** Test Result: Test finished with Status: Success
+
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1742.573995,
+        "Perc90": 2538.55223,
+        "Perc99": 2852.663696
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 1899.762792,
+        "Perc90": 2722.588321,
+        "Perc99": 3542.395359
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 99.8,
+  "perc90": 100.2,
+  "perc99": 123.2,
+  "max": 123.2
+}
+```
+
+
+## 09/23/2021 [Scale-out][Master] 1TPx1RPx30k qps 120/30
+- Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/tree/rel20210930-perf-0922 
+```
+98a04d332c9 (HEAD -> rel20210930-perf-0922, arktos-perf/rel20210930-perf-0922) fix pod_startup_letancy unused "strings" error
+685d90975fe make update
+36545fb2492 porting community perftest PR 1855 Add channel for events to PodStartupLatency
+ca08a7449fb community perftest PR 1780: Migrate NewInformer to cache.ListerWatcher
+ac3834ffac1 Add label name indexer to pod (#1169) * Add label name indexer to pod * Add label group indexer to pod * Add namespace to LabelName indexer. Label group does not need it. * Remove excessive klog.
+4dad0f0d17a Reduce perf test list all pods from API server cache
+c11f4f3d99d (upstream/master) scale-up.sh: able to install flannel cni plugin (#1191)
+ac410eacbae (sindica/master) scale-up.sh enables network service support by default (#1190)
+8998a61c981 This PR is to fix both issue #1180 and issue #1140 after consolidating with PR1176 (#1181)
+50f7a1f6f32 override tuningsets qps for 25k and 30k nodes (#1193)
+01fc7f2ff3e Update apiserver for large-scale cluster: target-ram-mb, max_request_inflight,max_mutating_request_inflight (#1185)
+1c72316c4ec Pick up 930 fix in role for node-impam-controller (#1186)
+7cbde9ee88e arktos-network-controller introduces arg to make names of resources it creates not fully hardcoded (#1177)
+b30b32f77a4 adds deployment network admission controller to enforce network label in deployment spec (#1174)
+c3528796abc scale-out: kube-proxy connects to multiple TPs and arranges service/endpoint in tenant aware way  (#1172)
+d34f1579605 porting changes from community issue 77733 (#1151) (#1173)
+ac9d025672d Update Etcd to 3.4.3 (#1188)
+...
+```
+- additional env var
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=120 --kube-api-burst=200"
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: Deamonset is disabled by default
+```
+--testoverrides=./testing/density/30k_nodes/override.yaml
+--testoverrides=./testing/experiments/deleting_saturation_pods.yaml
+--testoverrides=./testing/experiments/deleting_latency_pods.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-30k/arktos/rel930-092321-1x1x30k
+
+- **Density** Test Result: Test finished with Status: Fail
+```
+E0923 20:11:47.705971   27171 clusterloader.go:221]   Status: Fail
+
+E0923 20:11:47.705977   27171 clusterloader.go:223]   Errors: [namespace h1ce91-testns object latency-deployment-90 creation error: the server is currently unable to handle the request
+
+namespace h1ce91-testns object latency-deployment-89 creation error: the server is currently unable to handle the request
+
+namespace h3js08-testns object latency-deployment-60 creation error: the server is currently unable to handle the request
+
+namespace hapkya-testns object latency-deployment-32 creation error: the server is currently unable to handle the request
+
+measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.533546393s expected: 6s] 
+```
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1821.18677,
+        "Perc90": 2705.852053,
+        "Perc99": 6533.546393
+      },
+      "unit": "ms",
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 2005.007709,
+        "Perc90": 5068.307921,
+        "Perc99": 9758.550924
+      },
+      "unit": "ms",
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 130.2,
+  "perc90": 174.6,
+  "perc99": 213,
+  "max": 273.8
+}
+```
+
+
+
+## 09/24/2021 [Scale-out][Master] 1TPx1RPx25k qps 100/25
+- Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/tree/rel20210930-perf-0922 
+```
+98a04d332c9 (HEAD -> rel20210930-perf-0922, arktos-perf/rel20210930-perf-0922) fix pod_startup_letancy unused "strings" error
+685d90975fe make update
+36545fb2492 porting community perftest PR 1855 Add channel for events to PodStartupLatency
+ca08a7449fb community perftest PR 1780: Migrate NewInformer to cache.ListerWatcher
+ac3834ffac1 Add label name indexer to pod (#1169) * Add label name indexer to pod * Add label group indexer to pod * Add namespace to LabelName indexer. Label group does not need it. * Remove excessive klog.
+4dad0f0d17a Reduce perf test list all pods from API server cache
+c11f4f3d99d (upstream/master) scale-up.sh: able to install flannel cni plugin (#1191)
+ac410eacbae (sindica/master) scale-up.sh enables network service support by default (#1190)
+8998a61c981 This PR is to fix both issue #1180 and issue #1140 after consolidating with PR1176 (#1181)
+50f7a1f6f32 override tuningsets qps for 25k and 30k nodes (#1193)
+01fc7f2ff3e Update apiserver for large-scale cluster: target-ram-mb, max_request_inflight,max_mutating_request_inflight (#1185)
+1c72316c4ec Pick up 930 fix in role for node-impam-controller (#1186)
+7cbde9ee88e arktos-network-controller introduces arg to make names of resources it creates not fully hardcoded (#1177)
+b30b32f77a4 adds deployment network admission controller to enforce network label in deployment spec (#1174)
+c3528796abc scale-out: kube-proxy connects to multiple TPs and arranges service/endpoint in tenant aware way  (#1172)
+d34f1579605 porting changes from community issue 77733 (#1151) (#1173)
+ac9d025672d Update Etcd to 3.4.3 (#1188)
+...
+```
+- additional env var
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: Deamonset is disabled by default
+```
+--testoverrides=./testing/density/25k_nodes/override.yaml
+--testoverrides=./testing/experiments/deleting_saturation_pods.yaml
+--testoverrides=./testing/experiments/deleting_latency_pods.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/rel930-092421-1x1x25k
+
+- **Density** Test Result: Test finished with Status: Fail
+```
+```
+
+PodStartupLatency: 
+```
+
+```
+SaturationPodStartupLatency:
+```
+
+```
+SchedulingThroughput:
+```
+
+```
