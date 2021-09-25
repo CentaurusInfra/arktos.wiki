@@ -578,32 +578,69 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/rel930-092421-2x2x25k
 
-- **[tenant: arktos]** **Density** Test Result: Test finished with Status: Success
+- **[tenant: arktos]** **Density** Test Result: Test finished with Status: Fail
+```
+E0925 01:16:59.726305   30540 clusterloader.go:221]   Status: Fail
+E0925 01:16:59.726309   30540 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 7.330996568s expected: 6s]
+```
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1823.249553,
+        "Perc90": 2714.698314,
+        "Perc99": 7330.996568
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 2143.369185,
+        "Perc90": 6338.418495,
+        "Perc99": 9932.634617
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 109.2,
+  "perc90": 152.8,
+  "perc99": 174.2,
+  "max": 213.8
+}
 ```
 
-- **[tenant: zeta]** **Density** Test Result: Test finished with Status: Success
-
+- **[tenant: zeta]** **Density** Test Result: Test finished with Status: Fail
+```
+E0925 01:17:10.084820   22277 clusterloader.go:221]   Status: Fail
+E0925 01:17:10.084825   22277 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.721076779s expected: 6s]
+```
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1825.484868,
+        "Perc90": 2706.022757,
+        "Perc99": 6721.076779
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 2087.623312,
+        "Perc90": 5746.690191,
+        "Perc99": 9416.5884
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 106.8,
+  "perc90": 146,
+  "perc99": 160.4,
+  "max": 188
+}
 ```
