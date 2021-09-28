@@ -680,77 +680,154 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/rel930-092821-5x5x10k
 
-- **[tenant: arktos]** **Density** Test Result: Test finished with Status:
-```
+- **[tenant: arktos]** **Density** Test Result: Test finished with Status: Success
 
-```
 PodStartupLatency: 
 ```
+"data": {
+        "Perc50": 1783.545844,
+        "Perc90": 2575.56015,
+        "Perc99": 3706.2158
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
+"data": {
+        "Perc50": 1831.457888,
+        "Perc90": 2656.820495,
+        "Perc99": 4764.407715
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 40.8,
+  "perc90": 42,
+  "perc99": 62,
+  "max": 87.4
+}
 ```
 
-- **[tenant: Henry]** **Density** Test Result: Test finished with Status:
-```
+- **[tenant: henry]** **Density** Test Result: Test finished with Status: Success
 
-```
 PodStartupLatency: 
 ```
+"data": {
+        "Perc50": 1779.164613,
+        "Perc90": 2561.70658,
+        "Perc99": 3561.550662
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
+"data": {
+        "Perc50": 1821.950129,
+        "Perc90": 2625.102818,
+        "Perc99": 4322.774619
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 40.8,
+  "perc90": 42,
+  "perc99": 60.2,
+  "max": 79.8
+}
 ```
 
-- **[tenant: monkey]** **Density** Test Result: Test finished with Status:
-```
+- **[tenant: monkey]** **Density** Test Result: Test finished with Status: Success
 
-```
 PodStartupLatency: 
 ```
+"data": {
+        "Perc50": 1787.89895,
+        "Perc90": 2593.766248,
+        "Perc99": 3598.147676
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
+"data": {
+        "Perc50": 1828.158322,
+        "Perc90": 2629.762158,
+        "Perc99": 4328.23072
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
+{
+  "perc50": 40.8,
+  "perc90": 41.8,
+  "perc99": 58,
+  "max": 81.6
+}
 
 ```
 
-- **[tenant: rocket]** **Density** Test Result: Test finished with Status:
-```
+- **[tenant: rocket]** **Density** Test Result: Test finished with Status: Success
 
-```
 PodStartupLatency: 
 ```
+ "data": {
+        "Perc50": 1773.25844,
+        "Perc90": 2574.628331,
+        "Perc99": 3689.011339
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
+"data": {
+        "Perc50": 1827.429133,
+        "Perc90": 2632.549855,
+        "Perc99": 4391.774741
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
+{
+  "perc50": 40.8,
+  "perc90": 42.2,
+  "perc99": 60.2,
+  "max": 77.8
+}
 
 ```
 
-- **[tenant: zeta]** **Density** Test Result: Test finished with Status:
-```
+- **[tenant: zeta]** **Density** Test Result: Test finished with Status: Success
 
-```
 PodStartupLatency: 
 ```
+"data": {
+        "Perc50": 1774.708555,
+        "Perc90": 2570.66565,
+        "Perc99": 3644.615424
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
+"data": {
+        "Perc50": 1818.634157,
+        "Perc90": 2633.540978,
+        "Perc99": 4581.189088
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 40.8,
+  "perc90": 42,
+  "perc99": 58.2,
+  "max": 92.6
+}
 ```
