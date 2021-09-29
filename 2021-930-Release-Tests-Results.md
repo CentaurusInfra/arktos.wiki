@@ -831,3 +831,53 @@ SchedulingThroughput:
   "max": 92.6
 }
 ```
+
+
+
+
+## 09/29/2021 [Scale-out][Master] 1TPx1RPx25k qps 100/25
+- Build and commit information:  https://github.com/CentaurusInfra/arktos 
+```
+f1dc34945ea (HEAD, upstream/master) use available resolv.conf for ubuntu 16.04; fall back the dns upstream to 8.8.8.8 if not specified (#1203)
+bb5f56407c3 arktos-up-scale-out-poc.sh to start 2x2 scale-out cluster with service support enabled (#1199)
+514015dd625 Perf test reduce listpods (#1187)
+af9c041c4b0 bug fix: provide resolv.conf if the default is unavailable (#1197)
+3ef8cfd5726 Issue#1189: changes in arktos-up-scale-out-poc.sh for automation of local dev 1X1 scale-out setup (#1198)
+c11f4f3d99d scale-up.sh: able to install flannel cni plugin (#1191)
+ac410eacbae (sindica/master) scale-up.sh enables network service support by default (#1190)
+8998a61c981 This PR is to fix both issue #1180 and issue #1140 after consolidating with PR1176 (#1181)
+50f7a1f6f32 override tuningsets qps for 25k and 30k nodes (#1193)
+01fc7f2ff3e Update apiserver for large-scale cluster: target-ram-mb, max_request_inflight,max_mutating_request_inflight (#1185)
+1c72316c4ec Pick up 930 fix in role for node-impam-controller (#1186)
+7cbde9ee88e arktos-network-controller introduces arg to make names of resources it creates not fully hardcoded (#1177)
+b30b32f77a4 adds deployment network admission controller to enforce network label in deployment spec (#1174)
+c3528796abc scale-out: kube-proxy connects to multiple TPs and arranges service/endpoint in tenant aware way  (#1172)
+d34f1579605 porting changes from community issue 77733 (#1151) (#1173)
+...
+```
+- additional env var
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=100 --kube-api-burst=150"
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450"
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+- Additional perf config: Deamonset is disabled by default
+```
+--testoverrides=./testing/density/25k_nodes/override.yaml
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/rel930-092921-1x1x25k
+
+- **Density** Test Result: Test finished with Status: Success
+
+PodStartupLatency: 
+```
+
+```
+SaturationPodStartupLatency:
+```
+
+```
+SchedulingThroughput:
+```
+
+```
