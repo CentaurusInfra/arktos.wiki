@@ -52,7 +52,7 @@ Node Num | Test Setup | Test Scope | Test Setup |  Cluster QPS/Latency pod QPS |
 1K | Kubemark Hollow-node | Load Only | 1TP + 1RP | 100/5 | Done | 9/20/2021 | sonyadev4: /home/sonyali/logs/perf-test/gce-1000/arktos/rel930-092021-1x1x1k
 25K | Kubemark Hollow-node | Density | 1TP + 1RP  | 120/30 | Done | 9/29/2021 |sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/rel930-092921-1x1x25k
 25K | Kubemark Hollow-node | Density | 1TP + 1RP  | 120/5 | TBD |  |
-50K | Kubemark Hollow-node | Density | 2TP + 2RP  | 100/25 | In progress | 9/30/2021 | sonyadev4: 
+50K | Kubemark Hollow-node | Density | 2TP + 2RP  | 100/25 | Done | 9/30/2021 | sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/rel930-093021-2x2x25k 
 
 ### Scale-up: 1apiserver
 Node Num | Test Setup | Test Scope |   Run Status | Run Date  | Log Address 
@@ -930,32 +930,68 @@ KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=
 ```
 - Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-25k/arktos/rel930-093021-2x2x25k
 
-- **[tenant: arktos]** **Density** Test Result: Test finished with Status: Success
-
+- **[tenant: arktos]** **Density** Test Result: Test finished with Status: Fail
+```
+E0930 22:32:20.731547   28074 clusterloader.go:221]   Status: Fail
+E0930 22:32:20.731552   28074 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 7.325572936s expected: 6s]
+```
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1824.048533,
+        "Perc90": 2733.712071,
+        "Perc99": 7325.572936
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 2071.647635,
+        "Perc90": 5937.29161,
+        "Perc99": 9757.794723
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 108,
+  "perc90": 151.6,
+  "perc99": 179.2,
+  "max": 288
+}
 ```
 
-- **[tenant: zeta]** **Density** Test Result: Test finished with Status: Success
-
+- **[tenant: zeta]** **Density** Test Result: Test finished with Status: Fail
+```
+E0930 22:31:50.818228   29576 clusterloader.go:221]   Status: Fail
+E0930 22:31:50.818232   29576 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 7.057538988s expected: 6s]
+```
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1830.721796,
+        "Perc90": 2775.881224,
+        "Perc99": 7057.538988
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
-
+"data": {
+        "Perc50": 2038.965187,
+        "Perc90": 5644.087255,
+        "Perc99": 9487.229077
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
+{
+  "perc50": 107.4,
+  "perc90": 150.6,
+  "perc99": 175.8,
+  "max": 199.4
+}
 ```
