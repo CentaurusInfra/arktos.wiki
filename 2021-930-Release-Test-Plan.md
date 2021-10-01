@@ -19,9 +19,9 @@ Node Num | Test Setup | Test Scope | Test Setup |  Cluster QPS/Latency pod QPS |
 ----------| ------ | ---- | ---- | ---- | ---- |
 500 | Kubemark Hollow-node | Density&Load | 1TP + 1RP | 100/5 | 9/20/2021 - DONE
 1K | Kubemark Hollow-node | Load Only | 1TP + 1RP | 100/5 | 9/20/2021 - DONE
-25K | Kubemark Hollow-node | Density | 1TP + 1RP | 100/25 | 9/29/2021 - TODO
+25K | Kubemark Hollow-node | Density | 1TP + 1RP | 100/25 | 9/29/2021 - DONE
 25K | Kubemark Hollow-node | Density | 1TP + 1RP | 100/5 | 9/24/2021 - TBD
-50K | Kubemark Hollow-node | Density | 2TP + 2RP | 100/25 | 9/30/2021 - TODO
+50K | Kubemark Hollow-node | Density | 2TP + 2RP | 100/25 | 9/30/2021 - DONE
 
 ### Scale-up: 1apiserver
 Node Num | Test Setup | Test Scope | ETA | 
