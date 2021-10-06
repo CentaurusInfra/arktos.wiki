@@ -1,0 +1,36 @@
+# Goals
+1. VM support
+1. Mizar integration
+1. Daemonset, system pod support
+1. Adopt service support automation into Kubemark
+1. Scalabity
+1. Cluster initialization tool
+1. Managment plane resource optimization - thoughts
+
+# Current status
+## Release 0.9
+1. 1TP/1RP 25K cluster p99 ~ 5s with system throughput 100/25
+1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
+1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
+
+## Current Work in Progress (10/6) - Planning
+1. VM support
+    * Feature list - Yunwen
+1. Mizar integration
+    * Contacting Mizar team, figure out their plan with Click2Cloud - Ying H.
+1. Daemonset, system pod support
+    * Review previous design, possibly combined with system pod support
+    * System pod support design
+1. Adopt service support automation into Kubemark - Carl
+1. Scalabity
+    * Watcher reduce impact experiment - Yunwen
+    * Scale up single cluster size 10/15K - Sonya
+    * Updated perf test tool running with K8s 1.18, 1.21 - Ying H.
+    * API server throttling mechanism - Yunwen/Ying H.
+    * 60/75K?
+1. Cluster initialization tool
+    * Kube up optimization - effort estimation - Sonya
+
+# Note
+1. Target release 1.0
+1. Chinese New Year is Tuesday February 1st.  Considering time difference and weekend, the targeted latest release date will be Friday, February 28th, 2022.
