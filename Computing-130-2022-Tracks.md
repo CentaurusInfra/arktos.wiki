@@ -2,6 +2,7 @@
 1. VM support
 1. Mizar integration
 1. Daemonset, system pod support
+1. PVC support?
 1. Adopt service support automation into Kubemark
 1. Scalabity
 1. Cluster initialization tool
@@ -33,4 +34,4 @@
 
 # Note
 1. Target release 1.0
-1. Chinese New Year is Tuesday February 1st.  Considering time difference and weekend, the targeted latest release date will be Friday, February 28th, 2022.
+1. Chinese New Year is Tuesday February 1st.  Considering time difference and weekend, the targeted latest release date will be Friday, January 28th, 2022.
