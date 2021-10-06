@@ -22,6 +22,7 @@
 1. Daemonset, system pod support
     * Review previous design, possibly combined with system pod support
     * System pod support design
+1. PVC support ? - Yunwen
 1. Adopt service support automation into Kubemark - Carl
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
