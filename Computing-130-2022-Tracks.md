@@ -2,7 +2,7 @@
 1. VM support
 1. Mizar integration
 1. Daemonset, system pod support
-1. PVC support?
+1. PVC support - PR 977
 1. Adopt service support automation into Kubemark
 1. Scalabity
 1. Cluster initialization tool
