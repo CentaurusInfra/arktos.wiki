@@ -28,7 +28,7 @@ Node Num | Test Setup | Test Scope | ETA |
 1K | Kubemark Hollow-node | Load/Density | 9/20/2021 - DONE
 
 ## Test Results
-https://github.com/CentaurusInfra/arktos/wiki/2021-930-Release-Tests-Results
+https://github.com/CentaurusInfra/arktos/wiki/Release-Test-Results-History
 
 
 
@@ -78,7 +78,5 @@ Node Num | Test Setup | Test Scope | ETA |
 8K | Kubemark Hollow-node | Density&Load | 2/5/2021
 
 ## Test Results
-### Scale-up
-https://github.com/CentaurusInfra/arktos/wiki/020521-Release-Tests-Result---Scale-up
-### Scale-out
+https://github.com/CentaurusInfra/arktos/wiki/Release-Test-Results-History
 
