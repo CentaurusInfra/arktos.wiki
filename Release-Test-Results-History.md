@@ -996,3 +996,838 @@ SchedulingThroughput:
   "max": 199.4
 }
 ```
+
+
+# 2021 430 Release
+## [Scale-up]Common Test Setup (specify specific test change below )
+- build branch: master - https://github.com/CentaurusInfra/arktos
+- 1 Apiserver
+- 1 ETCD instance
+- WCM disabled
+- Perf-test tool: https://github.com/CentaurusInfra/arktos/tree/master/perf-tests/clusterloader2
+- Leader-election disabled
+- Insecure-port enabled
+- apiserver pprof debug enabled
+- Prometheus debug enabled
+- Env: export MASTER_DISK_SIZE=200GB MASTER_ROOT_DISK_SIZE=200GB KUBE_GCE_ZONE=us-west2-b MASTER_SIZE=n1-standard-32 NODE_SIZE=n1-standard-16 NUM_NODES=6 NODE_DISK_SIZE=200GB GOPATH=$HOME/go KUBE_GCE_ENABLE_IP_ALIASES=true KUBE_GCE_PRIVATE_CLUSTER=true CREATE_CUSTOM_NETWORK=true ETCD_QUOTA_BACKEND_BYTES=8589934592 TEST_CLUSTER_LOG_LEVEL=--v=2 ENABLE_KCM_LEADER_ELECT=false ENABLE_SCHEDULER_LEADER_ELECT=false SHARE_PARTITIONSERVER=false  LOGROTATE_FILES_MAX_COUNT=50 LOGROTATE_MAX_SIZE=200M KUBE_ENABLE_PROMETHEUS_DEBUG=true KUBE_ENABLE_PPROF_DEBUG=true KUBE_ENABLE_APISERVER_INSECURE_PORT=true KUBEMARK_NUM_NODES=500 KUBE_GCE_INSTANCE_PREFIX=release43021-500-scaleup KUBE_GCE_NETWORK=release43021-500-scaleup
+- Cmd: 
+GOPATH=$HOME/go nohup ./perf-tests/clusterloader2/run-e2e.sh --nodes=500 --provider=kubemark --kubeconfig=/home/sonyali/go/src/k8s.io/arktos/test/kubemark/resources/kubeconfig.kubemark --report-dir=/home/sonyali/logs/perf-test/gce-500/arktos/release43021-500-scaleup --testconfig=testing/density/config.yaml --testconfig=testing/load/config.yaml --testoverrides=./testing/experiments/disable_pvs.yaml
+
+
+## [Scale-out]Common Test Setup (specify specific test change below )
+- build branch: master - https://github.com/CentaurusInfra/arktos
+- 1 proxy
+- 1 RP master
+- multi TP masters
+- WCM disabled
+- Perf-test tool: https://github.com/CentaurusInfra/arktos/tree/master/perf-tests/clusterloader2
+- Leader-election disabled
+- Insecure-port enabled
+- apiserver pprof debug enabled
+- Prometheus debug enabled
+- Env: 
+
+export RUN_PREFIX=[descriptive_name_for_each_run]
+
+export KUBEMARK_NUM_NODES=10000 NUM_NODES=110 SCALEOUT_TP_COUNT=1 # for 1-TP run only
+
+export KUBEMARK_NUM_NODES=20000 NUM_NODES=210 SCALEOUT_TP_COUNT=2 # for 2-TP run only
+
+export MASTER_DISK_SIZE=1000GB MASTER_ROOT_DISK_SIZE=1000GB KUBE_GCE_ZONE=us-west2-b MASTER_SIZE=n1-highmem-96 NODE_SIZE=n1-highmem-16 NODE_DISK_SIZE=1000GB GOPATH=$HOME/go KUBE_GCE_ENABLE_IP_ALIASES=true KUBE_GCE_PRIVATE_CLUSTER=true CREATE_CUSTOM_NETWORK=true KUBE_GCE_INSTANCE_PREFIX=${RUN_PREFIX} KUBE_GCE_NETWORK=${RUN_PREFIX} ENABLE_KCM_LEADER_ELECT=false ENABLE_SCHEDULER_LEADER_ELECT=false ETCD_QUOTA_BACKEND_BYTES=8589934592 SHARE_PARTITIONSERVER=false LOGROTATE_FILES_MAX_COUNT=50 LOGROTATE_MAX_SIZE=200M KUBE_ENABLE_APISERVER_INSECURE_PORT=true KUBE_ENABLE_PROMETHEUS_DEBUG=true KUBE_ENABLE_PPROF_DEBUG=true TEST_CLUSTER_LOG_LEVEL=--v=2 HOLLOW_KUBELET_TEST_LOG_LEVEL=--v=2 SCALEOUT_CLUSTER=true 
+
+- Cmd: 
+SCALEOUT_TEST_TENANT=[test_tenant_name] GOPATH=$HOME/go nohup ./perf-tests/clusterloader2/run-e2e.sh --nodes=10000 --provider=kubemark --kubeconfig=/home/sonyali/go/src/k8s.io/arktos/test/kubemark/resources/kubeconfig.kubemark-proxy --report-dir=/home/sonyali/logs/perf-test/gce-10000/arktos/release020321-10kx1 --testconfig=testing/density/config.yaml --testoverrides=./testing/experiments/disable_pvs.yaml
+
+## 02/26/2021 [Scale-up] 500 Nodes
+- Build and commit information:
+```
+32849a616d5 (HEAD, upstream/master) Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6dddb fix issue 655 (#992)
+d11162827dc Consistent etcd key path (#989)
+e679af091ff Use HTTPS as etcd-apiserver protocol when mTLS is enabled (#987)
+3ade1409039 Use secure communication for client <--> proxy communication, cleanup unnecessary config files (#986)
+1ffad5ca6a0 Read Arktos version from file instead of environment variable (#985)
+b1b051adfdd Fix GCE deployment and arktos-up to correctly enable Vertical Scaling feature (#979)
+54bb67006c9 Show more detailed message for file-updated-check (#984)
+21c6205b999 Openapi addimportalias (#965)
+...
+```
+- Test Result-density
+ 
+500 nodes density run for scale-up just finished with success.
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1759.344331,
+        "Perc90": 2539.691277,
+        "Perc99": 2918.998883
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1799.772371,
+        "Perc90": 2496.840937,
+        "Perc99": 2907.065999
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 23.4
+}
+```
+- Test Result-load
+
+Load testing finished with success
+
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/022621-rel430-500-up.
+
+## 02/26/2021 [Scale-out] 500 Nodes * 2TP
+- Build and commit information:
+```
+32849a616d5 (HEAD, upstream/master) Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6dddb fix issue 655 (#992)
+d11162827dc Consistent etcd key path (#989)
+e679af091ff Use HTTPS as etcd-apiserver protocol when mTLS is enabled (#987)
+3ade1409039 Use secure communication for client <--> proxy communication, cleanup unnecessary config files (#986)
+1ffad5ca6a0 Read Arktos version from file instead of environment variable (#985)
+b1b051adfdd Fix GCE deployment and arktos-up to correctly enable Vertical Scaling feature (#979)
+54bb67006c9 Show more detailed message for file-updated-check (#984)
+21c6205b999 Openapi addimportalias (#965)
+...
+```
+- Test Result-density
+ 
+For TP1: 500 nodes density run finished with success.
+For TP2: 500 nodes density run finished with success.
+
+- Test Result-load
+
+For TP1: 500 nodes load run finished with success.
+For TP2: 500 nodes load run finished with error: failed with total 10 DaemonSets timeout.
+```
+E0227 04:01:12.283559   12850 clusterloader.go:213] Test Finished
+E0227 04:01:12.283566   12850 clusterloader.go:214]   Test: testing/load/config.yaml
+E0227 04:01:12.283571   12850 clusterloader.go:215]   Status: Fail
+E0227 04:01:12.283576   12850 clusterloader.go:217]   Errors: [measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/iggvn7-testns/daemonset-0, zeta/0gzkyn-testns/daemonset-0, zeta/fcac84-testns/daemonset-0, zeta/b289mk-testns/daemonset-0, zeta/thn07g-testns/daemonset-0
+measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: zeta/thn07g-testns/daemonset-0, zeta/iggvn7-testns/daemonset-0, zeta/0gzkyn-testns/daemonset-0, zeta/fcac84-testns/daemonset-0, zeta/b289mk-testns/daemonset-0]
+E0227 04:01:12.283583   12850 clusterloader.go:219] --------------------------------------------------------------------------------
+```
+
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/rel022621-2x500.
+
+- Addtional issues: The static pods on TP master nodes were recycled after the cluster is set.
+```
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-2 get pods -AT
+TENANT   NAMESPACE     NAME                                                           HASHKEY               READY   STATUS    RESTARTS   AGE
+system   kube-system   etcd-empty-dir-cleanup-rel022621-2x500-kubemark-tp-2-master    7073766536574742017   0/1     Pending   0          3s
+system   kube-system   etcd-server-events-rel022621-2x500-kubemark-tp-2-master        2193143945917778344   0/1     Pending   0          5s
+system   kube-system   etcd-server-rel022621-2x500-kubemark-tp-2-master               4864258539134919778   0/1     Pending   0          5s
+system   kube-system   kube-addon-manager-rel022621-2x500-kubemark-tp-2-master        8749298084066034443   0/1     Pending   0          2s
+system   kube-system   kube-apiserver-rel022621-2x500-kubemark-tp-2-master            346164495081931563    0/1     Pending   0          5s
+system   kube-system   kube-controller-manager-rel022621-2x500-kubemark-tp-2-master   4341219673784413759   0/1     Pending   0          5s
+system   kube-system   kube-scheduler-rel022621-2x500-kubemark-tp-2-master            339307273191752828    0/1     Pending   0          5s
+system   kube-system   kubernetes-dashboard-57d4548978-b5mx6                          312684500175403707    1/1     Running   9          30m
+system   kube-system   metadata-proxy-v0.1-gxmv4                                      6811363807074255224   0/2     Pending   0          27m
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy get pods -AT
+TENANT   NAMESPACE     NAME                                                           HASHKEY               READY   STATUS    RESTARTS   AGE
+system   kube-system   etcd-empty-dir-cleanup-rel022621-2x500-kubemark-tp-1-master    7073766536574742017   1/1     Running   0          11s
+system   kube-system   etcd-server-events-rel022621-2x500-kubemark-tp-1-master        6449754804471478084   1/1     Running   0          13s
+system   kube-system   etcd-server-rel022621-2x500-kubemark-tp-1-master               3912826831973656951   1/1     Running   0          13s
+system   kube-system   kube-addon-manager-rel022621-2x500-kubemark-tp-1-master        8749298084066034443   1/1     Running   0          11s
+system   kube-system   kube-apiserver-rel022621-2x500-kubemark-tp-1-master            2555674615027077171   1/1     Running   0          13s
+system   kube-system   kube-controller-manager-rel022621-2x500-kubemark-tp-1-master   746976220035741203    1/1     Running   0          11s
+system   kube-system   kube-scheduler-rel022621-2x500-kubemark-tp-1-master            339307273191752828    1/1     Running   1          10s
+system   kube-system   kubernetes-dashboard-57d4548978-7mqb4                          9156635557236258716   0/1     Pending   0          35m
+system   kube-system   metadata-proxy-v0.1-dbq6w                                      8020703965770946384   0/2     Pending   0          28m
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-tp-1 get pods -AT
+TENANT   NAMESPACE     NAME                                                           HASHKEY               READY   STATUS    RESTARTS   AGE
+system   kube-system   etcd-empty-dir-cleanup-rel022621-2x500-kubemark-tp-1-master    7073766536574742017   0/1     Pending   0          0s
+system   kube-system   etcd-server-events-rel022621-2x500-kubemark-tp-1-master        6449754804471478084   1/1     Running   0          18s
+system   kube-system   etcd-server-rel022621-2x500-kubemark-tp-1-master               3912826831973656951   1/1     Running   0          17s
+system   kube-system   kube-addon-manager-rel022621-2x500-kubemark-tp-1-master        8749298084066034443   1/1     Running   0          16s
+system   kube-system   kube-apiserver-rel022621-2x500-kubemark-tp-1-master            2555674615027077171   1/1     Running   0          17s
+system   kube-system   kube-controller-manager-rel022621-2x500-kubemark-tp-1-master   746976220035741203    1/1     Running   0          16s
+system   kube-system   kube-scheduler-rel022621-2x500-kubemark-tp-1-master            339307273191752828    1/1     Running   1          17s
+system   kube-system   kubernetes-dashboard-57d4548978-7mqb4                          9156635557236258716   0/1     Pending   0          36m
+system   kube-system   metadata-proxy-v0.1-dbq6w                                      8020703965770946384   0/2     Pending   0          28m
+
+```
+
+## 03/09/2021 [Scale-out] 500 Nodes * 1TP
+- Build and commit information:
+```
+088f56cd93f (HEAD, upstream/master) Promote CRD to v1 (#1004)
+32849a616d5 Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+...
+```
+- Test Result-density
+ 
+For TP1: 500 nodes density run finished with success.
+
+- Test Result-load
+
+For TP1: 500 nodes load run finished with success.
+
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/scaleout-0309-500-1tp.
+
+
+## 03/09/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP
+- Build and commit information:
+```
+5e767647f9b (HEAD -> upstream-master-etcd343, origin/upstream-master-etcd343) fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439a177 ETCD3.4.3
+088f56cd93f (upstream/master) Promote CRD to v1 (#1004)
+32849a616d5 Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6dddb fix issue 655 (#992)
+d11162827dc Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+For TP1: 500 nodes density run finished with success.
+
+- Test Result-load
+
+For TP1: 500 nodes load run finished with success.
+
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/etcd343-0309-500-1tp.
+
+## 03/10/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP
+- Build and commit information:
+```
+5e767647f9b (HEAD -> upstream-master-etcd343, origin/upstream-master-etcd343) fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439a177 ETCD3.4.3
+088f56cd93f (upstream/master) Promote CRD to v1 (#1004)
+32849a616d5 Promote admissionreview to v1 (#998)
+103eaa9e749 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5b5e7 fix kubelet permission issue in kube-up (#996)
+08b0449c661 Promote admission webhook API to v1 (#981)
+15e3e1e71fe (master, kubeletfailedregisternodes) add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6dddb fix issue 655 (#992)
+d11162827dc Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+Perf-test for 10K nodes has be brought to a halt after 6 hrs.
+
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: //home/sonyali/logs/perf-test/gce-10000/arktos/etcd343-0310-1x10k.
+
+- Analysis:
+> perf-test logs stopped at 08:55, kube-apiserver.log
+```
+I0311 08:45:19.209451       1 cacher.go:1361] processing 6702 initEvents of *core.Pod took 5.38510514s
+I0311 08:45:19.230388       1 cacher.go:1361] processing 40252 initEvents of *core.Pod took 5.431880528s
+I0311 08:45:19.259229       1 cacher.go:1361] processing 27983 initEvents of *core.Pod took 5.429197404s
+I0311 08:45:19.343455       1 cacher.go:1361] processing 91984 initEvents of *core.Pod took 5.521229227s
+E0311 08:59:01.358287       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+I0311 08:59:12.846037       1 cacher.go:1225] Forcing watcher close due to unresponsiveness: *core.Pod
+E0311 09:12:20.605704       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+```
+> ETCD objects count for pods incorrect, only has pods# ~= 9
+```
+0.7 release run:
+2/3 10K*1 Load test - pods 300K
+2/4 10K*1 Density test - pods 310K (this is slightly higher than expected)
+2/4 10K*2 Density test - pods 308K (slightly higher than expected)
+```
+
+## 03/16/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP
+- Build and commit information:
+```
+5f2a693 Fix issue 1023 (#1027)
+5e76764 fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439 ETCD3.4.3
+088f56c Promote CRD to v1 (#1004)
+32849a6 Promote admissionreview to v1 (#998)
+103eaa9 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5 fix kubelet permission issue in kube-up (#996)
+08b0449 Promote admission webhook API to v1 (#981)
+15e3e1e add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6 fix issue 655 (#992)
+d111628 Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+Perf-test for 10K nodes has be brought to a halt around 7 hrs.
+
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/etcd343-0316-1x10k.
+
+- Analysis:
+> perf-test/clusterloader2 crashed and process was gone.
+
+> cluster in good status, and still working, except kube-apiserver has these error:
+```
+E0317 04:16:21.753368       1 status.go:71] apiserver received an error that is not an metav1.Status: &errors.errorString{s:"context canceled"}
+E0317 04:18:26.337387       1 status.go:71] apiserver received an error that is not an metav1.Status: &errors.errorString{s:"context canceled"}
+E0317 04:19:05.159390       1 status.go:71] apiserver received an error that is not an metav1.Status: &errors.errorString{s:"context canceled"}
+E0317 04:35:48.480247       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+I0317 04:38:20.233026       1 cacher.go:1361] processing 50935 initEvents of *core.Pod took 5.446604381s
+I0317 04:38:20.233457       1 cacher.go:1361] processing 36378 initEvents of *core.Pod took 5.248161827s
+I0317 04:38:20.275480       1 cacher.go:1361] processing 60598 initEvents of *core.Pod took 5.489824129s
+I0317 04:38:20.285008       1 cacher.go:1361] processing 49714 initEvents of *core.Pod took 5.3010773s
+I0317 04:38:20.348197       1 cacher.go:1361] processing 111588 initEvents of *core.Pod took 5.362539327s
+E0317 04:51:51.892248       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+I0317 05:03:52.190169       1 log.go:172] http: TLS handshake error from 65.49.20.68:42218: tls: client offered only unsupported versions: [300]
+I0317 05:04:20.871778       1 log.go:172] http: TLS handshake error from 65.49.20.68:35230: tls: no cipher suite supported by both client and server
+I0317 05:08:16.185496       1 log.go:172] http: TLS handshake error from 65.49.20.68:51730: read tcp 10.40.3.242:443->65.49.20.68:51730: read: connection reset by peer
+I0317 05:08:16.288591       1 log.go:172] http: TLS handshake error from 65.49.20.68:53448: read tcp 10.40.3.242:443->65.49.20.68:53448: read: connection reset by peer
+I0317 05:08:16.391827       1 log.go:172] http: TLS handshake error from 65.49.20.68:55038: read tcp 10.40.3.242:443->65.49.20.68:55038: read: connection reset by peer
+I0317 05:08:16.494810       1 log.go:172] http: TLS handshake error from 65.49.20.68:56744: read tcp 10.40.3.242:443->65.49.20.68:56744: read: connection reset by peer
+I0317 05:08:16.597974       1 log.go:172] http: TLS handshake error from 65.49.20.68:58380: read tcp 10.40.3.242:443->65.49.20.68:58380: read: connection reset by peer
+I0317 05:08:16.648306       1 log.go:172] http: TLS handshake error from 65.49.20.68:60008: tls: client offered only unsupported versions: [302 301 300]
+I0317 05:08:16.802678       1 log.go:172] http: TLS handshake error from 65.49.20.68:33462: read tcp 10.40.3.242:443->65.49.20.68:33462: read: connection reset by peer
+I0317 05:08:16.905747       1 log.go:172] http: TLS handshake error from 65.49.20.68:35118: read tcp 10.40.3.242:443->65.49.20.68:35118: read: connection reset by peer
+I0317 05:08:17.008839       1 log.go:172] http: TLS handshake error from 65.49.20.68:36818: read tcp 10.40.3.242:443->65.49.20.68:36818: read: connection reset by peer
+I0317 05:08:17.112111       1 log.go:172] http: TLS handshake error from 65.49.20.68:38500: read tcp 10.40.3.242:443->65.49.20.68:38500: read: connection reset by peer
+I0317 05:08:58.789961       1 cacher.go:1361] processing 23794 initEvents of *core.Pod took 5.018155483s
+I0317 05:08:58.818461       1 cacher.go:1361] processing 43281 initEvents of *core.Pod took 5.045810233s
+E0317 05:08:58.848912       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+E0317 05:26:00.086596       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+I0317 05:39:36.888004       1 trace.go:81] Trace[1904157274]: "Get /api/v1/tenants/arktos/namespaces/8c5m0z-testns/pods/saturation-deployment-0-c47675f5-fvmzd" (started: 2021-03-17 05:39:32.132409314 +00
+00 UTC m=+27589.320915454) (total time: 4.755548182s):
+Trace[1904157274]: [4.755450275s] [4.755429542s] About to write a response
+E0317 05:46:33.768153       1 watcher.go:299] watch chan error: etcdserver: mvcc: required revision has been compacted
+```
+
+## 03/17/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP enabled core dump in dev machine that run perf-test
+- Build and commit information:
+```
+5f2a693 Fix issue 1023 (#1027)
+5e76764 fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439 ETCD3.4.3
+088f56c Promote CRD to v1 (#1004)
+32849a6 Promote admissionreview to v1 (#998)
+103eaa9 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5 fix kubelet permission issue in kube-up (#996)
+08b0449 Promote admission webhook API to v1 (#981)
+15e3e1e add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6 fix issue 655 (#992)
+d111628 Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+Perf-test for 10K nodes has be brought to a halt around 11 hrs.
+
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-10000/arktos/etcd343-0317-1x10k.
+
+- Analysis:
+> perf-test/clusterloader2 crashed and process was gone. 
+> failed to collect core dump information.
+
+## 03/18/2021 [Scale-out][ETCD3.4.3] 10000 Nodes * 1TP QPSDoubleGCController=true
+- Difference with 03/17
+> Restart dev machine which is the one that start perf-test
+
+> Double GC controller QPS to 40
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/perf-20210318
+```
+711ab3a Double GC controller QPS
+5f2a693 Fix issue 1023 (#1027)
+5e76764 fix ETCD pprof collect error after enable TLS for ETCD
+1aa1439 ETCD3.4.3
+088f56c Promote CRD to v1 (#1004)
+32849a6 Promote admissionreview to v1 (#998)
+103eaa9 Scheduler to connect to RP directly via separated client (#991)
+2a8a5a5 fix kubelet permission issue in kube-up (#996)
+08b0449 Promote admission webhook API to v1 (#981)
+15e3e1e add hack/arktos_cherrypick.sh to ensure cherrypick comments added when cherrypick from kubernetes (#990)
+b0500d6 fix issue 655 (#992)
+d111628 Consistent etcd key path (#989)
+...
+```
+- Test Result-density
+ 
+> Run finished with success.
+
+> Density test total time reduced from 14 hrs to 9.6 hrs
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1791.623735,
+        "Perc90": 2546.899424,
+        "Perc99": 3035.370173
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1811.938542,
+        "Perc90": 2513.338699,
+        "Perc99": 2925.931699
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20.2,
+  "perc90": 20.6,
+  "perc99": 21.8,
+  "max": 34.8
+}
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/cloudshare/logs/perf-test/gce-10000/arktos/etcd343-0318-1x10k.
+
+## 03/19/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP-1RP. QPSDoubleGCController=true
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/tree/perf-20210319
+```
+f7f25fd2a5c (HEAD -> perf-20210319, arktos-perf/perf-20210319) Double GC/RS controller QPS. Guarded with feature gate.
+4e217dd3927 ETCD3.4.3
+488f134e6c5 Fix reference links in ControllerFramework.md (#1022)
+c1a380272c6 Fix GC controller delete pod issue for multi-tenancy (#1026)
+f41ff29723f Fix issue 1023 (#1027)
+e57db758341 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
+945730d90a0 Enable ssl transmission among Arktos components and enhance kubemark cluster setup flow (#1001)
+81f8f5054ef Enable profiling (#1019)
+...
+```
+- Test Result-density
+ 
+Perf-test has this error:
+```
+E0319 19:08:33.705502    9433 wait_for_pods.go:85] WaitForControlledPodsRunning: namespace(q7uqni-testns), labelSelector(name=saturation-deployment-0): 1 pods disappeared: saturation-deployment-0-c47675f5-68825
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/master-031921-1x500.
+
+- Analysis:
+> 500 node run with reverted PR 1026 has the following log:
+``` 
+I0319 20:43:08.030928       1 gc_controller.go:162] Found orphaned Pod 43oa7b-testns/saturation-deployment-0-c47675f5-cs2l5 assigned to the Node hollow-node-8zcvp. Deleting.
+I0319 20:43:08.032674       1 gc_controller.go:162] Found orphaned Pod 43oa7b-testns/saturation-deployment-0-c47675f5-ht9x4 assigned to the Node hollow-node-7rhx2. Deleting.
+I0319 20:43:08.034746       1 gc_controller.go:162] Found orphaned Pod 43oa7b-testns/saturation-deployment-0-c47675f5-n5v5b assigned to the Node hollow-node-bm5xs. Deleting.
+I0319 20:43:08.036744       1 gc_controller.go:162] Found orphaned Pod 43oa7b-testns/saturation-deployment-0-c47675f5-7ggdx assigned to the Node hollow-node-s5fd6. Deleting.
+``` 
+> Perf test started to delete pods on 20:51:16
+```
+I0319 20:51:16.527947    7129 simple_test_executor.go:135] Step "Deleting latency pods" started
+I0319 20:52:56.629785    7129 simple_test_executor.go:162] Step "Deleting latency pods" ended
+I0319 20:52:56.629825    7129 simple_test_executor.go:135] Step "Waiting for latency pods to be deleted" started
+I0319 20:53:11.086608    7129 simple_test_executor.go:162] Step "Waiting for latency pods to be deleted" ended
+I0319 20:53:11.086618    7129 simple_test_executor.go:135] Step "Collecting pod startup latency" started
+I0319 20:53:11.693341    7129 simple_test_executor.go:162] Step "Collecting pod startup latency" ended
+I0319 20:53:11.693352    7129 simple_test_executor.go:135] Step "Deleting saturation pods" started
+I0319 20:53:12.704414    7129 simple_test_executor.go:162] Step "Deleting saturation pods" ended
+I0319 20:53:12.704452    7129 simple_test_executor.go:135] Step "Waiting for saturation pods to be deleted" started
+I0319 21:05:53.258737    7129 simple_test_executor.go:162] Step "Waiting for saturation pods to be deleted" ended
+``` 
+> There is a hidden bug revealed by RP 1026
+
+> Without the RP support in kube-controller-manager, the kube-controller-manager should use the kubeconfig file point to the proxy so the proxy to handle getting nodes, pods etc.  It looks like the SSL change switch the kubeconfig to the local API server prematurely while the new parameter for the RP kubeconfig files are not there yet to the kube-controller-manager.
+
+## 03/23/2021 [Scale-out][ETCD3.4.3] 500 Nodes * 1TP-1RP with fix issue 1038. QPSDoubleGCController=true
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210322
+```
+941f41a fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+992ec18 ETCD3.4.3
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+488f134 Fix reference links in ControllerFramework.md (#1022)
+c1a3802 Fix GC controller delete pod issue for multi-tenancy (#1026)
+f41ff29 Fix issue 1023 (#1027)
+e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
+945730d Enable ssl transmission among Arktos components and enhance kubemark cluster setup flow (#1001)
+81f8f50 Enable profiling (#1019)
+088f56c Promote CRD to v1 (#1004)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/fix1038-032321-1x500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1771.994261,
+        "Perc90": 2473.796158,
+        "Perc99": 2901.152003
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency:
+```
+ {
+      "data": {
+        "Perc50": 1820.41396,
+        "Perc90": 2519.235801,
+        "Perc99": 2926.369712
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    }
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 23.4
+}
+```
+
+- Test Result-load
+
+> Load test finished with error:
+
+```
+E0323 21:52:29.609338    8850 clusterloader.go:217]   Errors: [measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: arktos/cus8ix-testns/daemonset-0, arktos/ltre25-testns/daemonset-0, arktos/ixv0k4-testns/daemonset-0, arktos/przy4q-testns/daemonset-0, arktos/64f059-testns/daemonset-0
+measurement call WaitForControlledPodsRunning - WaitForRunningDaemonSets error: 5 objects timed out: DaemonSets: arktos/ltre25-testns/daemonset-0, arktos/ixv0k4-testns/daemonset-0, arktos/przy4q-testns/daemonset-0, arktos/64f059-testns/daemonset-0, arktos/cus8ix-testns/daemonset-0]
+```
+
+
+- Analysis
+
+> High frequency log information in kube-apiserver.log on tp-1-master after cluster start up:
+```
+I0323 20:05:19.964341       1 log.go:172] http: TLS handshake error from 34.68.255.192:58092: write tcp 10.40.0.10:443->34.68.255.192:58092: write: connection reset by peer
+```
+
+## 03/23/2021 [Scale-up][ETCD3.4.3] 500 Nodes with fix issue 1038. QPSDoubleGCController=true
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210322
+```
+941f41a fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+992ec18 ETCD3.4.3
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+488f134 Fix reference links in ControllerFramework.md (#1022)
+c1a3802 Fix GC controller delete pod issue for multi-tenancy (#1026)
+f41ff29 Fix issue 1023 (#1027)
+e57db75 Bump kube-openapi to 20200410 version and SMD to V3  (#1010)
+945730d Enable ssl transmission among Arktos components and enhance kubemark cluster setup flow (#1001)
+81f8f50 Enable profiling (#1019)
+088f56c Promote CRD to v1 (#1004)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/up-fix1038-032321-500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1786.837805,
+        "Perc90": 2545.773127,
+        "Perc99": 2935.212069
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1810.171084,
+        "Perc90": 2519.816754,
+        "Perc99": 2931.110916
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 23.6
+}
+```
+
+- Test Result-load
+
+> Load test finished with success
+
+
+## 03/26/2021 [Scale-out][ETCD3.4.3] 1TP*1RP*500 Nodes with fix issue 1038 QPSDoubleGCController=true
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210326
+```
+fba04a5 fix issue 1046
+1abbadc fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+3609f10 bug fix 1048: api server tsl handshake error with proxy server (#1051)
+9a5095c fix issue: 1039 - add readwrite access to apps group for system:kube-controller-manager
+6ce909e ETCD3.4.3
+5a7619d Disable daemonset from perf-test: load testing (#1050)
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/fix1038-032621-1x1x500.
+
+- Test Result-density
+ 
+> Density test finished with success:
+
+PodStartupLatency:
+```
+{
+      "data": {
+        "Perc50": 1744.775706,
+        "Perc90": 2387.502581,
+        "Perc99": 2922.969794
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    }
+```
+SaturationPodStartupLatency
+```
+{
+      "data": {
+        "Perc50": 1793.158964,
+        "Perc90": 2491.139126,
+        "Perc99": 2894.66394
+      },
+      "unit": "ms",
+      "labels": {
+        "Metric": "pod_startup"
+      }
+    },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 24
+}
+```
+
+- Test Result-load
+
+> Load test finished with success
+
+- Analysis:
+> there are bunch of error logs from tp1-master: kube-controller-manager
+```
+I0327 00:00:25.051190       1 ttl_controller.go:268] Failed to change ttl annotation for node hollow-node-hnbrp: Unauthorized
+E0327 00:00:25.051229       1 ttl_controller.go:218] Unauthorized
+```
+
+## 03/26/2021 [Scale-out][ETCD3.4.3] 2TP*1RP*500 Nodes with fix issue 1038. QPSDoubleGCController=true
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210326
+```
+fba04a5 fix issue 1046
+1abbadc fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+3609f10 bug fix 1048: api server tsl handshake error with proxy server (#1051)
+9a5095c fix issue: 1039 - add readwrite access to apps group for system:kube-controller-manager
+6ce909e ETCD3.4.3
+5a7619d Disable daemonset from perf-test: load testing (#1050)
+8e5c308 Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/perf032621-2x1x500.
+
+- Test Result-density
+ 
+> TP1 Density test finished with success
+
+> TP2 Density test failed with error
+
+```
+I0327 00:25:07.412011   25755 simple_test_executor.go:162] Step "Starting latency pod measurements" ended
+I0327 00:25:07.412061   25755 simple_test_executor.go:135] Step "Creating latency pods" started
+I0327 00:26:47.521423   25755 simple_test_executor.go:162] Step "Creating latency pods" ended
+W0327 00:26:47.521495   25755 simple_test_executor.go:165] Got errors during step execution: [namespace 3i293t-testns object latency-deployment-0 creation error: tenants "zeta" not found
+namespace 3i293t-testns object latency-deployment-1 creation error: tenants "zeta" not found
+namespace 3i293t-testns object latency-deployment-2 creation error: tenants "zeta" not found
+...
+```
+- Analysis
+
+> TP2 kube-apiserver.log error
+```
+E0327 01:18:36.020636       1 authentication.go:66] Unable to authenticate the request due to an error: invalid bearer token
+I0327 01:18:36.020905       1 wrap.go:47] POST /api/v1/tenants/zeta/namespaces: (377.834µs) 401 [kube-controller-manager/v0.7.0 (linux/amd64) kubernetes/$Format/system:serviceaccount:kube-system:te
+nant-controller 35.236.29.200:32470]
+E0327 01:18:36.022568       1 authentication.go:66] Unable to authenticate the request due to an error: invalid bearer token
+I0327 01:18:36.022746       1 wrap.go:47] POST /api/v1/tenants/zeta/namespaces: (281.214µs) 401 [kube-controller-manager/v0.7.0 (linux/amd64) kubernetes/$Format/system:serviceaccount:kube-system:te
+nant-controller 35.236.29.200:32470]
+```
+> TP2 kube-controller-manger.log error
+```
+I0327 01:32:35.634724       1 serviceaccounts_controller.go:189] Finished syncing namespace "zeta/44ygqv-testns" (54.204255ms)
+E0327 01:32:35.634753       1 serviceaccounts_controller.go:181] zeta/44ygqv-testns failed with : tenants "zeta" not found
+I0327 01:32:35.688318       1 serviceaccounts_controller.go:189] Finished syncing namespace "zeta/i801lo-testns" (53.534374ms)
+E0327 01:32:35.688355       1 serviceaccounts_controller.go:181] zeta/i801lo-testns failed with : tenants "zeta" not found
+```
+> Apply deployment.yaml failed
+```
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy get tenant
+NAME     STORAGEID   STATUS   AGE
+arktos   0           Active   19m
+system   0           Active   41m
+zeta     0           Active   19m
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy create ns ns-debugdp --tenant zeta
+namespace/ns-debugdp created
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy get ns --tenant zeta
+NAME         STATUS   AGE   TENANT
+ns-debugdp   Active   23s   zeta
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy apply -f ~/deployment.yaml --tenant zeta
+Error from server (NotFound): error when creating "/home/sonyali/deployment.yaml": tenants "zeta" not found
+sonyali@sonya-uswest2:~/go/src/k8s.io/arktos$ ./_output/dockerized/bin/linux/amd64/kubectl --kubeconfig=./test/kubemark/resources/kubeconfig.kubemark-proxy apply -f ~/deployment.yaml
+Error from server (NotFound): error when creating "/home/sonyali/deployment.yaml": tenants "zeta" not found
+```
+
+
+## 03/30/2021 [Scale-out][Arktos-perf] 2TP*1RP*500 Nodes QPSDoubleGCController=true
+- Build and commit information: https://github.com/futurewei-cloud/arktos-perftest/commits/perf-20210330
+```
+97f959a1188 (HEAD -> perf-20210330) retrieve proxy ip from kubeconfi in start-kubemark
+fba04a5dd07 (arktos-perf/perf-20210326, perf-20210326) fix issue 1046
+1abbadc93ad fix issue 1038. kubeconfig for kcm on TP to use the proxy till the KCM supports direct talk to RPs
+3609f10906a bug fix 1048: api server tsl handshake error with proxy server (#1051)
+9a5095c2321 fix issue: 1039 - add readwrite access to apps group for system:kube-controller-manager
+6ce909e65a3 ETCD3.4.3
+5a7619d1dbc (upstream/master) Disable daemonset from perf-test: load testing (#1050)
+8e5c308a2a1 (arktos-perf/master) Double GC/RS controller QPS. Guarded with feature gate. (#1037)
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonya-uswest2: /home/sonyali/logs/perf-test/gce-500/arktos/perf033021-2x1x500.
+
+- Test Result-density
+ 
+> TP1 Density test finished with success; Perf data for PodStartupLatency, SaturationPodStartupLatency, SchedulingThroughput looks good
+ 
+> TP2 Density test finished with success; Perf data for PodStartupLatency, SaturationPodStartupLatency, SchedulingThroughput looks good
+
+- Test Result-load
+ 
+> TP1 load test finished with success; 
+ 
+> TP2 load test finished with success; 
+
+
+## 04/13/2021 [Scale-up][kubernetes1.18.5] 10K Nodes, HighQPS:2000
+- Build and commit information: https://github.com/sonyafenge/kubernetes/commits/prometheus-pprof-18.5-highqps
+```
+1e5322a update qps to 2000
+738a928 add pprof
+bb17148 enable prometheus
+4feba21 enable coredump
+d0eb837 Update CHANGELOG/CHANGELOG-1.18.md for v1.18.5-rc.1
+c0e4890 Release commit for Kubernetes v1.18.5-rc.1
+378cb5b Merge pull request #92493 from justaugustus/118-hyperkube
+cf89ebb hyperkube: Use debian-hyperkube-base@v1.1.0 image
+934b415 Merge pull request #92354 from justaugustus/118-hyperkube-iptables
+71b0f5b Merge pull request #91351 from iamchuckss/automated-cherry-pick-of-#91207-upstream-release-1.18
+3f0bd32 Merge pull request #92015 from xing-yang/automated-cherry-pick-of-#91307-upstream-release-1.18
+76967c8 hyperkube: Build debian-hyperkube-base v1.1.0 image
+3b1b2d4 Merge pull request #92117 from neolit123/automated-cherry-pick-of-#89735-origin-release-1.18
+2ff66c4 Update CHANGELOG/CHANGELOG-1.18.md for v1.18.4
+9f41a1e Release commit for Kubernetes v1.18.5-rc.0
+c96aede Release commit for Kubernetes v1.18.4
+738b13e kubeadm join: Wait longer for TLS bootstrapping
+...
+```
+
+- perf-test clusterloader2 build: https://github.com/kubernetes/perf-tests/commit/d9a552b4f2e00dfc4c12e74eddae0a5e10aeed71
+```
+d9a552b Merge pull request #1168 from coltonstapper/cstapper/kubelet-upstream
+8673c8e Merge pull request #1167 from coltonstapper/cstapper/fix-golang-upstream
+974a814 ClusterLoader: add kubelet port override option
+c59e4ca Fix provider check that is always true
+b9226d9 Merge pull request #1075 from vamossagar12/perf-tests-794
+26b15e7 perf-tests-794 | Initial commit to add a wrapper measurement
+d8a6af7 Merge pull request #1161 from mm4tt/perfdash_fix
+17a84f7 Revert "feat(perfdash): build app in Dockerfile and use distroless as run image"
+2847341 Merge pull request #1160 from mm4tt/perfdash-bump
+...
+```
+- Logs can be found under GCP project: workload-controller-manager on sonyadev4: //home/sonyali/logs/perf-test/gce-10000/kubernetes/kubernetes-041321-n10k-qps2k.
+
+- Test Result-density: Success
+ 
+PodStartupLatency:
+```
+"data": {
+        "Perc50": 1409.00806,
+        "Perc90": 2054.735316,
+        "Perc99": 3561.089273
+      },
+```
+SaturationPodStartupLatency
+```
+"data": {
+        "Perc50": 492792.313127,
+        "Perc90": 852404.510516,
+        "Perc99": 929950.654661
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 289.8,
+  "perc90": 323,
+  "perc99": 401.2,
+  "max": 431.8
+}
+```
+
+
