@@ -22,7 +22,7 @@
 1. Daemonset, system pod support
     * Review previous design, possibly combined with system pod support
     * System pod support design
-1. PV/PVC support - Yunwen
+1. PV/PVC support - Ying H.
     * CSINodeInfo feature is disabled in scheduler (Issue 1099)
     * Underlying storage picking/support in GCP for release 1.0
 1. Adopt service support automation into Kubemark - Carl
