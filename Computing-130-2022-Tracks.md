@@ -23,6 +23,7 @@
     * Review previous design, possibly combined with system pod support
     * System pod support design
 1. PVC support ? - Yunwen
+    * CSINodeInfo feature is disabled in scheduler (Issue 1099)
 1. Adopt service support automation into Kubemark - Carl
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
@@ -32,6 +33,10 @@
     * 60/75K?
 1. Cluster initialization tool
     * Kube up optimization - effort estimation - Sonya
+1. TODO
+    * Arktos network controller - integration with Mizar or KCM or adding Promethus monitoring
+    * https://github.com/CentaurusInfra/arktos/issues/1192
+    * 
 
 # Note
 1. Target release 1.0
