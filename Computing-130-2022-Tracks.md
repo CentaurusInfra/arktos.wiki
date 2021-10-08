@@ -22,8 +22,9 @@
 1. Daemonset, system pod support
     * Review previous design, possibly combined with system pod support
     * System pod support design
-1. PVC support ? - Yunwen
+1. PV/PVC support - Yunwen
     * CSINodeInfo feature is disabled in scheduler (Issue 1099)
+    * Underlying storage picking/support in GCP for release 1.0
 1. Adopt service support automation into Kubemark - Carl
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
@@ -36,7 +37,7 @@
 1. TODO
     * Arktos network controller - integration with Mizar or KCM or adding Promethus monitoring
     * https://github.com/CentaurusInfra/arktos/issues/1192
-    * 
+    * Scheduler resource calculation correctness - post 1.0
 
 # Note
 1. Target release 1.0
