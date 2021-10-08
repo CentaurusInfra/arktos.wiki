@@ -27,7 +27,7 @@
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
     * Scale up single cluster size 10/15K - Sonya
-    * Updated perf test tool running with K8s 1.18, 1.21 - Ying H.
+    * Updated perf test tool running with K8s 1.18 - Sonya/Ying H.
     * API server throttling mechanism - Yunwen/Ying H.
     * 60/75K?
 1. Cluster initialization tool
