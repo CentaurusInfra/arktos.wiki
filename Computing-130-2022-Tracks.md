@@ -18,6 +18,8 @@
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs
     * Kubemark(perf/scale)test automation with VM types with integration with Mizar
+      * test infra changes
+      * baseline of perf data with VM types
     * Arktos VM runtime design optimization(design and POC)
       * runtime to eliminate the Podsandbox for VM types
       * podConvertor to directly convert VM to libvirt xml VM format
