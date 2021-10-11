@@ -16,7 +16,13 @@
 
 ## Current Work in Progress (10/6) - Planning
 1. VM support
-    * Feature list - Yunwen
+    * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs
+    * Kubemark(perf/scale)test automation with VM types with integration with Mizar
+    * Arktos VM runtime design optimization
+      runtime to eliminate the Podsandbox for VM types
+      podConvertor to directly convert VM to libvirt xml VM format
+      I/O optimization for VM type
+      network optimization for VM type
 1. Mizar integration
     * Contacting Mizar team, figure out their plan with Click2Cloud - Ying H.
 1. Daemonset, system pod support
