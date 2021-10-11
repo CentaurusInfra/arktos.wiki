@@ -1,12 +1,15 @@
 # Goals
+## Top priority
 1. VM support
 1. Mizar integration
-1. Daemonset, system pod support
-1. PVC support - PR 977
-1. Adopt service support automation into Kubemark
+
+## Secondary priority and backlog
 1. Scalabity
+1. Daemonset, system pod support
+1. Adopt service support automation into Kubemark
 1. Cluster initialization tool
-1. Managment plane resource optimization - thoughts
+1. PVC support - PR 977
+1. Management plane resource optimization - thoughts
 
 # Current status
 ## Release 0.9
@@ -27,21 +30,23 @@
       * network optimization for VM type
 1. Mizar integration
     * Contacting Mizar team, figure out their plan with Click2Cloud - Ying H.
-1. Daemonset, system pod support
-    * Review previous design, possibly combined with system pod support
-    * System pod support design
-1. PV/PVC support - Ying H.
-    * CSINodeInfo feature is disabled in scheduler (Issue 1099)
-    * Underlying storage picking/support in GCP for release 1.0
-1. Adopt service support automation into Kubemark - Carl
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
     * Scale up single cluster size 10/15K - Sonya
     * Updated perf test tool running with K8s 1.18 - Sonya/Ying H.
     * API server throttling mechanism - Yunwen/Ying H.
     * 60/75K?
+1. Daemonset, system pod support
+    * Review previous design, possibly combined with system pod support
+    * System pod support design
+1. Adopt service support automation into Kubemark - Carl
 1. Cluster initialization tool
     * Kube up optimization - effort estimation - Sonya
+
+## Backlog
+1. PV/PVC support - Ying H.
+    * CSINodeInfo feature is disabled in scheduler (Issue 1099)
+    * Underlying storage picking/support in GCP for release 1.0
 1. TODO
     * Arktos network controller - integration with Mizar or KCM or adding Promethus monitoring
     * https://github.com/CentaurusInfra/arktos/issues/1192
