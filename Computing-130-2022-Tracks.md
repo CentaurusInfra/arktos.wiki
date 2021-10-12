@@ -34,6 +34,8 @@
     * Watcher reduce impact experiment - Yunwen
     * Scale up single cluster size 10/15K - Sonya
     * Updated perf test tool running with K8s 1.18 - Sonya/Ying H.
+        * K8s 1.18 code: https://github.com/Sindica/arktos/commits/release-1.18.5
+        * Perf test code for 1.18: https://github.com/Sindica/perf-tests/tree/test-1.18.5-with-perftest-tools-lw-reduce
     * API server throttling mechanism - Yunwen/Ying H.
     * 60/75K?
 1. Daemonset, system pod support
