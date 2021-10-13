@@ -39,7 +39,7 @@
         * Before change, ```zgrep "\"verb\":\"list\"" kube-apiserver-audit.log* | grep pods | grep "\"userAgent\":\"clusterloader" | wc -l``` 997; after change, 8 (500 nodes density test 10/12).
     * API server throttling mechanism - Yunwen/Ying H.
     * 60/75K?
-1. Daemonset, system pod support
+1. Daemonset, system pod support - Hongwei
     * Review previous design, possibly combined with system pod support
     * System pod support design
 1. Adopt service support automation into Kubemark - Carl
