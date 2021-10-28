@@ -29,11 +29,11 @@
       * I/O optimization for VM type
       * network optimization for VM type
 1. Mizar integration - Hongwei, Carl, Ying H.
-    * OS upgrade from Ubuntu 16.04 to 18.04/20.04
+    * OS upgrade from Ubuntu 16.04 to 18.04/20.04 - Carl, Sonya
         * Mizar does not support 16.04. 1604 LTS end of life 4/2021
         * Arktos for dev need some changes to support 20.04 LTS
         * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
-    * Scalability design for Mizar management plan
+    * Scalability design for Mizar management plan - Hongwei, Carl, YingH, Phu, Vinay
     * Multi-tenant network isolation - Mizar support VPN - no issue
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
