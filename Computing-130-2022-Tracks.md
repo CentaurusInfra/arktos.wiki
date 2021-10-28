@@ -33,7 +33,9 @@
         * Mizar does not support 16.04. 1604 LTS end of life 4/2021
         * Arktos for dev need some changes to support 20.04 LTS
         * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
-    * Scalability design for Mizar management plan - Hongwei, Carl, YingH, Phu, Vinay
+    * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
+        * Mizar network controller needs following information: tenant, pod, service, endpoint, node
+        * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
     * Multi-tenant network isolation - Mizar support VPN - no issue
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
