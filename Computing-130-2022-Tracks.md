@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (10/18) - Planning
+## Current Work in Progress (10/27) - Planning
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs
     * Kubemark(perf/scale)test automation with VM types with integration with Mizar
@@ -28,8 +28,13 @@
       * podConvertor to directly convert VM to libvirt xml VM format
       * I/O optimization for VM type
       * network optimization for VM type
-1. Mizar integration
-    * Contacting Mizar team, figure out their plan with Click2Cloud - Ying H.
+1. Mizar integration - Hongwei, Carl, Ying H.
+    * OS upgrade from Ubuntu 16.04 to 18.04/20.04
+        * Mizar does not support 16.04. 1604 LTS end of life 4/2021
+        * Arktos for dev need some changes to support 20.04 LTS
+        * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
+    * Scalability design for Mizar management plan
+    * Multi-tenant network isolation - Mizar support VPN - no issue
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
     * Scale up single cluster size 10/15K - Sonya
