@@ -36,10 +36,10 @@
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
-    * Multi-tenant network isolation - Mizar support VPN - no issue
+    * Multi-tenant network isolation - Mizar support VPN - no issue - To Be Confirm
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
-    * Scale up single cluster size 10/15K - Sonya
+    * Scale up single cluster size 10/15K - Sonya - Done
     * Updated perf test tool running with K8s 1.18 - Sonya/Ying H.
         * K8s 1.18 code: https://github.com/Sindica/arktos/commits/release-1.18.5
         * Perf test code for 1.18: https://github.com/Sindica/perf-tests/tree/test-1.18.5-with-perftest-tools-lw-reduce
