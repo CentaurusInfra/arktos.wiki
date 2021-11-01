@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (10/27) - Planning
+## Current Work in Progress (11/01) - Planning
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs
     * Kubemark(perf/scale)test automation with VM types with integration with Mizar
@@ -46,10 +46,10 @@
         * Before change, ```zgrep "\"verb\":\"list\"" kube-apiserver-audit.log* | grep pods | grep "\"userAgent\":\"clusterloader" | wc -l``` 997; after change, 8 (500 nodes density test 10/12).
     * API server throttling mechanism - Yunwen/Ying H.
     * 60/75K?
-1. Daemonset, system pod support - Hongwei
+1. Daemonset, system pod support - on hold
     * Review previous design, possibly combined with system pod support
     * System pod support design
-1. Adopt service support automation into Kubemark - Carl
+1. Adopt service support automation into Kubemark - on hold
 1. Cluster initialization tool
     * Kube up optimization - effort estimation - Sonya
 
