@@ -20,7 +20,7 @@
 ## Current Work in Progress (11/01) - Planning
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs
-    * Kubemark(perf/scale)test automation with VM types with integration with Mizar
+    * Kubemark(perf/scale)test automation with VM types
       * test infra changes
       * baseline of perf data with VM types
     * Arktos VM runtime design optimization(design and POC)
@@ -37,6 +37,7 @@
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
     * Multi-tenant network isolation - Mizar support VPN - no issue - To Be Confirm
+    * Kubemark(perf/scale) test automation with Mizar
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
     * Scale up single cluster size 10/15K - Sonya - Done
