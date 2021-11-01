@@ -36,7 +36,7 @@
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
-    * Multi-tenant network isolation - Mizar support VPN - no issue - To Be Confirm
+    * Multi-tenant network isolation - Mizar support VPN - no issue - To Be Confirmed
     * Kubemark(perf/scale) test automation with Mizar
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
