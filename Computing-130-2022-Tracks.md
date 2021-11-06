@@ -29,14 +29,24 @@
       * I/O optimization for VM type
       * network optimization for VM type
 1. Mizar integration - Hongwei, Carl, Ying H.
+    * Mizar integration with Arktos scale up
+        * Case 1: VPC0 creation
+            * PR 1114 not stable (1/4 works)
+            * K8s 1.15 integration with Mizar - Carl
+            * Stabilize Arktos integration with Mizar
+        * Case 2: Create VPC in new tenant - following Mizar instruction, not working. - Phu
+        * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
+        * Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - not working
+            * Vinay claimed this case works with k8s 1.21 and Mizar. Will investigate with 1.15 integration with Mizar
+        * Case 5: 
+    * Mizar integration with Arktos scale out
+    * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
+        * Mizar network controller needs following information: tenant, pod, service, endpoint, node
+        * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
     * OS upgrade from Ubuntu 16.04 to 18.04/20.04 - Carl, Sonya
         * Mizar does not support 16.04. 1604 LTS end of life 4/2021
         * Arktos for dev need some changes to support 20.04 LTS
         * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
-    * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
-        * Mizar network controller needs following information: tenant, pod, service, endpoint, node
-        * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
-    * Multi-tenant network isolation - Mizar support VPN - no issue - To Be Confirmed
     * Kubemark(perf/scale) test automation with Mizar
 1. Scalabity
     * Watcher reduce impact experiment - Yunwen
