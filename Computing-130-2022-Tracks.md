@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (11/01) - Planning
+## Current Work in Progress (11/07) - Planning
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs
     * Kubemark(perf/scale)test automation with VM types
@@ -38,7 +38,7 @@
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
         * Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - not working
             * Vinay claimed this case works with k8s 1.21 and Mizar. Will investigate with 1.15 integration with Mizar
-        * Case 5: 
+        * Case 5: Create second VPC in system tenant default namespace, attach pod to the new VPC - not working
     * Mizar integration with Arktos scale out
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
