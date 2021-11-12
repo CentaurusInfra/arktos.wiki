@@ -31,9 +31,9 @@
       * network optimization for VM type
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
-        * Case 1: VPC0 creation
+        * Case 1: VPC0 creation - POC ready 11/12
             * PR 1114 not stable (1/4 works) - Hong Chang's change works 11/11
-            * Stabilize Arktos integration with Mizar
+            * Stabilize Arktos integration with Mizar - ([RP 1223](https://github.com/CentaurusInfra/arktos/pull/1223)) 11/12
         * Case 1.5: Create second VPC in system tenant default namespace, attach pod to the new VPC - not working
         * Case 2: Create VPC in new tenant - following Mizar instruction, not working. - Phu?
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
