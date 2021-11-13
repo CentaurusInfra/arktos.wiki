@@ -37,8 +37,8 @@
         * Case 1.1: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Hong
         * Case 2: Create VPC in new tenant - following Mizar instruction, not working
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
-        * Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - not working - Vinay/YingH.
-            * Vinay claimed this case works with k8s 1.21 and Mizar. Will investigate with 1.15 integration with Mizar
+        * Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - Vinay
+            * Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))
     * Mizar integration with Arktos scale out
         * Dev env scale out support multiple minions - Carl
         * Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))
