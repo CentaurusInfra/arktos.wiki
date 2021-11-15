@@ -19,7 +19,7 @@
 
 ## Current Work in Progress (11/12) - Planning
 1. VM support
-    * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs
+    * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * Redirect vs. new service handler
     * Kubemark(perf/scale)test automation with VM types
       * test infra changes
@@ -41,6 +41,9 @@
             * Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))
     * Mizar integration with Arktos scale out
         * Dev env scale out support multiple minions - Carl
+            * Arktos up add minion with flannel
+            * Arktos scale out 1x1 add minions
+            * Arktos scale out 2x2 add minions
         * Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))
         * Manual set up daemonset in scale out: 2x2
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
