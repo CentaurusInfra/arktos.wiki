@@ -47,6 +47,7 @@
         * Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))
             * Add RP clients to daemonset controller
         * Manual set up daemonset in scale out: 2x2
+        * KCM Mizar controller changes for multiple RP - YingH.
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
