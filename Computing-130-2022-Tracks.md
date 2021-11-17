@@ -17,10 +17,11 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (11/12) - Planning
+## Current Work in Progress (11/17)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * Redirect vs. new service handler
+      * Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226))
     * Kubemark(perf/scale)test automation with VM types
       * test infra changes
       * baseline of perf data with VM types
@@ -29,16 +30,20 @@
       * podConvertor to directly convert VM to libvirt xml VM format
       * I/O optimization for VM type
       * network optimization for VM type
+1. Cluster initialization tool - Sonya
+    * Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))
+    * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
-        * Case 1: VPC0 creation - POC ready 11/12
+        * Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge - Hong
             * PR 1114 not stable (1/4 works) - Hong Chang's change works 11/11
             * Stabilize Arktos integration with Mizar - ([RP 1223](https://github.com/CentaurusInfra/arktos/pull/1223)) 11/12
         * Case 1.1: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Hong
         * Case 2: Create VPC in new tenant - following Mizar instruction, not working
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
-        * Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - Vinay
+        * Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - YingH
             * Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))
+            * Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue
     * Mizar integration with Arktos scale out
         * Dev env scale out support multiple minions - Carl
             * Arktos up add minion with flannel in process mode
@@ -48,6 +53,9 @@
             * Add RP clients to daemonset controller
         * Manual set up daemonset in scale out: 2x2
         * KCM Mizar controller changes for multiple RP - YingH.
+    * Tenant VPC support in Arktos-Mizar integration - Hongwei, YingH
+        * Test create pod with VPC without arktos network object - YingH
+        * Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
@@ -69,9 +77,6 @@
     * Review previous design, possibly combined with system pod support
     * System pod support design
 1. Adopt service support automation into Kubemark - on hold
-1. Cluster initialization tool - Sonya
-    * Kube up support scale out
-    * Kube up optimization
 
 ## Backlog
 1. PV/PVC support - Ying H.
