@@ -38,8 +38,12 @@
         * Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge - Hong
             * PR 1114 not stable (1/4 works) - Hong Chang's change works 11/11
             * Stabilize Arktos integration with Mizar - ([RP 1223](https://github.com/CentaurusInfra/arktos/pull/1223)) 11/12
-        * Case 1.1: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Hong
-        * Case 2: Create VPC in new tenant - following Mizar instruction, not working
+        * Case 1.5: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Hong
+            * Previous configuration via arkto network object stopped working, Mizar plan to decouple with Arktos, does not have plan to maintain it
+            * Pod created in system tenant can be attached to secondary VPC successfully
+        * Case 2: Create VPC in new tenant
+            * Mizar does not support VPC creation in non system tenant
+            * Pod in non system tenant cannot be attached to VPC created in system tenant
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
         * Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - YingH
             * Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))
