@@ -30,10 +30,10 @@
 > > > |12/17/2021 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
 > > > |1/14/2022  | Support create VMs in batch |
 
-    * Kubemark(perf/scale)test automation with VM types
+1.    Kubemark(perf/scale)test automation with VM types
       * test infra changes
       * baseline of perf data with VM types
-    * Arktos VM runtime design optimization(design and POC)
+1.    Arktos VM runtime design optimization(design and POC)
       * runtime to eliminate the Podsandbox for VM types
       * podConvertor to directly convert VM to libvirt xml VM format
       * I/O optimization for VM type
