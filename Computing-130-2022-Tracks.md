@@ -22,6 +22,14 @@
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * Redirect vs. new service handler
       * Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226))
+
+> > > |Time        |Description|
+> > > |------------|-----------|
+> > > |12/3/2021  | Support single VM creation/list/get/delete, with default network, image and flavor|
+> > > |12/10/2021 | Support vm actions|
+> > > |12/17/2021 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
+> > > |1/14/2022  | Support create VMs in batch |
+
     * Kubemark(perf/scale)test automation with VM types
       * test infra changes
       * baseline of perf data with VM types
