@@ -2,12 +2,12 @@
 ## Top priority
 1. VM support
 1. Mizar integration
+1. Cluster initialization tool
 
 ## Secondary priority and backlog
 1. Scalabity
 1. Daemonset, system pod support
 1. Adopt service support automation into Kubemark
-1. Cluster initialization tool
 1. PVC support - PR 977
 1. Management plane resource optimization - thoughts
 
