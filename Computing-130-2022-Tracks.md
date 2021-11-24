@@ -20,8 +20,7 @@
 ## Current Work in Progress (11/17)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
-      * Redirect vs. new service handler
-      * Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226))
+      * Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done
 
 > > > |Time        |Description|
 > > > |------------|-----------|
@@ -59,15 +58,16 @@
     * Mizar integration with Arktos scale out
         * Dev env scale out support multiple minions - Carl
             * Arktos up add minion with flannel in process mode
-            * Arktos scale out 1x1 add minions
+            * Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230)
             * Arktos scale out 2x2 add minions
         * Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))
-            * Add RP clients to daemonset controller
+            * Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)
         * Manual set up daemonset in scale out: 2x2
         * KCM Mizar controller changes for multiple RP - YingH.
     * Tenant VPC support in Arktos-Mizar integration - Hongwei, YingH
-        * Test create pod with VPC without arktos network object - YingH
-        * Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH
+        * Test create pod with VPC without arktos network object - Done 
+        * Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231)
+        * Implementation - Hongwei
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
