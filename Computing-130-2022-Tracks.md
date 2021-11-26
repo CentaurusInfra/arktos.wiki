@@ -22,21 +22,22 @@
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done
 
-> > > |Time        |Description|
-> > > |------------|-----------|
-> > > |12/3/2021  | Support single VM creation/list/get/delete, with default network, image and flavor|
-> > > |12/10/2021 | Support vm actions|
-> > > |12/17/2021 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
-> > > |1/14/2022  | Support create VMs in batch |
+     |Time        |Description|
+     |------------|-----------|
+     |12/3/2021  | Support single VM creation/list/get/delete, with default network, image and flavor|
+     |12/10/2021 | Support vm actions|
+     |12/17/2021 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
+     |1/14/2022  | Support create VMs in batch |
 
-1.    Kubemark(perf/scale)test automation with VM types
+    * Kubemark(perf/scale)test automation with VM types
       * test infra changes
       * baseline of perf data with VM types
-1.    Arktos VM runtime design optimization(design and POC)
+    * Arktos VM runtime design optimization(design and POC)
       * runtime to eliminate the Podsandbox for VM types
       * podConvertor to directly convert VM to libvirt xml VM format
       * I/O optimization for VM type
       * network optimization for VM type
+
 1. Cluster initialization tool - Sonya
     * Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))
     * Kube up optimization
