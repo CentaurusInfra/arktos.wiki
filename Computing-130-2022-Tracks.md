@@ -20,11 +20,11 @@
 ## Current Work in Progress (11/17)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
-      * Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done
+      * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
 
      |Time        |Description|
      |------------|-----------|
-     |12/3/2021  | Support single VM creation/list/get/delete, with default network, image and flavor|
+     |<b>12/3/2021</b>  | <b>Support single VM creation/list/get/delete, with default network, image and flavor</b>|
      |12/10/2021 | Support vm actions|
      |12/17/2021 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
      |1/14/2022  | Support create VMs in batch |
@@ -39,36 +39,36 @@
       * network optimization for VM type
 
 1. Cluster initialization tool - Sonya
-    * Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))
+    * <b>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</b>
     * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
-        * Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge - Hong
+        * <b>Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge - Hong</b>
             * PR 1114 not stable (1/4 works) - Hong Chang's change works 11/11
             * Stabilize Arktos integration with Mizar - ([RP 1223](https://github.com/CentaurusInfra/arktos/pull/1223)) 11/12
-        * Case 1.5: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Closed as this case works following new [Mizar manual](https://github.com/CentaurusInfra/mizar/blob/dev-next/docs/design/mp_pod_to_vpc_subnet.md)
+        * <del>Case 1.5: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Closed as this case works following new [Mizar manual](https://github.com/CentaurusInfra/mizar/blob/dev-next/docs/design/mp_pod_to_vpc_subnet.md)
             * Previous configuration via arkto network object stopped working, Mizar plan to decouple with Arktos, does not have plan to maintain it
-            * Pod created in system tenant can be attached to secondary VPC successfully
-        * Case 2: Create VPC for new tenant [Issue 568](https://github.com/CentaurusInfra/mizar/issues/568)
+            * Pod created in system tenant can be attached to secondary VPC successfully</del>
+        * <b>Case 2: Create VPC for new tenant [Issue 568](https://github.com/CentaurusInfra/mizar/issues/568)</b>
             * Mizar does not support VPC creation in non system tenant
-            * Pod in non system tenant cannot be attached to VPC created in system tenant
+            * <b>Pod in non system tenant cannot be attached to VPC created in system tenant</b>
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
-        * Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - YingH
+        * <b>Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - YingH</b>
             * Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))
             * Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue
     * Mizar integration with Arktos scale out
         * Dev env scale out support multiple minions - Carl
-            * Arktos up add minion with flannel in process mode
-            * Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230)
+            * <del>Arktos up add minion with flannel in process mode</del>
+            * <b>Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230)</b>
             * Arktos scale out 2x2 add minions
-        * Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))
-            * Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)
+        * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))
+            * Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
         * Manual set up daemonset in scale out: 2x2
-        * KCM Mizar controller changes for multiple RP - YingH.
-    * Tenant VPC support in Arktos-Mizar integration - Hongwei, YingH
-        * Test create pod with VPC without arktos network object - Done 
-        * Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231)
-        * Implementation - Hongwei
+        * <del>KCM Mizar controller changes for multiple RP - YingH.</del>
+    * <b>Tenant VPC support in Arktos-Mizar integration - Hongwei</b><del>, YingH</del>
+        * <del>Test create pod with VPC without arktos network object - Done </del>
+        * <del>Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231) </del>
+        * <b>Implementation - Hongwei</b>
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
@@ -78,14 +78,15 @@
         * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
     * Kubemark(perf/scale) test automation with Mizar
 1. Scalabity
-    * Watcher reduce impact experiment - Yunwen
-    * Scale up single cluster size 10/15K - Sonya - Done
-    * Updated perf test tool running with K8s 1.18 - Sonya/Ying H.
+    * Watcher reduce impact experiment - Yunwen - on hold
+    * <del>Scale up single cluster size 10/15K - Sonya - Done</del>
+    * <del>Updated perf test tool running with K8s 1.18 - Sonya/Ying H.
         * K8s 1.18 code: https://github.com/Sindica/arktos/commits/release-1.18.5
         * Perf test code for 1.18: https://github.com/Sindica/perf-tests/tree/test-1.18.5-with-perftest-tools-lw-reduce
-        * Before change, ```zgrep "\"verb\":\"list\"" kube-apiserver-audit.log* | grep pods | grep "\"userAgent\":\"clusterloader" | wc -l``` 997; after change, 8 (500 nodes density test 10/12).
-    * API server throttling mechanism - Yunwen/Ying H.
-    * 60/75K?
+        * Before change, ```zgrep "\"verb\":\"list\"" kube-apiserver-audit.log* | grep pods | grep "\"userAgent\":\"clusterloader" | wc -l``` 997; after change, 8 (500 nodes density test 10/12).</del>
+    * API server throttling mechanism - Yunwen/Ying H. - on hold
+    * 60/75K - Sonya
+         * <b>75K - 3TPx3RP QPS 100/25</b>
 1. Daemonset, system pod support - on hold
     * Review previous design, possibly combined with system pod support
     * System pod support design
