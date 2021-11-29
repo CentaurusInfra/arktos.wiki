@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (11/17)
+## Current Work in Progress (11/29)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -46,9 +46,9 @@
         * <b>Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge - Hong</b>
             * PR 1114 not stable (1/4 works) - Hong Chang's change works 11/11
             * Stabilize Arktos integration with Mizar - ([RP 1223](https://github.com/CentaurusInfra/arktos/pull/1223)) 11/12
-        * <del>Case 1.5: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Closed as this case works following new [Mizar manual](https://github.com/CentaurusInfra/mizar/blob/dev-next/docs/design/mp_pod_to_vpc_subnet.md)
-            * Previous configuration via arkto network object stopped working, Mizar plan to decouple with Arktos, does not have plan to maintain it
-            * Pod created in system tenant can be attached to secondary VPC successfully</del>
+        * <del>Case 1.5: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Closed as this case works following new [Mizar manual](https://github.com/CentaurusInfra/mizar/blob/dev-next/docs/design/mp_pod_to_vpc_subnet.md)</del>
+            * <del>Previous configuration via arkto network object stopped working, Mizar plan to decouple with Arktos, does not have plan to maintain it</del>
+            * <del>Pod created in system tenant can be attached to secondary VPC successfully</del>
         * <b>Case 2: Create VPC for new tenant [Issue 568](https://github.com/CentaurusInfra/mizar/issues/568)</b>
             * Mizar does not support VPC creation in non system tenant
             * <b>Pod in non system tenant cannot be attached to VPC created in system tenant</b>
@@ -61,8 +61,8 @@
             * <del>Arktos up add minion with flannel in process mode</del>
             * <b>Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230)</b>
             * Arktos scale out 2x2 add minions
-        * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))
-            * Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
+        * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
+            * <del>Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
         * Manual set up daemonset in scale out: 2x2
         * <del>KCM Mizar controller changes for multiple RP - YingH.</del>
     * <b>Tenant VPC support in Arktos-Mizar integration - Hongwei</b><del>, YingH</del>
@@ -78,15 +78,15 @@
         * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
     * Kubemark(perf/scale) test automation with Mizar
 1. Scalabity
-    * Watcher reduce impact experiment - Yunwen - on hold
-    * <del>Scale up single cluster size 10/15K - Sonya - Done</del>
-    * <del>Updated perf test tool running with K8s 1.18 - Sonya/Ying H.
-        * K8s 1.18 code: https://github.com/Sindica/arktos/commits/release-1.18.5
-        * Perf test code for 1.18: https://github.com/Sindica/perf-tests/tree/test-1.18.5-with-perftest-tools-lw-reduce
-        * Before change, ```zgrep "\"verb\":\"list\"" kube-apiserver-audit.log* | grep pods | grep "\"userAgent\":\"clusterloader" | wc -l``` 997; after change, 8 (500 nodes density test 10/12).</del>
-    * API server throttling mechanism - Yunwen/Ying H. - on hold
     * 60/75K - Sonya
          * <b>75K - 3TPx3RP QPS 100/25</b>
+    * <del>Scale up single cluster size 10/15K - Sonya - Done</del>
+    * <del>Updated perf test tool running with K8s 1.18 - Sonya/Ying H.</del>
+        * <del>K8s 1.18 code: https://github.com/Sindica/arktos/commits/release-1.18.5</del>
+        * <del>Perf test code for 1.18: https://github.com/Sindica/perf-tests/tree/test-1.18.5-with-perftest-tools-lw-reduce</del>
+        * <del>Before change, ```zgrep "\"verb\":\"list\"" kube-apiserver-audit.log* | grep pods | grep "\"userAgent\":\"clusterloader" | wc -l``` 997; after change, 8 (500 nodes density test 10/12).</del>
+    * Watcher reduce impact experiment - Yunwen - on hold
+    * API server throttling mechanism - Yunwen/Ying H. - on hold
 1. Daemonset, system pod support - on hold
     * Review previous design, possibly combined with system pod support
     * System pod support design
