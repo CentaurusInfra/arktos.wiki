@@ -55,7 +55,8 @@
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
         * <b>Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - YingH</b>
             * Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))
-            * Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue
+                * Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others.
+            * Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue - 11/30 update on issue 562 tells us this steps should not work as well.
     * Mizar integration with Arktos scale out
         * Dev env scale out support multiple minions - Carl
             * <del>Arktos up add minion with flannel in process mode</del>
