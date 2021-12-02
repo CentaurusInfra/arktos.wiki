@@ -46,7 +46,7 @@ SCALEOUT_TEST_TENANT=zeta RUN_PREFIX=poc430-041621-2x2x15k PERF_LOG_DIR=/home/so
 
 
 
-## 11/29/2021 [Scale-out][POC130] 3TP*3RP*25k Nodes with qps 100/20
+## 11/29/2021 [Scale-out][POC130] 3TP*3RP*25k Nodes with qps 100/25
 - Build and commit information:  https://github.com/CentaurusInfra/arktos 
 ```
 11756a4be7f (HEAD, upstream/master) Support multiple RPs in Mizar node controller (#1225)
@@ -187,4 +187,137 @@ SchedulingThroughput:
 }
 ```
 
+
+## 12/02/2021 [Scale-out][POC130] 3TP*3RP*20k Nodes with qps 80/20
+- Build and commit information:  https://github.com/futurewei-cloud/arktos-perftest/tree/poc20220130-perf-1202 
+```
+f4f9af2a616 (HEAD, arktos-perf/poc20220130-perf-1202) add 20k_nodes override.yaml for density perf test
+11756a4be7f (upstream/master) Support multiple RPs in Mizar node controller (#1225)
+ccd60276544 add csr to rp controller (#1228)
+e9d658bd1c3 Daemonset controller supports multi resource partitions (#1224)
+bb529334f2a kunsupported cgroup setup causes kubelet to emit a warning rather than exiting (#1220)
+c4697f43324 Rename tech doc name - CI bot complains (#1218)
+2f1e4277b38 (master) Add a brief introduction to Google Anthos Overall Architecture
+6336ea98e7f Move proxy setup logic from dev machines to proxy VM (#1212)
+c74b94cc998 (sindica/master) fix flannel to v0.14.0 (#1214)
+8f427844acf concurrency related code adjustment (#1209)
+306c4472071 (tag: v0.9, arktos-perf/master) Bump Arktos to v0.9.0 (#1204)
+```
+
+- additional env vars
+```
+KUBE_CONTROLLER_EXTRA_ARGS="--kube-api-qps=80 --kube-api-burst=120" 
+KUBE_SCHEDULER_EXTRA_ARGS="--kube-api-qps=300 --kube-api-burst=450" 
+KUBE_FEATURE_GATES=ExperimentalCriticalPodAnnotation=true,QPSDoubleGCController=true
+```
+
+- Additional perf config: change pod latency threshold to 6s; skip deleting saturation pods; skip deleting latency pods
+```
+--testoverrides=./testing/density/20k_nodes/override.yaml
+--testoverrides=./testing/experiments/deleting_saturation_pods.yaml
+--testoverrides=./testing/experiments/deleting_latency_pods.yaml
+```
+
+- logs can be found under GCP project workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-20k/arktos/rel130-120221-3x3x20k
+
+- [tenant: arktos] Test Result-density: Test finished with Status: Fail
+```
+E1202 22:03:20.015506    2712 clusterloader.go:220]   Test: testing/density/config.yaml
+E1202 22:03:20.015510    2712 clusterloader.go:221]   Status: Fail
+E1202 22:03:20.015514    2712 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.75555489s expected: 6s]
+```
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1808.89176,
+        "Perc90": 2716.544209,
+        "Perc99": 6755.55489
+      },
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 2000.715777,
+        "Perc90": 5337.728881,
+        "Perc99": 8900.365149
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 84.6,
+  "perc90": 119.4,
+  "perc99": 141.2,
+  "max": 169.6
+
+```
+
+- [tenant: monkey] Test Result-density: Test finished with Status: Fail
+```
+E1202 22:03:05.119264   24248 clusterloader.go:219] Test Finished
+E1202 22:03:05.119268   24248 clusterloader.go:220]   Test: testing/density/config.yaml
+E1202 22:03:05.119273   24248 clusterloader.go:221]   Status: Fail
+E1202 22:03:05.119286   24248 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.367232281s expected: 6s]
+```
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1812.364377,
+        "Perc90": 2720.207293,
+        "Perc99": 6367.232281
+      },
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 1953.705991,
+        "Perc90": 4494.297597,
+        "Perc99": 7879.681238
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 83.8,
+  "perc90": 107.2,
+  "perc99": 141.8,
+  "max": 175.6
+}
+```
+
+- [tenant: zeta] Test Result-density: Test finished with Status: Fail
+```
+E1202 22:03:00.116689   26378 clusterloader.go:219] Test Finished
+E1202 22:03:00.116694   26378 clusterloader.go:220]   Test: testing/density/config.yaml
+E1202 22:03:00.116698   26378 clusterloader.go:221]   Status: Fail
+E1202 22:03:00.116702   26378 clusterloader.go:223]   Errors: [measurement call PodStartupLatency - PodStartupLatency error: pod startup: too high latency 99th percentile: got 6.644877432s expected: 6s]
+```
+
+PodStartupLatency: 
+```
+"data": {
+        "Perc50": 1804.040981,
+        "Perc90": 2702.087421,
+        "Perc99": 6644.877432
+      },
+```
+SaturationPodStartupLatency:
+```
+"data": {
+        "Perc50": 1980.46348,
+        "Perc90": 4878.498122,
+        "Perc99": 8302.981652
+      },
+```
+SchedulingThroughput:
+```
+{
+  "perc50": 84,
+  "perc90": 113.8,
+  "perc99": 139,
+  "max": 153.4
+}
+```
 
