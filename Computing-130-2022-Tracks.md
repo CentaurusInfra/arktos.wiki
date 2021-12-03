@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (11/29)
+## Current Work in Progress (12/03)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -55,10 +55,10 @@
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
         * <b>Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - YingH</b>
             * Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))
-                * Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others.
+                * Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others. - Hong fixed it 12/2
             * Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue - 11/30 update on issue 562 tells us this steps should not work as well.
     * Mizar integration with Arktos scale out
-        * Dev env scale out support multiple minions - Carl
+        * Dev env scale out support multiple minions - Carl, YingH
             * <del>Arktos up add minion with flannel in process mode</del>
             * <b>Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230)</b>
             * Arktos scale out 2x2 add minions
@@ -69,7 +69,8 @@
     * <b>Tenant VPC support in Arktos-Mizar integration - Hongwei</b><del>, YingH</del>
         * <del>Test create pod with VPC without arktos network object - Done </del>
         * <del>Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231) </del>
-        * <b>Implementation - Hongwei</b>
+        * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
+        * <b>Implementation - Carl</b>
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
@@ -78,9 +79,13 @@
         * Arktos for dev need some changes to support 20.04 LTS
         * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
     * Kubemark(perf/scale) test automation with Mizar
+1. <b>Daemonset - Hongwei</b>
+    * <b>Review previous design, possibly combined with system pod support</b> - Hongwei
+    * Implementation
 1. Scalabity
     * 60/75K - Sonya
-         * <b>75K - 3TPx3RP QPS 100/25</b>
+         * <del>75K - 3TPx3RP QPS 100/25</del>
+         * <del>60K - 3TPx3RP QPS 80/20?</del>
     * <del>Scale up single cluster size 10/15K - Sonya - Done</del>
     * <del>Updated perf test tool running with K8s 1.18 - Sonya/Ying H.</del>
         * <del>K8s 1.18 code: https://github.com/Sindica/arktos/commits/release-1.18.5</del>
@@ -88,10 +93,9 @@
         * <del>Before change, ```zgrep "\"verb\":\"list\"" kube-apiserver-audit.log* | grep pods | grep "\"userAgent\":\"clusterloader" | wc -l``` 997; after change, 8 (500 nodes density test 10/12).</del>
     * Watcher reduce impact experiment - Yunwen - on hold
     * API server throttling mechanism - Yunwen/Ying H. - on hold
-1. Daemonset, system pod support - on hold
-    * Review previous design, possibly combined with system pod support
-    * System pod support design
 1. Adopt service support automation into Kubemark - on hold
+1. System pod support - on hold
+    * System pod support design
 
 ## Backlog
 1. PV/PVC support - Ying H.
