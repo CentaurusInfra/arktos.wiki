@@ -66,7 +66,7 @@
             * <del>Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
         * Manual set up daemonset in scale out: 2x2
         * <del>KCM Mizar controller changes for multiple RP - YingH.</del>
-    * <b>Tenant VPC support in Arktos-Mizar integration - Hongwei</b><del>, YingH</del>
+    * <b>Tenant VPC support in Arktos-Mizar integration - Carl</b><del>, YingH</del>
         * <del>Test create pod with VPC without arktos network object - Done </del>
         * <del>Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231) </del>
         * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
