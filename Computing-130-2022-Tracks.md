@@ -43,28 +43,28 @@
     * <b>Kube up optimization</b>
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
-        * <b>Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge - YingH</b>
-            * PR 1114 not stable (1/4 works) - Hong Chang's change works 11/11
-            * Stabilize Arktos integration with Mizar - ([RP 1223](https://github.com/CentaurusInfra/arktos/pull/1223)) 11/12
+        * <del>Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge</del>
+            * <del>PR 1114 not stable (1/4 works) - Hong Chang's change works 11/11</del>
+            * <del>Stabilize Arktos integration with Mizar - ([RP 1223](https://github.com/CentaurusInfra/arktos/pull/1223)) 11/12</del>
         * <del>Case 1.5: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Closed as this case works following new [Mizar manual](https://github.com/CentaurusInfra/mizar/blob/dev-next/docs/design/mp_pod_to_vpc_subnet.md)</del>
             * <del>Previous configuration via arkto network object stopped working, Mizar plan to decouple with Arktos, does not have plan to maintain it</del>
             * <del>Pod created in system tenant can be attached to secondary VPC successfully</del>
         * <b>Case 2: Create VPC for new tenant [Issue 568](https://github.com/CentaurusInfra/mizar/issues/568)</b>
-            * Mizar does not support VPC creation in non system tenant
-            * <b>Pod in non system tenant cannot be attached to VPC created in system tenant</b>
+            * <del>Pod in non system tenant cannot be attached to VPC created in system tenant</del>
+            * <b>Tenant pod was correct annotation with new VPC, but got ip in default VPC. - Hong</b>
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
         * <b>Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - Hong</b>
-            * Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))
-                * Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others. - Hong fixed it 12/2
-            * Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue - 11/30 update on issue 562 tells us this steps should not work as well.
+            * <del>Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))</del>
+                * <del>Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others. - Hong fixed it 12/2</del>
+            * <del>Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue - 11/30 update on issue 562 tells us this steps should not work as well.</del>
+            * <b>Pod created in worker cannot ping others - Hong</b>
     * Mizar integration with Arktos scale out
-        * Dev env scale out support multiple minions - Carl, YingH
+        * <b>Dev env scale out support multiple minions - <del>Carl</del>, YingH</b>
             * <del>Arktos up add minion with flannel in process mode</del>
             * <b>Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230)</b>
             * Arktos scale out 2x2 add minions
         * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
             * <del>Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
-        * Manual set up daemonset in scale out: 2x2
         * <del>KCM Mizar controller changes for multiple RP - YingH.</del>
     * <b>Tenant VPC support in Arktos-Mizar integration - Carl</b><del>, YingH</del>
         * <del>Test create pod with VPC without arktos network object - Done </del>
