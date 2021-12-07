@@ -53,14 +53,17 @@
             * <del>Pod in non system tenant cannot be attached to VPC created in system tenant</del>
             * <b>Tenant pod was correct annotation with new VPC, but got ip in default VPC. - Hong</b>
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
-        * <b>Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master - Hong</b>
+        * <del>Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master</del>
             * <del>Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))</del>
                 * <del>Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others. - Hong fixed it 12/2</del>
             * <del>Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue - 11/30 update on issue 562 tells us this steps should not work as well.</del>
-            * <b>Pod created in worker cannot ping others - Hong</b>
+            * <del>Pod created in worker cannot ping others - Hong</del>
     * Mizar integration with Arktos scale out
         * <b>Dev env scale out support multiple minions - <del>Carl</del>, YingH</b>
             * <del>Arktos up add minion with flannel in process mode</del>
+            * <del>1x1 w/o worker integrated with Mizar<del>(https://github.com/CentaurusInfra/arktos/pull/1240)
+            * <b>1x1 with worker integrated with Mizar<b> - YingH
+                * Mizar node controller cannot get new worker node - YingH
             * <b>Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230)</b>
             * Arktos scale out 2x2 add minions
         * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
