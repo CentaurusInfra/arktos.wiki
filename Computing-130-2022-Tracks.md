@@ -59,6 +59,8 @@
                 * <del>Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others. - Hong fixed it 12/2</del>
             * <del>Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue - 11/30 update on issue 562 tells us this steps should not work as well.</del>
             * <del>Pod created in worker cannot ping others - Hong</del>
+        * Case 5: deploy multiple pods via deployment - Hong
+            * Each worker can only start 1-3 pods. Rest are pending network interface [Issue 578](https://github.com/CentaurusInfra/mizar/issues/578)
     * <b>Mizar integration with Arktos scale out - YingH</b>, Carl
         * <del>1x1 with worker integrated with Mizar on dev env</del>
             * <del>Mizar node controller cannot get new worker node - [PR 1240](https://github.com/CentaurusInfra/arktos/pull/1240)</del>
