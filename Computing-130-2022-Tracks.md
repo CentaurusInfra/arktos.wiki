@@ -63,7 +63,7 @@
             * <del>Arktos up add minion with flannel in process mode</del>
             * <del>1x1 w/o worker integrated with Mizar<del>(https://github.com/CentaurusInfra/arktos/pull/1240)
             * <b>1x1 with worker integrated with Mizar</b> - YingH
-                * <b>Mizar node controller cannot get new worker node - YingH</b>
+                * <del>Mizar node controller cannot get new worker node - [PR 1240](https://github.com/CentaurusInfra/arktos/pull/1240)</del>
                 * Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230) - on hold (Carl)
             * Arktos scale out 2x2 add minions
         * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
