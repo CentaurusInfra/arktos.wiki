@@ -40,6 +40,7 @@
 
 1. Cluster initialization tool - Sonya
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
+    * <b>Support ubuntu 20.04</b>
     * <b>Kube up optimization</b>
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
