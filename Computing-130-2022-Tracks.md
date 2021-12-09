@@ -58,16 +58,14 @@
                 * <del>Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others. - Hong fixed it 12/2</del>
             * <del>Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue - 11/30 update on issue 562 tells us this steps should not work as well.</del>
             * <del>Pod created in worker cannot ping others - Hong</del>
-    * Mizar integration with Arktos scale out
-        * <b>Dev env scale out support multiple minions - <del>Carl</del>, YingH</b>
+    * <b>Mizar integration with Arktos scale out - YingH</b>, Carl
+        * <del>1x1 with worker integrated with Mizar on dev env</del>
+            * <del>Mizar node controller cannot get new worker node - [PR 1240](https://github.com/CentaurusInfra/arktos/pull/1240)</del>
+        * <b>2x2 with Mizar on dev env</b>
+            * <b>2x2 with Mizar w/o minion - YingH</b>
+        * Dev env scale out support multiple minions - Carl
             * <del>Arktos up add minion with flannel in process mode</del>
-            * <del>1x1 w/o worker integrated with Mizar<del>(https://github.com/CentaurusInfra/arktos/pull/1240)
-            * <b>1x1 with worker integrated with Mizar</b> - YingH
-                * <del>Mizar node controller cannot get new worker node - [PR 1240](https://github.com/CentaurusInfra/arktos/pull/1240)</del>
-                * Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230) - on hold (Carl)
-            * Arktos scale out 2x2 add minions
-        * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
-            * <del>Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
+            * Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230) - on hold (Carl)
         * <del>KCM Mizar controller changes for multiple RP - YingH.</del>
     * <b>Tenant VPC support in Arktos-Mizar integration - Carl</b><del>, YingH</del>
         * <del>Test create pod with VPC without arktos network object - Done </del>
@@ -83,6 +81,8 @@
         * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
     * Kubemark(perf/scale) test automation with Mizar
 1. <b>Daemonset - Hongwei</b>
+    * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
+        * <del>Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
     * <del>Review previous design, possibly combined with system pod support</del>
     * <b>Implementation</b>
 1. Scalabity
