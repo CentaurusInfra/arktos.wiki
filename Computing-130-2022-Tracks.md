@@ -38,7 +38,7 @@
       * I/O optimization for VM type
       * network optimization for VM type
 
-1. Cluster initialization tool - Sonya
+1. <b>Cluster initialization tool - Sonya</b>
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
     * <b>Support ubuntu 20.04</b>
     * <b>Kube up optimization</b>
