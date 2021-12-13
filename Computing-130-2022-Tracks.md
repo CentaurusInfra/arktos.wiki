@@ -24,10 +24,10 @@
 
      |Time        |Description|
      |------------|-----------|
-     |<b>12/3/2021</b>  | <b>Support single VM creation/list/get/delete, with default network, image and flavor</b>|
-     |12/10/2021 | Support vm actions|
-     |12/17/2021 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
-     |1/14/2022  | Support create VMs in batch |
+     |<b>12/15/2021</b>  | <b>Support single VM creation/list/get/delete, with default network, image and flavor</b>|
+     |12/22/2021 | Support vm actions|
+     |12/31/2021 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
+     |1/25/2022  | Support create VMs in batch |
 
     * Kubemark(perf/scale)test automation with VM types
       * test infra changes
