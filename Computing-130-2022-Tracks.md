@@ -53,7 +53,8 @@
             * <del>Pod created in system tenant can be attached to secondary VPC successfully</del>
         * <b>Case 2: Create VPC for new tenant [Issue 568](https://github.com/CentaurusInfra/mizar/issues/568)</b>
             * <del>Pod in non system tenant cannot be attached to VPC created in system tenant</del>
-            * <b>Tenant pod was correct annotation with new VPC, but got ip in default VPC. - Hong</b>
+            * <b>Tenant pod was correct annotation with new VPC, but got ip in default VPC. - Phu</b>
+                * Mizar currently uses Annotation for K8s and Label for Arktos. Mizar will make changes to use Annotation only.
         * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
         * <del>Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master</del>
             * <del>Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))</del>
