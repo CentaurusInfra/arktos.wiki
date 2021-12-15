@@ -85,7 +85,7 @@
         * Arktos for dev need some changes to support 20.04 LTS
         * Kube up current depends on 16.04. Needs significant work - Upgrade to 20.04?
     * Kubemark(perf/scale) test automation with Mizar
-1. <b>System pod support in scale out - </b>
+1. <b>System pod support in scale out - YingH.</b>
     * <b>Kube proxy</b>
 1. <b>Daemonset support in scale out - Hongwei</b>
     * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
