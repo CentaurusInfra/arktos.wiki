@@ -24,8 +24,8 @@
 
      |Time        |Description|
      |------------|-----------|
-     |<b>12/15/2021</b>  | <b>Support single VM creation/list/get/delete, with default network, image and flavor</b>|
-     |12/20/2021 | Support vm actions|
+     |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor</del>|
+     |<b>12/20/2021</b> | <b>Support vm actions</b>|
      |1/4/2022 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
      |1/21/2022  | Support create VMs in batch with deployment/replicaset|
      |1/24/2022 -| buffer |
