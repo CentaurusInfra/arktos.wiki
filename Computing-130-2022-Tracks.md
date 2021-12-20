@@ -43,7 +43,7 @@
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
     * <b>Support ubuntu 20.04</b>
         * <b>Network issue</b>
-    * <b>Kube up optimization</b>
+    * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
         * <del>Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge</del>
