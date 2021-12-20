@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (12/06)
+## Current Work in Progress (12/20)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -42,6 +42,7 @@
 1. <b>Cluster initialization tool - Sonya</b>
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
     * <b>Support ubuntu 20.04</b>
+        * <b>Network issue</b>
     * <b>Kube up optimization</b>
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
@@ -91,7 +92,8 @@
     * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
         * <del>Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
     * <del>Review previous design, possibly combined with system pod support</del>
-    * <b>Implementation</b>
+    * <b>Kubelet changes</b> [PR 1244](https://github.com/CentaurusInfra/arktos/pull/1244)
+    * Admin plugin - restrict to system tenant only
 1. Scalabity
     * 60/75K - Sonya
          * <del>75K - 3TPx3RP QPS 100/25</del>
