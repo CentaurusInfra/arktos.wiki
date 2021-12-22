@@ -24,8 +24,8 @@
 
      |Time        |Description|
      |------------|-----------|
-     |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor</del>|
-     |<b>12/20/2021</b> | <b>Support vm actions</b>|
+     |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor [PR 1242](https://github.com/CentaurusInfra/arktos/pull/1242)</del>|
+     |<b>12/20/2021</b> | <b>Support vm actions</b> [PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249)|
      |1/4/2022 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors |
      |1/21/2022  | Support create VMs in batch with deployment/replicaset|
      |1/24/2022 -| buffer |
