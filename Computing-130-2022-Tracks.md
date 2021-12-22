@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (12/20)
+## Current Work in Progress (12/22)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
