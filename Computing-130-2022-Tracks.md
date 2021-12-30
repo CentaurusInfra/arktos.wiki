@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (12/22)
+## Current Work in Progress (12/29)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -25,7 +25,7 @@
      |Time        |Description|
      |------------|-----------|
      |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor [PR 1242](https://github.com/CentaurusInfra/arktos/pull/1242)</del>|
-     |<b>12/20/2021</b> | <b>Support vm actions</b> |
+     |<b>12/20/2021</b> | <b>Support vm actions <br> Regression in VM action operations in Arktos [Issue 1251](https://github.com/CentaurusInfra/arktos/issues/1251) </b>|
      |1/4/2022 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors [PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249)|
      |1/21/2022  | Support create VMs in batch with deployment/replicaset|
      |1/24/2022 -| buffer |
@@ -93,7 +93,7 @@
         * <del>Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
     * <del>Review previous design, possibly combined with system pod support</del>
     * <b>Kubelet changes</b> [PR 1244](https://github.com/CentaurusInfra/arktos/pull/1244)
-    * Admin plugin - restrict to system tenant only
+    * Admin plugin - restrict to system tenant only [PR 1252](https://github.com/CentaurusInfra/arktos/pull/1252)
 1. Scalabity
     * 60/75K - Sonya
          * <del>75K - 3TPx3RP QPS 100/25</del>
