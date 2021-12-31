@@ -69,6 +69,7 @@
             * <del>Mizar node controller cannot get new worker node - [PR 1240](https://github.com/CentaurusInfra/arktos/pull/1240)</del>
         * <b>2x2 with Mizar on dev env</b>
             * <b>2x2 with Mizar w/o minion - YingH</b>
+                * Bug: Incorrect env variable set up for multiple TPs [Issue 1253](https://github.com/CentaurusInfra/arktos/issues/1253) [PR 1257](https://github.com/CentaurusInfra/arktos/pull/1257)
         * Dev env scale out support multiple minions - Carl
             * <del>Arktos up add minion with flannel in process mode</del>
             * Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230) - on hold (Carl)
