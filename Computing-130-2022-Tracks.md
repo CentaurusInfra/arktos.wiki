@@ -110,8 +110,6 @@
     * Watcher reduce impact experiment - Yunwen - on hold
     * API server throttling mechanism - Yunwen/Ying H. - on hold
 1. Adopt service support automation into Kubemark - on hold
-1. System pod support - on hold
-    * System pod support design
 
 ## Backlog
 1. PV/PVC support - Ying H.
