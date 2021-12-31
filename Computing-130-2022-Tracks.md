@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (12/29)
+## Current Work in Progress (12/31)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -25,7 +25,7 @@
      |Time        |Description|
      |------------|-----------|
      |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor [PR 1242](https://github.com/CentaurusInfra/arktos/pull/1242)</del>|
-     |<b>12/20/2021</b> | <b>Support vm actions <br> Regression in VM action operations in Arktos [Issue 1251](https://github.com/CentaurusInfra/arktos/issues/1251) </b>|
+     |<b>12/20/2021</b> | <b>Support vm actions </b><br><del> Regression in VM action operations in Arktos [Issue 1251](https://github.com/CentaurusInfra/arktos/issues/1251)</del> |
      |1/4/2022 | Add image registry and flavor route and config map for basic images, and basic Openstack flavors [PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249)|
      |1/21/2022  | Support create VMs in batch with deployment/replicaset|
      |1/24/2022 -| buffer |
@@ -42,7 +42,7 @@
 1. <b>Cluster initialization tool - Sonya</b>
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
     * <b>Support ubuntu 20.04</b>
-        * <b>Network issue</b>
+        * <b>Network issue</b> - Sonya, Hongwei, Vinay
     * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
@@ -78,7 +78,7 @@
         * <del>Test create pod with VPC without arktos network object - Done </del>
         * <del>Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231) </del>
         * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
-        * <b>Implementation - Carl</b>
+        * <b>Implementation - Carl</b> [PR 1248](https://github.com/CentaurusInfra/arktos/pull/1248)
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
