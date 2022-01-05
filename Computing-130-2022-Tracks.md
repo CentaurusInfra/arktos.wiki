@@ -72,8 +72,10 @@
                 * <del>Arktos bug: Incorrect env variable set up for multiple TPs [Issue 1253](https://github.com/CentaurusInfra/arktos/issues/1253) [PR 1257](https://github.com/CentaurusInfra/arktos/pull/1257)</del>
                 * <del>Arkto bug: service support in multiple TP did not set FIRST_SERVICE_CLUSTER_IP for local dev env [PR 1259](https://github.com/CentaurusInfra/arktos/pull/1259)</del>
                 * <del>Mizar: pod deployed from 2nd TP cannot ping other [PR 1263](https://github.com/CentaurusInfra/arktos/pull/1263)</del>
+                * <b>Trying to start multiple pods, failed to start when there is more than one pod - Hong</b>
             * <b>2x1 with Mizar with minion - Ying</b>
             * 2x2 with Mizar w/o minion
+                * Trying to start 2 netpod on tp1, only one started, 2nd failed to start with network issue (same as 2x1 w/o worker) - Hong
             * 2x2 with Mizar with minion
         * Dev env scale out support multiple minions - Carl
             * <del>Arktos up add minion with flannel in process mode</del>
