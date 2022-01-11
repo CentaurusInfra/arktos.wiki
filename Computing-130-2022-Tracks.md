@@ -26,7 +26,7 @@
      |------------|-----------|
      |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor [PR 1242](https://github.com/CentaurusInfra/arktos/pull/1242)</del>|
      |<del>1/6/2022</del> | <del>Support vm actions <br> Regression in VM action operations in Arktos [Issue 1251](https://github.com/CentaurusInfra/arktos/issues/1251)</del> |
-     |<b>1/4/2022</b> | <b>Add image registry and flavor route and config map for basic images, and basic Openstack flavors </b><br><del>[PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249)</del>|
+     |<b>1/4/2022</b> | <b>Add image registry and flavor route and config map for basic images, and basic Openstack flavors </b><br><del>[PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249)</del>, [PR 1267](https://github.com/CentaurusInfra/arktos/pull/1267)|
      |<b>1/21/2022</b>  | <b>Support create VMs in batch with deployment/replicaset</b>|
      |1/24/2022 -| buffer |
 
