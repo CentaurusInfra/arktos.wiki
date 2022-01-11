@@ -27,7 +27,7 @@
      |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor [PR 1242](https://github.com/CentaurusInfra/arktos/pull/1242)</del>|
      |<del>1/6/2022</del> | <del>Support vm actions <br> Regression in VM action operations in Arktos [Issue 1251](https://github.com/CentaurusInfra/arktos/issues/1251)</del> |
      |<b>1/4/2022</b> | <b>Add image registry and flavor route and config map for basic images, and basic Openstack flavors </b><br><del>[PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249)</del>|
-     |1/21/2022  | Support create VMs in batch with deployment/replicaset|
+     |<b>1/21/2022</b>  | <b>Support create VMs in batch with deployment/replicaset</b>|
      |1/24/2022 -| buffer |
 
     * Kubemark(perf/scale)test automation with VM types
@@ -43,6 +43,10 @@
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
     * <b>Support ubuntu 20.04</b>
         * <b>Network issue</b> - Sonya, Hongwei, Vinay
+        * Kube up scale out with host network
+        * Daemonset support in kube up scale out
+        * Apply Mizar to kube up scale out
+        * Remove host network from kube up scale out
     * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
