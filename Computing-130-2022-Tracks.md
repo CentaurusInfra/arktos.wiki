@@ -41,12 +41,13 @@
 
 1. <b>Cluster initialization tool - Sonya</b>
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
-    * <b>Support ubuntu 20.04</b>
-        * <b>Network issue</b> - Sonya, Hongwei, Vinay
-        * Kube up scale out with host network
-        * Daemonset support in kube up scale out
-        * Apply Mizar to kube up scale out
-        * Remove host network from kube up scale out
+    * <b>Kube up admin cluster support ubuntu 20.04 and scale out</b>
+        * Replace docker with containerd in kube up - Sonya
+        * Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - Sonya
+        * Daemonset support in kube up scale out - Hongwei
+        * Kube up scale out with host network for management plane pods, Mizar for customer pods, Ubuntu 20.04 - Sonya
+        * Remove host network from kube up scale out, with Mizar
+        * 500 node perf test with scale up & scale out (2x2) - Carl
     * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
