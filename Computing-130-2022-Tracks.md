@@ -26,7 +26,7 @@
      |------------|-----------|
      |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor [PR 1242](https://github.com/CentaurusInfra/arktos/pull/1242)</del>|
      |<del>1/6/2022</del> | <del>Support vm actions <br> Regression in VM action operations in Arktos [Issue 1251](https://github.com/CentaurusInfra/arktos/issues/1251)</del> |
-     |<b>1/4/2022</b> | <b>Add image registry and flavor route and config map for basic images, and basic Openstack flavors </b><br><del>[PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249)</del>, [PR 1267](https://github.com/CentaurusInfra/arktos/pull/1267)|
+     |<b>1/4/2022</b> | <del>Add static image registry and flavor route and config map for basic images, and basic Openstack flavors </b><br><del>[PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249), [PR 1267](https://github.com/CentaurusInfra/arktos/pull/1267)</del>|
      |<b>1/21/2022</b>  | <b>Support create VMs in batch with deployment/replicaset<br>  - batch creation with replicaset<br>  - be able to delete set of VMs from batch, replicaset controller changes</b>|
      |1/24/2022 -| buffer |
 
@@ -42,9 +42,10 @@
 1. <b>Cluster initialization tool - Sonya</b>
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
     * <b>Kube up admin cluster support ubuntu 20.04 and scale out</b>
-        * Replace docker with containerd in kube up - Sonya
-        * Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - Sonya
-        * Daemonset support in kube up scale out - Hongwei
+        * <del>Replace docker with containerd in kube up - Sonya</del>
+        * <b>Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - Sonya</b>
+        * <b>Daemonset support in kube up scale out - Hongwei</b>
+        * <b>1x1 kube up with Mizar - Sonya</b>
         * Kube up scale out with host network for management plane pods, Mizar for customer pods, Ubuntu 20.04 - Sonya
         * Remove host network from kube up scale out, with Mizar
         * 500 node perf test with scale up & scale out (2x2) - Carl
