@@ -49,6 +49,7 @@
         * Kube up scale out with host network for management plane pods, Mizar for customer pods, Ubuntu 20.04 - Sonya
         * Remove host network from kube up scale out, with Mizar
         * 500 node perf test with scale up & scale out (2x2) - Carl
+        * Create default network object for system tenant upon cluster start up [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279)
     * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
