@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (1/5)
+## Current Work in Progress (1/14)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -69,8 +69,8 @@
                 * <del>Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others. - Hong fixed it 12/2</del>
             * <del>Vinay said set up cluster and join worker then start Mizar should work, will check the new steps in Arkto. If it works, 562 won't be a blocking issue - 11/30 update on issue 562 tells us this steps should not work as well.</del>
             * <del>Pod created in worker cannot ping others - Hong</del>
-        * Case 5: deploy multiple pods via deployment - Hong
-            * Each worker can only start 1-3 pods. Rest are pending network interface [Issue 578](https://github.com/CentaurusInfra/mizar/issues/578)
+        * <del>Case 5: deploy multiple pods via deployment</del>
+            * <del>Each worker can only start 1-3 pods. Rest are pending network interface [Issue 578](https://github.com/CentaurusInfra/mizar/issues/578)</del>
     * <b>Mizar integration with Arktos scale out - YingH</b>, Carl
         * <del>1x1 with worker integrated with Mizar on dev env</del>
             * <del>Mizar node controller cannot get new worker node - [PR 1240](https://github.com/CentaurusInfra/arktos/pull/1240)</del>
@@ -80,11 +80,11 @@
                 * <del>Arkto bug: service support in multiple TP did not set FIRST_SERVICE_CLUSTER_IP for local dev env [PR 1259](https://github.com/CentaurusInfra/arktos/pull/1259)</del>
                 * <del>Mizar: pod deployed from 2nd TP cannot ping other [PR 1263](https://github.com/CentaurusInfra/arktos/pull/1263)</del>
                 * <b>Trying to start multiple pods, failed to start when there is more than one pod - Hong</b>
-            * <b>2x1 with Mizar with minion - Ying</b>
-                * Support multiple TPs in worker start script [PR 1265](https://github.com/CentaurusInfra/arktos/pull/1265)
-            * 2x2 with Mizar w/o minion
-                * Trying to start 2 netpod on tp1, only one started, 2nd failed to start with network issue (same as 2x1 w/o worker) - Hong
-            * 2x2 with Mizar with minion
+            * <del>2x1 with Mizar with minion </del>
+                * <del>Support multiple TPs in worker start script [PR 1265](https://github.com/CentaurusInfra/arktos/pull/1265)</del>
+            * <del>2x2 with Mizar w/o minion</del>
+                * <del>Trying to start 2 netpod on tp1, only one started, 2nd failed to start with network issue (same as 2x1 w/o worker) </del>
+            * <del>2x2 with Mizar with minion</del>
         * Dev env scale out support multiple minions - Carl
             * <del>Arktos up add minion with flannel in process mode</del>
             * Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230) - on hold (Carl)
