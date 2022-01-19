@@ -46,10 +46,9 @@
         * <del>Daemonset support in kube up scale out - Hongwei</del>
         * <b>Node ready investigation - create issue - scale up - Hongwei</b>
         * Node ready investigation - scale out
-        * <b>Create default network object for system tenant [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279) - Carl</b>
+        * <b>Create default network object for system tenant upon cluster start up - Carl [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279)</b>
         * <b>Start arktos network controller - Sonya</b>
         * 500 node perf test with scale up & scale out (2x2) - 1/12 working (need [PR 1282](https://github.com/CentaurusInfra/arktos/pull/1282))
-        * Create default network object for system tenant upon cluster start up [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279)
         * <del>Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - On hold</del>
     * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
