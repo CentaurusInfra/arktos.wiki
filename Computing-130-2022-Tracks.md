@@ -52,6 +52,7 @@
         * Create default network object for system tenant upon cluster start up [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279)
     * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
+    * Mizar test/release process update request - Vinay [Issue 595](https://github.com/CentaurusInfra/mizar/issues/595)
     * Mizar integration with Arktos scale up - Hong, Vinay, YingH.
         * <del>Case 1: VPC0 creation - POC ready 11/12, Mizar code has issue after gPRC code merge</del>
             * <del>PR 1114 not stable (1/4 works) - Hong Chang's change works 11/11</del>
