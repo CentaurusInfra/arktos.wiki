@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (1/14)
+## Current Work in Progress (1/19)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -26,8 +26,8 @@
      |------------|-----------|
      |<del>12/15/2021</del>  | <del>Support single VM creation/list/get/delete, with default network, image and flavor [PR 1242](https://github.com/CentaurusInfra/arktos/pull/1242)</del>|
      |<del>1/6/2022</del> | <del>Support vm actions <br> Regression in VM action operations in Arktos [Issue 1251](https://github.com/CentaurusInfra/arktos/issues/1251)</del> |
-     |<b>1/4/2022</b> | <del>Add static image registry and flavor route and config map for basic images, and basic Openstack flavors </b><br><del>[PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249), [PR 1267](https://github.com/CentaurusInfra/arktos/pull/1267)</del>|
-     |<b>1/21/2022</b>  | <b>Support create VMs in batch with deployment/replicaset<br>  - batch creation with replicaset<br>  - be able to delete set of VMs from batch, replicaset controller changes</b>|
+     |1/4/2022 | <del>Add static image registry and flavor route and config map for basic images, and basic Openstack flavors </b><br><del>[PR 1249](https://github.com/CentaurusInfra/arktos/pull/1249), [PR 1267](https://github.com/CentaurusInfra/arktos/pull/1267)</del>|
+     |<b>1/21/2022</b>  | <b>Support create VMs in batch with deployment/replicaset<br>  - <del>batch creation with replicaset [PR 1284](https://github.com/CentaurusInfra/arktos/pull/1284)</del><br>  - be able to delete set of VMs from batch, replicaset controller changes</b>|
      |1/24/2022 -| buffer |
 
     * Kubemark(perf/scale)test automation with VM types
@@ -39,17 +39,18 @@
       * I/O optimization for VM type
       * network optimization for VM type
 
-1. <b>Cluster initialization tool - Sonya</b>
+1. <b>Cluster initialization tool</b>
     * <del>Kube up support scale out - ([PR 1227](https://github.com/CentaurusInfra/arktos/pull/1227))</del>
     * <b>Kube up admin cluster support ubuntu 20.04 and scale out</b>
         * <del>Replace docker with containerd in kube up - Sonya</del>
-        * <b>Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - Sonya</b>
-        * <b>Daemonset support in kube up scale out - Hongwei</b>
-        * <b>1x1 kube up with Mizar - Sonya</b>
-        * Kube up scale out with host network for management plane pods, Mizar for customer pods, Ubuntu 20.04 - Sonya
-        * Remove host network from kube up scale out, with Mizar
-        * 500 node perf test with scale up & scale out (2x2) - Carl
+        * <del>Daemonset support in kube up scale out - Hongwei</del>
+        * <b>Node ready investigation - create issue - scale up - Hongwei</b>
+        * Node ready investigation - scale out
+        * <b>Create default network object for system tenant [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279) - Carl</b>
+        * <b>Start arktos network controller - Sonya</b>
+        * 500 node perf test with scale up & scale out (2x2) - 1/12 working (need [PR 1282](https://github.com/CentaurusInfra/arktos/pull/1282))
         * Create default network object for system tenant upon cluster start up [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279)
+        * <del>Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - On hold</del>
     * Kube up optimization
 1. Mizar integration - Hongwei, Carl, Ying H.
     * Mizar test/release process update request - Vinay [Issue 595](https://github.com/CentaurusInfra/mizar/issues/595)
