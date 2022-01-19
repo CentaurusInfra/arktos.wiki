@@ -60,11 +60,11 @@
         * <del>Case 1.5: Create second VPC in system tenant default namespace, attach pod to the new VPC - assigned IP from vpc0 - ([Issue 567](https://github.com/CentaurusInfra/mizar/issues/567)) - Closed as this case works following new [Mizar manual](https://github.com/CentaurusInfra/mizar/blob/dev-next/docs/design/mp_pod_to_vpc_subnet.md)</del>
             * <del>Previous configuration via arkto network object stopped working, Mizar plan to decouple with Arktos, does not have plan to maintain it</del>
             * <del>Pod created in system tenant can be attached to secondary VPC successfully</del>
-        * <b>Case 2: Create VPC for new tenant [Issue 568](https://github.com/CentaurusInfra/mizar/issues/568)</b>
+        * <del>Case 2: Create VPC for new tenant [Issue 568](https://github.com/CentaurusInfra/mizar/issues/568)</del>
             * <del>Pod in non system tenant cannot be attached to VPC created in system tenant</del>
-            * <b>Tenant pod was correct annotation with new VPC, but got ip in default VPC. - Phu</b>
-                * Mizar currently uses Annotation for K8s and Label for Arktos. Mizar will make changes to use Annotation only.
-        * Case 3: Multi-tenant network isolation - N/A as case 2 not validated  - TODO
+            * <del>Tenant pod was correct annotation with new VPC, but got ip in default VPC</del>
+                * <del>Mizar currently uses Annotation for K8s and Label for Arktos. Mizar will make changes to use Annotation only.</del>
+        * <b>Case 3: Multi-tenant network isolation - verify - YingH</b>
         * <del>Case 4: Add minion, validate pod created in system tenant with VPC0 can communicate with pod created in master</del>
             * <del>Not working with kubeadm set up cluster ([Issue 562](https://github.com/CentaurusInfra/mizar/issues/562))</del>
                 * <del>Started master with Mizar enabled, started worker with Mizar enabled, node is ready (via 8080), netpods are running. Pods deployed on master node can ping each other on the same node, cannot ping other pods on worker. Pods deployed on worker node cannot ping others. - Hong fixed it 12/2</del>
@@ -94,7 +94,9 @@
         * <del>Test create pod with VPC without arktos network object - Done </del>
         * <del>Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231) </del>
         * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
-        * <b>Implementation - Carl</b> [PR 1248](https://github.com/CentaurusInfra/arktos/pull/1248)
+        * <del>Implementation - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
+        * <b>Integration Test in local scale up env, with workers - YingH</b>
+        * Integration Test in local scale out env, with workers - YingH
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
