@@ -48,6 +48,7 @@
         * Node ready investigation - scale out
         * <b>Create default network object for system tenant upon cluster start up - Carl [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279)</b>
         * <b>Start arktos network controller - Sonya</b>
+        * Try deploy Mizar operator to RP master
         * 500 node perf test with scale up & scale out (2x2) - 1/12 working (need [PR 1282](https://github.com/CentaurusInfra/arktos/pull/1282))
         * <del>Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - On hold</del>
     * Kube up optimization
