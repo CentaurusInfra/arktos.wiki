@@ -90,7 +90,7 @@
             * <del>Arktos up add minion with flannel in process mode</del>
             * Arktos scale out 1x1 add minions [PR 1230](https://github.com/CentaurusInfra/arktos/pull/1230) - on hold (Carl)
         * <del>KCM Mizar controller changes for multiple RP - YingH.</del>
-    * <b>Tenant VPC support in Arktos-Mizar integration - Carl</b><del>, YingH</del>
+    * <b>Tenant VPC support in Arktos-Mizar integration - Carl, YingH</b>
         * <del>Test create pod with VPC without arktos network object - Done </del>
         * <del>Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231) </del>
         * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
@@ -98,6 +98,7 @@
         * <b>Integration Test in local scale up env, with workers - YingH</b>
             * Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285)
             * When there is second VPC, create pod was correctly annotated but would stuck at network interface ready [Issue 1286](https://github.com/CentaurusInfra/arktos/issues/1286)
+            * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
         * Integration Test in local scale out env, with workers - YingH
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
@@ -109,12 +110,12 @@
     * Kubemark(perf/scale) test automation with Mizar
 1. <del>System pod support in scale out - YingH.</del>
     * <del>Kube proxy [PR 1250](https://github.com/CentaurusInfra/arktos/pull/1250)</del>
-1. <b>Daemonset support in scale out - Hongwei</b>
+1. <del>Daemonset support in scale out - Hongwei</del>
     * <del>Manual set up daemonset in scale out: 1x1 - Hongwei ([Issue 1222](https://github.com/CentaurusInfra/arktos/issues/1222))</del>
         * <del>Add RP clients to daemonset controller - done [PR 1224](https://github.com/CentaurusInfra/arktos/pull/1224)</del>
     * <del>Review previous design, possibly combined with system pod support</del>
-    * <b>Kubelet changes</b> [PR 1244](https://github.com/CentaurusInfra/arktos/pull/1244)
-    * Admin plugin - restrict to system tenant only [PR 1252](https://github.com/CentaurusInfra/arktos/pull/1252)
+    * <del>Kubelet changes [PR 1244](https://github.com/CentaurusInfra/arktos/pull/1244)</del>
+    * <del>Admin plugin - restrict to system tenant only [PR 1252](https://github.com/CentaurusInfra/arktos/pull/1252)</del>
 1. Scalabity
     * 60/75K - Sonya
          * <del>75K - 3TPx3RP QPS 100/25</del>
