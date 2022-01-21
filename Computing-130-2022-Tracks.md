@@ -97,7 +97,7 @@
         * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
         * <del>Implementation - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
         * <b>Integration Test in local scale up env, with workers - YingH</b>
-            * <b>When there is second VPC, create pod was correctly annotated but would stuck at network interface ready [Issue 1286](https://github.com/CentaurusInfra/arktos/issues/1286)</b>
+            * <b>When there is second VPC, create pod was correctly annotated but would stuck at network interface ready [Issue 1286](https://github.com/CentaurusInfra/arktos/issues/1286) - Hong</b>
             * Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285)
             * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
         * Integration Test in local scale out env, with workers - YingH
