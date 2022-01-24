@@ -30,7 +30,7 @@
      |<b>1/21/2022</b>  | <b>Support create VMs in batch with deployment/replicaset<br>  - <del>batch creation with replicaset [PR 1284](https://github.com/CentaurusInfra/arktos/pull/1284)</del><br>  - be able to delete set of VMs from batch, replicaset controller changes</b>|
      |1/24/2022 -| buffer |
 
-      * Priority of tasks:
+      * Priority of tasks for the next 1-2 weeks.
            * Bar for merging master, essential UT cases
            * Arktos-up.sh use Mizar for VM network. hopefully this is just a verification effort after mizar+arktos integratioon, with minor modification of the VM request structure.
            * Get a test VM for other team to try out, OR instruction on how to set the env up and running the test scripts.
