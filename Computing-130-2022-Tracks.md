@@ -34,7 +34,8 @@
            * Bar for merging master, essential UT cases
            * Arktos-up.sh use Mizar for VM network. hopefully this is just a verification effort after mizar+arktos integratioon, with minor modification of the VM request structure.
            * Get a test VM for other team to try out, OR instruction on how to set the env up and running the test scripts.
-           * Batch deletion option for not re-creating VM after being deleted.
+           * Design doc update.
+           * Batch deletion option for not re-creating VM after being deleted -- likely punt for post 130
 
     * Kubemark(perf/scale)test automation with VM types
       * test infra changes
