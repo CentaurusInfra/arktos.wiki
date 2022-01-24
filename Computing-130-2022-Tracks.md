@@ -30,6 +30,12 @@
      |<b>1/21/2022</b>  | <b>Support create VMs in batch with deployment/replicaset<br>  - <del>batch creation with replicaset [PR 1284](https://github.com/CentaurusInfra/arktos/pull/1284)</del><br>  - be able to delete set of VMs from batch, replicaset controller changes</b>|
      |1/24/2022 -| buffer |
 
+      * Priority of tasks:
+           * Bar for merging master, essential UT cases
+           * Arktos-up.sh use Mizar for VM network
+           * Get a test VM for other team to try out
+           * Batch deletion option for not re-creating VM after being deleted.
+
     * Kubemark(perf/scale)test automation with VM types
       * test infra changes
       * baseline of perf data with VM types
