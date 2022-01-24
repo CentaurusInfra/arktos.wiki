@@ -104,7 +104,7 @@
         * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
         * <del>Implementation - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
         * <b>Integration Test in local scale up env, with workers - YingH</b>
-            * <b>When there is second VPC, create pod was correctly annotated but would stuck at network interface ready [Issue 1286](https://github.com/CentaurusInfra/arktos/issues/1286) - Hong</b>
+            * <b>Mizar does not release unused IP and stops after 32 ip addresses were used across the entire system - Hong</b>
             * <del>Tenant coredns-default pod stuck in ContainerCreating due to vpc annotation is missing [Issue 1293](https://github.com/CentaurusInfra/arktos/issues/1293) [PR 1295](https://github.com/CentaurusInfra/arktos/pull/1295) - YingH</del>
             * <b>Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285) [PR 1296](https://github.com/CentaurusInfra/arktos/pull/1296)</b> - YingH
             * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
