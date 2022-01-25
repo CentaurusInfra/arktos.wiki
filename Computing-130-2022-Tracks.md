@@ -106,8 +106,8 @@
         * <b>Integration Test in local scale up env, with workers - YingH</b>
             * <b>Mizar does not release unused IP and stops after 32 ip addresses were used across the entire system - Hong</b>
             * <del>Tenant coredns-default pod stuck in ContainerCreating due to vpc annotation is missing [Issue 1293](https://github.com/CentaurusInfra/arktos/issues/1293) [PR 1295](https://github.com/CentaurusInfra/arktos/pull/1295) - YingH</del>
-            * <b>Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285) [PR 1296](https://github.com/CentaurusInfra/arktos/pull/1296)</b> - YingH
-            * <b>When pod is scheduled to worker, it cannot be started correctly - missing proxy in worker - Ying H, pending PR</b>
+            * <del>Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285) [PR 1296](https://github.com/CentaurusInfra/arktos/pull/1296) - YingH</del>
+            * <b>When pod is scheduled to worker, it cannot be started correctly - missing proxy in worker - Ying H, pending [PR 1304](https://github.com/CentaurusInfra/arktos/pull/1304)</b>
             * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
         * <b>Integration Test in local scale out env, with workers - YingH</b>
             * <b>2TP1RP with 1 worker, naturally deploy mizar operator - Ying </b>
