@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (1/19)
+## Current Work in Progress (1/24)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -110,6 +110,7 @@
             * <b>When pod is scheduled to worker, it cannot be started correctly - missing proxy in worker - Ying H, pending PR</b>
             * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
         * Integration Test in local scale out env, with workers - YingH
+            * <b>2TP1RP with 1 worker, daemonset cannot be deployed to worker (RP master ok)- Ying </b>
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
@@ -126,7 +127,7 @@
     * <del>Review previous design, possibly combined with system pod support</del>
     * <del>Kubelet changes [PR 1244](https://github.com/CentaurusInfra/arktos/pull/1244)</del>
     * <del>Admin plugin - restrict to system tenant only [PR 1252](https://github.com/CentaurusInfra/arktos/pull/1252)</del>
-1. Scalabity
+1. Scalability
     * 60/75K - Sonya
          * <del>75K - 3TPx3RP QPS 100/25</del>
          * <del>60K - 3TPx3RP QPS 80/20?</del>
