@@ -112,6 +112,7 @@
         * <b>Integration Test in local scale out env, with workers - YingH</b>
             * <b>2TP1RP with 1 worker, naturally deploy mizar operator - Hongwei </b>
             * <b>Coredns, kube-dns are crashing and restarting in scale up and scale up env - YingH</b>
+            * Pod from system tenant was created with IP from vpc0 instead of system-default-network - scale out only [Issue 1305](https://github.com/CentaurusInfra/arktos/issues/1305)
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
