@@ -109,7 +109,7 @@
             * <b>Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285) [PR 1296](https://github.com/CentaurusInfra/arktos/pull/1296)</b> - YingH
             * <b>When pod is scheduled to worker, it cannot be started correctly - missing proxy in worker - Ying H, pending PR</b>
             * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
-        * Integration Test in local scale out env, with workers - YingH
+        * <b>Integration Test in local scale out env, with workers - YingH</b>
             * <b>2TP1RP with 1 worker, daemonset cannot be deployed to worker (RP master ok)- Ying </b>
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
