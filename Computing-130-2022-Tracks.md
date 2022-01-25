@@ -110,7 +110,7 @@
             * <b>When pod is scheduled to worker, it cannot be started correctly - missing proxy in worker - Ying H, pending PR</b>
             * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
         * <b>Integration Test in local scale out env, with workers - YingH</b>
-            * <b>2TP1RP with 1 worker - Ying </b>
+            * <b>2TP1RP with 1 worker, naturally deploy mizar operator - Ying </b>
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
