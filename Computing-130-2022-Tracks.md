@@ -111,7 +111,7 @@
             * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
         * <b>Integration Test in local scale out env, with workers - YingH</b>
             * <b>2TP1RP with 1 worker, naturally deploy mizar operator - Hongwei </b>
-            * <b>Coredns, kube-dns are crashing and restarting in scale up and scale up env - YingH</b>
+            * <b>System Coredns, kube-dns are crashing and restarting in scale up and scale up env [1309](https://github.com/CentaurusInfra/arktos/issues/1309) - YingH</b>
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
