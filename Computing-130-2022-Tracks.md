@@ -102,7 +102,7 @@
         * <del>Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231) </del>
         * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
         * <del>Automatically create VPC and subnet for new tenant - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
-        * <del>Automatically assign pod ip from default tenant vpc - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
+        * <b>Automatically assign pod ip from default tenant vpc - YingH</b><del>, Carl</del>
             * <b>Integration Test in local scale up env, with workers - YingH</b>
                 * <b>Mizar does not release unused IP and stops after 32 ip addresses were used across the entire system - Hong</b>
                 * <del>Tenant coredns-default pod stuck in ContainerCreating due to vpc annotation is missing [Issue 1293](https://github.com/CentaurusInfra/arktos/issues/1293) [PR 1295](https://github.com/CentaurusInfra/arktos/pull/1295) - YingH</del>
