@@ -51,11 +51,10 @@
     * <b>Kube up admin cluster support ubuntu 20.04 and scale out</b>
         * <del>Replace docker with containerd in kube up - Sonya</del>
         * <del>Daemonset support in kube up scale out - Hongwei</del>
-        * <b>Node ready investigation - create issue - scale up - Hongwei</b>
-        * Node ready investigation - scale out
-        * <b>Create default network object for system tenant upon cluster start up - Carl [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279)</b>
+        * <del>Node ready investigation [PR 1292](https://github.com/CentaurusInfra/arktos/pull/1292) Hongwei</del>
+        * <del>Create default network object for system tenant upon cluster start up - Carl [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279) [PR https://github.com/CentaurusInfra/arktos/pull/1310]</del>
         * <b>Start arktos network controller - Sonya</b>
-        * Try deploy Mizar operator to RP master
+        * <b>Try deploy Mizar operator to RP master - Hongwei</b>
         * 500 node perf test with scale up & scale out (2x2) - 1/12 working (need [PR 1282](https://github.com/CentaurusInfra/arktos/pull/1282))
         * <del>Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - On hold</del>
     * Kube up optimization
@@ -102,16 +101,18 @@
         * <del>Test create pod with VPC without arktos network object - Done </del>
         * <del>Multi-tenant support with Mizar-Arktos integration - Design - Hongwei, YingH [PR 1231](https://github.com/CentaurusInfra/arktos/pull/1231) </del>
         * <del>Arktos network controller cannot get event [PR 1237](https://github.com/CentaurusInfra/arktos/pull/1237)</del>
-        * <del>Implementation - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
-        * <b>Integration Test in local scale up env, with workers - YingH</b>
-            * <b>Mizar does not release unused IP and stops after 32 ip addresses were used across the entire system - Hong</b>
-            * <del>Tenant coredns-default pod stuck in ContainerCreating due to vpc annotation is missing [Issue 1293](https://github.com/CentaurusInfra/arktos/issues/1293) [PR 1295](https://github.com/CentaurusInfra/arktos/pull/1295) - YingH</del>
-            * <del>Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285) [PR 1296](https://github.com/CentaurusInfra/arktos/pull/1296) - YingH</del>
-            * <del>When pod is scheduled to worker, it cannot be started correctly - missing proxy in worker - Ying H, pending [PR 1304](https://github.com/CentaurusInfra/arktos/pull/1304)</del>
-            * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
-        * <b>Integration Test in local scale out env, with workers - YingH</b>
-            * <b>2TP1RP with 1 worker, naturally deploy mizar operator - Hongwei </b>
-            * <b>System Coredns, kube-dns are crashing and restarting in scale up and scale up env [1309](https://github.com/CentaurusInfra/arktos/issues/1309) - YingH</b>
+        * <del>Automatically create VPC and subnet for new tenant - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
+        * <del>Automatically assign pod ip from default tenant vpc - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
+            * <b>Integration Test in local scale up env, with workers - YingH</b>
+                * <b>Mizar does not release unused IP and stops after 32 ip addresses were used across the entire system - Hong</b>
+                * <del>Tenant coredns-default pod stuck in ContainerCreating due to vpc annotation is missing [Issue 1293](https://github.com/CentaurusInfra/arktos/issues/1293) [PR 1295](https://github.com/CentaurusInfra/arktos/pull/1295) - YingH</del>
+                * <del>Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285) [PR 1296](https://github.com/CentaurusInfra/arktos/pull/1296) - YingH</del>
+                * <del>When pod is scheduled to worker, it cannot be started correctly - missing proxy in worker - Ying H, pending [PR 1304](https://github.com/CentaurusInfra/arktos/pull/1304)</del>
+                * Create a VPC/subnet manually, delete subnet/vpc stuck -P2 [Issue 1287](https://github.com/CentaurusInfra/arktos/issues/1287)
+            * <b>Integration Test in local scale out env, with workers - YingH</b>
+                * <b>2TP1RP with 1 worker, naturally deploy mizar operator - Hongwei </b>
+                * <b>System Coredns, kube-dns are crashing and restarting in scale up and scale up env [1309](https://github.com/CentaurusInfra/arktos/issues/1309) - YingH</b>
+        * <b>Automatically assign service ip from default tenant vpc - Ying, Phu</b>
     * Scalability design for Mizar controller - Hongwei, Carl, YingH, Phu, Vinay
         * Mizar network controller needs following information: tenant, pod, service, endpoint, node
         * Data volume is huge, check whether it can be minimized by getting partial objects - Phu
