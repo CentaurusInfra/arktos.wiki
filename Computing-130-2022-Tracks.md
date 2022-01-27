@@ -52,7 +52,7 @@
         * <del>Replace docker with containerd in kube up - Sonya</del>
         * <del>Daemonset support in kube up scale out - Hongwei</del>
         * <del>Node ready investigation [PR 1292](https://github.com/CentaurusInfra/arktos/pull/1292) Hongwei</del>
-        * <del>Create default network object for system tenant upon cluster start up - Carl [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279) [PR https://github.com/CentaurusInfra/arktos/pull/1310]</del>
+        * <del>Create default network object for system tenant upon cluster start up - Carl [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279) [PR 1310](https://github.com/CentaurusInfra/arktos/pull/1310)</del>
         * <b>Start arktos network controller - Sonya</b>
         * <b>Try deploy Mizar operator to RP master - Hongwei</b>
         * 500 node perf test with scale up & scale out (2x2) - 1/12 working (need [PR 1282](https://github.com/CentaurusInfra/arktos/pull/1282))
