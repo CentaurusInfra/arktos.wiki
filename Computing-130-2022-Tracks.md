@@ -53,7 +53,7 @@
         * <del>Daemonset support in kube up scale out - Hongwei</del>
         * <del>Node ready investigation [PR 1292](https://github.com/CentaurusInfra/arktos/pull/1292) Hongwei</del>
         * <del>Create default network object for system tenant upon cluster start up - Carl [Issue 1279](https://github.com/CentaurusInfra/arktos/issues/1279) [PR 1310](https://github.com/CentaurusInfra/arktos/pull/1310)</del>
-        * <b>Start arktos network controller - Sonya</b>
+        * <del>Start arktos network controller - Sonya [RP 1298](https://github.com/CentaurusInfra/arktos/pull/1298)</del>
         * Try deploy Mizar operator to RP master
         * 500 node perf test with scale up & scale out (2x2) - 1/12 working (need [PR 1282](https://github.com/CentaurusInfra/arktos/pull/1282))
         * <del>Confirm kube up scale up with host network for management plane pods, flannel for customer pods, Ubuntu 20.04 - On hold</del>
