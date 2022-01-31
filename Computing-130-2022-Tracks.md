@@ -32,9 +32,9 @@
 
       * <b>Priority of tasks for the next 1-2 weeks.</b>
            * <del>Bar for merging master, essential UT cases</del>
-           * Arktos-up.sh use Mizar for VM network. hopefully this is just a verification effort after mizar+arktos integratioon, with minor modification of the VM request structure.
+           * <b>Arktos-up.sh use Mizar for VM network. hopefully this is just a verification effort after mizar+arktos integration, with minor modification of the VM request structure.</b>
            * Get a test VM for other team to try out, OR instruction on how to set the env up and running the test scripts.
-           * Design doc update -- TODOs to make it an official Arktos API extention to support OpenStack NOVA-like-API calls.
+           * Design doc update -- TODOs to make it an official Arktos API extension to support OpenStack NOVA-like-API calls.
            * Batch deletion option for not re-creating VM after being deleted -- likely punt for post 130
 
     * Kubemark(perf/scale)test automation with VM types
