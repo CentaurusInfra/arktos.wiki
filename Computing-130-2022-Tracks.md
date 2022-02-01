@@ -17,7 +17,7 @@
 1. 2TP/2RP 50K cluster p99 7.32s with system throughput 200/50
 1. 5TP/5RP 50K cluster p99 3.7s with system throughput 200/50
 
-## Current Work in Progress (1/24)
+## Current Work in Progress (2/1)
 1. VM support
     * Arktos API extension to support OpenStack-like REST APIsto CREATE/GET/LIST/OPERATIONs on VMs - Yunwen
       * <del>Design doc ([PR 1226](https://github.com/CentaurusInfra/arktos/pull/1226)) - done</del>
@@ -104,7 +104,7 @@
         * <del>Automatically create VPC and subnet for new tenant - Carl [PR 1281](https://github.com/CentaurusInfra/arktos/pull/1281)</del>
         * <b>Automatically assign pod ip from default tenant vpc - YingH</b><del>, Carl</del>
             * <b>Integration Test in local scale up env, with workers - YingH</b>
-                * <b>Mizar does not release unused IP and stops after 32 ip addresses were used across the entire system - Hong</b>
+                * <del>Mizar does not release unused IP and stops after 32 ip addresses were used across the entire system - Hong</del>
                 * <del>Tenant coredns-default pod stuck in ContainerCreating due to vpc annotation is missing [Issue 1293](https://github.com/CentaurusInfra/arktos/issues/1293) [PR 1295](https://github.com/CentaurusInfra/arktos/pull/1295) - YingH</del>
                 * <del>Pod created with VPC annotation but force changed to default VPC [Issue 1285](https://github.com/CentaurusInfra/arktos/issues/1285) [PR 1296](https://github.com/CentaurusInfra/arktos/pull/1296) - YingH</del>
                 * <del>When pod is scheduled to worker, it cannot be started correctly - missing proxy in worker - Ying H, pending [PR 1304](https://github.com/CentaurusInfra/arktos/pull/1304)</del>
