@@ -1,7 +1,8 @@
 # Infrastructure needs to be covered
-1. Scale out 2x2
-1. Scale out 2x1
-1. Scale up
+1. Kube-up: scale out 2x2
+1. Kube-up: scale out 1x1
+1. Arktos up
+1. Arktos up with 3 workers
 
 # Test Success Standard
 ## Provisioning
@@ -25,7 +26,7 @@ The following test cases need to be do both in system tenant as well as in newly
 1. Service created w/o Mizar annotation can have endpoint created with IP range from default tenant VPC
 1. Manually create another VPC in system tenant
     1. Pod/service created with Mizar annotation will have IP range from manually created VPC
-    1. Pod/service created with Mizar annotation that does not exist, pod/service should not start correctly. Remove VPC annotation will assign pod/service  with IP range from default VPC (does this work with Mizar?)
+    1. Pod/service created with Mizar annotation that does not exist, pod/service should not start correctly. Remove VPC annotation will assign pod/service  with IP range from default VPC (does this work with Mizar? - test, take it as it is)
 
 ## Test Connectivity
 The following test cases need to be do both in system tenant as well as in newly created tenant:
