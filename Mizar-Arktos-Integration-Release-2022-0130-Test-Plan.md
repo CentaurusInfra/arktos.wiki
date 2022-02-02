@@ -49,5 +49,8 @@ The following test cases need to be do both in system tenant as well as in newly
 1. Create multiple pods (10, 100, 1000 (30 workers)) from a single deployment, whether all pods can be running. If so, how long it takes?
 1. Create multiple tenants (1, 10, 100), how long it take to complete the initial provisioning
 
+# Questions
+1. Do we need to support VPC update in 130, i.e. switch from one VPC to another VPC within the same tenant (I don't think we need to support this case in 130. But remove mistakenly assigned VPC annotation should be able to put pod/service back to default VPC)
+
 
 
