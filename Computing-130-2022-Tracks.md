@@ -31,11 +31,11 @@
      |1/24/2022 -| buffer |
 
       * <b>Priority of tasks for the next 1-2 weeks.</b>
-           * <del>Bar for merging master, essential UT cases</del>
-           * <b>Arktos-up.sh use Mizar for VM network. hopefully this is just a verification effort after mizar+arktos integration, with minor modification of the VM request structure.</b>
-           * Get a test VM for other team to try out, OR instruction on how to set the env up and running the test scripts.
-           * Design doc update -- TODOs to make it an official Arktos API extension to support OpenStack NOVA-like-API calls.
-           * Batch deletion option for not re-creating VM after being deleted -- likely punt for post 130
+           * <del>Bar for merging master, essential UT cases. PR 1331</del>
+           * <b>Arktos-up.sh use Mizar for VM network. hopefully this is just a verification effort after mizar+arktos integration, with minor modification of the VM request structure. Pending fix and verification on Mizar issue: # and Arktos issue #1324</b>
+           * Get a test VM for other team to try out, OR instruction on how to set the env up and running the test scripts. Done with Ubuntu 18.04. Pending fix of issue #1324 for OS 20.04
+           * <del>Design doc update -- TODOs to make it an official Arktos API extension to support OpenStack NOVA-like-API calls. PR 1341</del>
+           * <del>Punt.  Batch deletion option for not re-creating VM after being deleted -- likely punt for post 130</del>
 
     * Kubemark(perf/scale)test automation with VM types
       * test infra changes
