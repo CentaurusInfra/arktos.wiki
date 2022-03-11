@@ -50,5 +50,16 @@ The following test cases need to be do both in system tenant as well as in newly
 # Questions
 1. Do we need to support VPC update in 130, i.e. switch from one VPC to another VPC within the same tenant (I don't think we need to support this case in 130. But remove mistakenly assigned VPC annotation should be able to put pod/service back to default VPC)
 
+# Test Results
+1. [mizar][kube-up][Scale-out][2TPx2RPx2worker]
+> Create tenants
+> Create ns
+> Create pods/deployments/service
+> Connect to pods/service
+> Isolate
+2. [mizar][local][Scale-out][2TPx2RPx2worker]
+3. [default][local][Scale-up]
+4. [default][kube-up][kubemark][scale-up][perf-test][500nodes]
+5. [default][kube-up][kubemark][scale-out][2TPx2RP][perf-test][500nodes]
 
 
