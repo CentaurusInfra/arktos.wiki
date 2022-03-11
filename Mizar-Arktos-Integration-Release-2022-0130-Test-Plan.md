@@ -22,11 +22,8 @@
 
 ## IP assignment for pod/services
 The following test cases need to be do both in system tenant as well as in newly created tenant:
-1. Pod created in system w/o Mizar annotation can be put into running state with IP range from default system tenant VPC
-1. Service created w/o Mizar annotation can have endpoint created with IP range from default tenant VPC
-<del>1. Manually create another VPC in system tenant
-    1. Pod/service created with Mizar annotation will have IP range from manually created VPC
-    1. Pod/service created with Mizar annotation that does not exist, pod/service should not start correctly. Remove VPC annotation will assign pod/service  with IP range from default VPC (does this work with Mizar? - test, take it as it is)</del>
+1. Pod created in system without Mizar annotation can be put into running state with IP range from default system tenant VPC as well tenant default VPC
+1. Service created without Mizar annotation can have endpoint created with IP range from default tenant VPC<br>
 
 ## Test Connectivity
 The following test cases need to be do both in system tenant as well as in newly created tenant:
