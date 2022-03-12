@@ -422,15 +422,29 @@ c3e1ece1df9 Mizar VPC support for service, add TP master to mizar droplets (#137
 
 PodStartupLatency: 
 ```
-
+"data": {
+        "Perc50": 1746.612489,
+        "Perc90": 2453.854045,
+        "Perc99": 2887.546415
+      },
+      "unit": "ms",
 ```
 SaturationPodStartupLatency:
 ```
- 
+"data": {
+        "Perc50": 1787.943107,
+        "Perc90": 2493.532866,
+        "Perc99": 2960.929454
+      },
+      "unit": "ms",
 ```
 SchedulingThroughput:
 ```
-
-
+{
+  "perc50": 20,
+  "perc90": 20,
+  "perc99": 20.2,
+  "max": 20.2
+}
 ```
 
