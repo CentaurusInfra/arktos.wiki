@@ -399,3 +399,38 @@ SchedulingThroughput:
   "max": 20.2
 }
 ```
+
+## 03/11/2022 [Scale-up][REL130] 500 Nodes
+- Build and commit information:  https://github.com/CentaurusInfra/arktos 
+```
+d7323cd9376 (HEAD, origin/master-scaleout-serviceiprange) Different service-cluster-ip-range for different TP
+b97a1ff2b0e (origin/master-kubeupsupportvpcrange, master-kubeupsupportvpcrange) kube-up support vpc range (#1397)
+1e34a15b2ee Distinct VPC range, passing VPC start/end from cmd arg for scale out (#1398)
+c6b37c3a605 [Arktos] The scripts for scale-up + workers environment on AWS Ubuntu1804&Ubuntu2004 and scale-out 2x2 + workers environment on AWS Ubuntu 2004  (#1382)
+b509faba333 static pods on different nodes are assigned unique uid (#1393)
+95c0f4e9a8c Design doc for Mizar-Arktos Integration (#1347)
+5d8567ddaa7 Kubeup scaleout mizar support (#1385)
+8a545a48b57 scale-up mizar support (#1377)
+c3e1ece1df9 Mizar VPC support for service, add TP master to mizar droplets (#1371)
+29a4be4e249 update golang version in setup-dev-env.md (#1376)
+...
+```
+
+- logs can be found under GCP project workload-controller-manager on sonyadev4: /home/sonyali/logs/perf-test/gce-500/arktos/rel130-031121-up
+
+- Test Result-density: Test finished with Status: Success
+
+PodStartupLatency: 
+```
+
+```
+SaturationPodStartupLatency:
+```
+ 
+```
+SchedulingThroughput:
+```
+
+
+```
+
