@@ -60,7 +60,8 @@ The following test cases need to be do both in system tenant as well as in newly
 2. [mizar][local][Scale-out][2TPx2RPx2worker] - Carl
 3. [default][local][Scale-up] - Carl
 4. [default][kube-up][kubemark][scale-up][perf-test][500nodes] - Sonya
-* 
+* PodStartupLatency < 3s; SaturationPodStartupLatency < 3s
+* More details: https://github.com/CentaurusInfra/arktos/wiki/RELEASE-2022-0130-Perf-tests-Result
 5. [default][kube-up][kubemark][scale-out][2TPx2RP][perf-test][500nodes] - Sonya
 * PodStartupLatency < 3s; SaturationPodStartupLatency < 3s
 * More details: https://github.com/CentaurusInfra/arktos/wiki/RELEASE-2022-0130-Perf-tests-Result
