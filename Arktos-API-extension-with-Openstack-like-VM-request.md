@@ -17,7 +17,7 @@ export PATH=$PATH:/usr/local/go/bin
 systemctl restart containerd
 ```
 
-## #### start the local cluster ####
+## Start the local cluster
 ```
 root@ip-172-31-39-83:~/go/src/k8s.io/arktos# CNIPLUGIN=mizar ./hack/arktos-up.sh > up.log 2>&1 &
 root@ip-172-31-39-83:~/go/src/k8s.io/arktos# kubectl get nodes
