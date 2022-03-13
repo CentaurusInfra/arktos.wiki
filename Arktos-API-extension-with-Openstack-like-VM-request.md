@@ -1,4 +1,6 @@
 ## To setup the test machine:
+Currently it is tested on Ubuntu 18.04.
+
 ```
 sudo su -
 
