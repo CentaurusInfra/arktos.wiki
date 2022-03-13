@@ -1,4 +1,4 @@
-## #### To setup the test machine: ####
+## To setup the test machine:
 ```
 sudo su -
 
@@ -25,7 +25,7 @@ NAME              STATUS   ROLES    AGE   VERSION
 ip-172-31-3-159   Ready    <none>   12m   v0.9.0
 ```
 
-## #### Test the new APIs with a few sample input requests ####
+## Test the new APIs with a few sample input requests
 
 ```
 root@ip-172-31-39-83:~/go/src/k8s.io/arktos# kubectl get pods -AT
@@ -381,7 +381,7 @@ root@ip-172-31-39-83:~/go/src/k8s.io/arktos#
 ```
 
 
-## ### **Alternatively, one may try with our public test server:
+## Alternatively, one may try with our public test server:
 ```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -XPOST -H "Content-Type: application/json" -H "User-Agent: kubectl/v0.9.0 (linux/amd64) kubernetes/$Format" -H "Accept: application/json" -H "openstack: true" 'http://54.185.164.229:8080/servers' -d @test/e2e/arktos/testvm.json -v | jq
 Note: Unnecessary use of -X or --request, POST is already inferred.
