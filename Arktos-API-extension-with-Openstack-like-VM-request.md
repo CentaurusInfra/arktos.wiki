@@ -1,6 +1,11 @@
 #### To setup the test machine: ####
 ```
 sudo su -
+
+wget https://raw.githubusercontent.com/CentaurusInfra/mizar/dev-next/kernelupdate.sh
+chmod 744 kernelupdate.sh
+./kernelupdate.sh
+
 mkdir -p go/src/k8s.io
 cd go/src/k8s.io
 git clone https://github.com/CentaurusInfra/arktos.git
