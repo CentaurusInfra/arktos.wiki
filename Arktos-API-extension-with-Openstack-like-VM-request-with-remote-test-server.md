@@ -454,5 +454,7 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -H "Content-Type: applic
   "errorcode": 404,
   "reason": "NotFound"
 }
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # Delete VM batch is not yet supported, so please use this to delete the batch as a whole
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -XDELETE http://${SERVER_IP}:8080/apis/extensions/v1beta1/tenants/system/namespaces/kube-system/replicasets/testvm -H "Content-Type: application/json"  -d '{"kind":"DeleteOptions","apiVersion":"v1","propagationPolicy":"Foreground"}'
+
 ```
