@@ -1,5 +1,7 @@
-To use the shared test server with curl commands.
+Thi page shows the examples to use the shared test server with curl commands with OpenStack like API and requeests in Arktos.
 the test server IP:port is 34.214.123.51:8080, currently without security or authentication checks.
+
+For instructions to setup your own test server, please refer to this [wiki page](https://github.com/CentaurusInfra/arktos/wiki/Arktos-API-extension-with-Openstack-like-VM-request-with-remote-test-server)
 
 ```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # set the test server IP
