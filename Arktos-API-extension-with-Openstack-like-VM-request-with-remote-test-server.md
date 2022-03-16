@@ -1,4 +1,4 @@
-With [Arktos 1.0 release](https://github.com/CentaurusInfra/arktos/releases/tag/v1.0), Arktos now supports essential Openstack VM API and users can use those APIs to create and manage VMs in Arktos platform. For more information about the detailed design, implementation and future works, please refer to the [openstack-api-support design doc](https://github.com/CentaurusInfra/arktos/blob/master/docs/design-proposals/apiserver/openstack-api-support.md)
+With [Arktos 1.0 release](https://github.com/CentaurusInfra/arktos/releases/tag/v1.0), Arktos now supports essential Openstack VM APIs and users can use those APIs to create and manage VMs in Arktos platform. For more information about the detailed design, implementation and future works, please refer to the [openstack-api-support design doc](https://github.com/CentaurusInfra/arktos/blob/master/docs/design-proposals/apiserver/openstack-api-support.md)
 
 This page shows the examples to use the shared test server with CURL commands with the OpenStack APIs and requests in Arktos.
 The test server IP:port is 34.214.123.51:8080, currently without security or authentication checks for simplicity purpose.
