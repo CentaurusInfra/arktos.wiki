@@ -4,6 +4,65 @@ the test server IP:port is 34.214.123.51:8080, currently without security or aut
 ```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # set the test server IP
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# export SERVER_IP=34.214.123.51
+
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # list supported VM images
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -H "openstack: true" http://${SERVER_IP}:8080/images | jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   229  100   229    0     0    702      0 --:--:-- --:--:-- --:--:--   702
+[
+  {
+    "id": 1,
+    "name": "ubuntu-xenial",
+    "imageRef": "cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img"
+  },
+  {
+    "id": 2,
+    "name": "cirros-0.5.1",
+    "imageRef": "download.cirros-cloud.net/0.5.1/cirros-0.5.1-x86_64-disk.img"
+  }
+]
+
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # List supported VM flavors
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -H "openstack: true" http://${SERVER_IP}:8080/flavors  | jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   267  100   267    0     0    819      0 --:--:-- --:--:-- --:--:--   819
+[
+  {
+    "id": 5,
+    "name": "m1.xlarge",
+    "memoryMb": 16384,
+    "vcpus": 8
+  },
+  {
+    "id": 1,
+    "name": "m1.tiny",
+    "memoryMb": 512,
+    "vcpus": 1
+  },
+  {
+    "id": 2,
+    "name": "m1.small",
+    "memoryMb": 2048,
+    "vcpus": 1
+  },
+  {
+    "id": 3,
+    "name": "m1.medium",
+    "memoryMb": 4096,
+    "vcpus": 2
+  },
+  {
+    "id": 4,
+    "name": "m1.large",
+    "memoryMb": 8192,
+    "vcpus": 4
+  }
+]
+root@ip-172-31-3-159:~# 
+
+
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # create a single VM
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm.json
