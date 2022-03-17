@@ -5,11 +5,14 @@ The test server IP:port is 34.214.123.51:8080, currently without security or aut
 
 For instructions to setup your own test server, please refer to this [wiki page](https://github.com/CentaurusInfra/arktos/wiki/Arktos-API-extension-with-Openstack-like-VM-request)
 
+#### set the test server IP
 ```
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # set the test server IP
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# export SERVER_IP=34.214.123.51
+```
 
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # list supported VM images
+#### list supported VM images
+```
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos#
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -H "openstack: true" http://${SERVER_IP}:8080/images | jq
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -26,8 +29,11 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -H "openstack: true" http://${
     "imageRef": "download.cirros-cloud.net/0.5.1/cirros-0.5.1-x86_64-disk.img"
   }
 ]
+```
 
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # List supported VM flavors
+#### List supported VM flavors
+```
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -H "openstack: true" http://${SERVER_IP}:8080/flavors  | jq
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -64,11 +70,11 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -H "openstack: true" http://${
     "vcpus": 4
   }
 ]
-root@ip-172-31-3-159:~# 
+```
 
-
+#### create a single VM
+```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # create a single VM
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm.json
 {
    "server":{
@@ -91,6 +97,7 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm.json
       }
    }
 }
+
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -XPOST -H "Content-Type: application/json" -H "User-Agent: kubectl/v0.9.0 (linux/amd64) kubernetes/$Format" -H "Accept: application/json" -H "openstack: true" http://${SERVER_IP}:8080/servers -d @test/e2e/arktos/testvm.json -v | jq
 Note: Unnecessary use of -X or --request, POST is already inferred.
 *   Trying 34.214.123.51...
@@ -158,8 +165,11 @@ Note: Unnecessary use of -X or --request, POST is already inferred.
   "tenant": "system",
   "os_ext_sts_power_state": "nosate"
 }
+```
+
+#### List servers
+```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # List servers
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -H "Content-Type: application/json" -H "User-Agent: kubectl/v0.9.0 (linux/amd64) kubernetes/$Format" -H "Accept: application/json" -H "openstack: true" http://${SERVER_IP}:8080/servers | jq
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -178,7 +188,11 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -H "Content-Type: applic
     }
   ]
 }
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # get vm details
+```
+
+#### get vm details
+```
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -H "Content-Type: application/json" -H "User-Agent: kubectl/v0.9.0 (linux/amd64) kubernetes/$Format" -H "Accept: application/json" -H "openstack: true" http://${SERVER_IP}:8080/servers/testvm | jq
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
@@ -206,8 +220,11 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -H "Content-Type: applic
   "os_ext_sts_power_state": "running"
 }
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
+```
+
+#### Create vm in batch
+```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # create vm in batch
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm-batch.json
 {
   "server":{
@@ -225,6 +242,7 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm-batch.js
   "max_count":3,
   "return_reservation_id":true
 }
+
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -XPOST -H "Content-Type: application/json" -H "User-Agent: kubectl/v0.9.0 (linux/amd64) kubernetes/$Format" -H "Accept: application/json" -H "openstack: true" http://${SERVER_IP}:8080/servers -d @test/e2e/arktos/testvm-batch.json -v | jq
 Note: Unnecessary use of -X or --request, POST is already inferred.
 *   Trying 34.214.123.51...
@@ -277,8 +295,11 @@ Note: Unnecessary use of -X or --request, POST is already inferred.
   "reservation_id": "testvm"
 }
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
+```
+
+#### List vms in batch
+```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # list vms in batch
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm-list.json
 {
   "reservation_id":"testvm"
@@ -364,7 +385,11 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm-list.jso
   ]
 }
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # reboot a vm
+```
+
+#### reboot a vm
+```
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos#
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/reboot.json
 {
     "reboot" : {
@@ -418,6 +443,10 @@ Note: Unnecessary use of -X or --request, POST is already inferred.
 100    46    0     0  100    46      0     92 --:--:-- --:--:-- --:--:--    92
 * Connection #0 to host 34.214.123.51 left intact
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
+```
+
+#### Delete the test vm
+```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # delete the test vm
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -XDELETE -H "openstack: true" http://${SERVER_IP}:8080/servers/testvm | jq
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -456,7 +485,11 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -H "Content-Type: applic
   "errorcode": 404,
   "reason": "NotFound"
 }
-root@ip-172-31-3-159:~/go/src/k8s.io/arktos# # Delete VM batch is not yet supported, so please use this to delete the batch as a whole
+```
+
+#### Delete VM batch is not yet supported, so please use this to delete the batch as a whole
+```
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -XDELETE http://${SERVER_IP}:8080/apis/extensions/v1beta1/tenants/system/namespaces/kube-system/replicasets/testvm -H "Content-Type: application/json"  -d '{"kind":"DeleteOptions","apiVersion":"v1","propagationPolicy":"Foreground"}'
 
 ```
