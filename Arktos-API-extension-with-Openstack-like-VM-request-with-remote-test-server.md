@@ -5,12 +5,12 @@ The test server IP:port is 34.214.123.51:8080, currently without security or aut
 
 For instructions to setup your own test server, please refer to this [wiki page](https://github.com/CentaurusInfra/arktos/wiki/Arktos-API-extension-with-Openstack-like-VM-request)
 
-#### set the test server IP
+#### Set the test server IP
 ```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# export SERVER_IP=34.214.123.51
 ```
 
-#### list supported VM images
+#### List supported VM images
 ```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos#
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -H "openstack: true" http://${SERVER_IP}:8080/images | jq
@@ -72,7 +72,7 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -H "openstack: true" http://${
 ]
 ```
 
-#### create a single VM
+#### Create a single VM
 ```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm.json
@@ -190,7 +190,7 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -H "Content-Type: applic
 }
 ```
 
-#### get vm details
+#### Get vm details
 ```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -H "Content-Type: application/json" -H "User-Agent: kubectl/v0.9.0 (linux/amd64) kubernetes/$Format" -H "Accept: application/json" -H "openstack: true" http://${SERVER_IP}:8080/servers/testvm | jq
@@ -303,7 +303,9 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos#
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm-list.json
 {
   "reservation_id":"testvm"
-}root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -XGET -H "Content-Type: application/json" -H "User-Agent: kubectl/v0.9.0 (linux/amd64) kubernetes/$Format" -H "Accept: application/jsn" -H "openstack: true" http://${SERVER_IP}:8080/servers -d @test/e2e/arktos/testvm-list.json -v | jq
+}
+
+root@ip-172-31-3-159:~/go/src/k8s.io/arktos# curl -L -k -XGET -H "Content-Type: application/json" -H "User-Agent: kubectl/v0.9.0 (linux/amd64) kubernetes/$Format" -H "Accept: application/jsn" -H "openstack: true" http://${SERVER_IP}:8080/servers -d @test/e2e/arktos/testvm-list.json -v | jq
 *   Trying 34.214.123.51...
 * TCP_NODELAY set
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -387,7 +389,7 @@ root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/testvm-list.jso
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# 
 ```
 
-#### reboot a vm
+#### Reboot a vm
 ```
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos#
 root@ip-172-31-3-159:~/go/src/k8s.io/arktos# cat test/e2e/arktos/reboot.json
